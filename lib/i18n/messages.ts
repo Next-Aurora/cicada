@@ -356,7 +356,7 @@ const en: Messages = {
   },
   home: {
     eyebrow: "Travel · notes · tools",
-    headline: "The wind is up, and the road goes on",
+    headline: "The wind is up; the road ahead is long",
     lead: "Travel guides and tools are live. Notes will follow.",
     cta: "Browse travel guides",
     navLabel: "Site sections",
