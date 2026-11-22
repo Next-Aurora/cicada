@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { decideWechatUserBinding, isWechatPlaceholderEmail } from "@/lib/wechat-bind"
+import { decideWechatUserBinding, isWechatPlaceholderEmail } from "./wechat-bind"
 
 describe("wechat bind decision", () => {
   it("detects placeholder emails", () => {

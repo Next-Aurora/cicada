@@ -4,7 +4,7 @@ import {
   isWechatIdentityMethod,
   isWechatIdentityMethodEnabled,
   wechatIdentityMethodLabel,
-} from "@/lib/wechat-identity"
+} from "./wechat-identity"
 
 describe("wechat identity methods", () => {
   it("recognizes reserved and enabled methods", () => {

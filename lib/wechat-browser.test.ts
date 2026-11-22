@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { isWeChatInAppBrowser } from "@/lib/wechat-browser"
+import { isWeChatInAppBrowser } from "./wechat-browser"
 
 describe("isWeChatInAppBrowser", () => {
   it("detects WeChat user agents", () => {

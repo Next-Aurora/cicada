@@ -7,7 +7,7 @@ import {
   resetWechatAccessTokenCache,
   wechatPublicMessage,
   wechatUserEmail,
-} from "@/lib/wechat-mini"
+} from "./wechat-mini"
 
 describe("wechat-mini helpers", () => {
   afterEach(() => {

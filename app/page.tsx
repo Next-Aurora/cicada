@@ -39,6 +39,13 @@ export default async function HomePage() {
       mark: m.toolsMark,
       available: true,
     },
+    {
+      href: "/fit",
+      title: m.fitTitle,
+      desc: m.fitDesc,
+      mark: m.fitMark,
+      available: true,
+    },
   ]
 
   return (
@@ -61,7 +68,7 @@ export default async function HomePage() {
         </header>
 
         <nav aria-label={m.navLabel} className="mt-12 w-full animate-[fade-up_0.7s_ease-out_0.12s_both] sm:mt-14">
-          <ul className="grid gap-4 sm:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {entries.map((item) => (
               <li key={item.title}>
                 {item.available ? (

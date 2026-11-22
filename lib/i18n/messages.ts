@@ -31,6 +31,9 @@ export type Messages = {
     toolsTitle: string
     toolsDesc: string
     toolsMark: string
+    fitTitle: string
+    fitDesc: string
+    fitMark: string
   }
   guides: {
     title: string
@@ -205,6 +208,9 @@ const zh: Messages = {
     toolsTitle: "小工具",
     toolsDesc: "一些顺手的功能",
     toolsMark: "具",
+    fitTitle: "健身训练",
+    fitDesc: "本地 AI 姿态识别，深蹲计数与平板支撑计时",
+    fitMark: "健",
   },
   guides: {
     title: "旅行攻略",
@@ -367,6 +373,9 @@ const en: Messages = {
     blogTitle: "Notes",
     blogDesc: "Essays and records",
     blogMark: "N",
+    fitTitle: "Fitness",
+    fitDesc: "On-device pose detection, squat reps and plank timing",
+    fitMark: "F",
     toolsTitle: "Tools",
     toolsDesc: "A few handy things",
     toolsMark: "T",
@@ -533,6 +542,9 @@ const yue: Messages = {
     blogTitle: "博客",
     blogDesc: "随笔同记录",
     blogMark: "文",
+    fitTitle: "健身训练",
+    fitDesc: "本地 AI 姿态识别，深蹲计数同平板支撑计时",
+    fitMark: "健",
     toolsTitle: "小工具",
     toolsDesc: "一啲顺手嘅功能",
     toolsMark: "具",
