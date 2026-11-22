@@ -1,6 +1,6 @@
 # 凌风蝉 · cicadar
 
-**旅行攻略**、博客与小工具（后两者陆续开放）。
+**旅行攻略**、**健身训练**（本地摄像头、不上传视频），博客与小工具陆续开放。
 
 - 仓库：[Next-Aurora/cicada](https://github.com/Next-Aurora/cicada)
 - UI：shadcn **base-nova**（`components/ui`）
@@ -122,6 +122,9 @@ mysql -h 127.0.0.1 -u cicada -p cicada < Persistence/Migrations/baseline-existin
 | 路径 | 用途 |
 |------|------|
 | `app/` | Next App Router 站点壳 |
+| `app/fit/` | 健身训练模块（`/fit`）：动作库、模板、日程、实时训练、记录 |
+| `components/fit/` | 训练模块组件（含 `live-trainer.tsx` 训练台与 `reference-pose.tsx` 参考骨架） |
+| `workers/fit-pose.worker.ts` | 本地姿态识别 Worker（MediaPipe Pose Landmarker） |
 | `app/login` · `app/register` | 登录 / 注册 |
 | `components/ui/` | shadcn 组件 |
 | `prisma/` | 表结构镜像。登录读写在 cicadar-api |
@@ -131,11 +134,13 @@ mysql -h 127.0.0.1 -u cicada -p cicada < Persistence/Migrations/baseline-existin
 | `public/guides/` | 同步后的静态文件（需提交） |
 | `styles/` | 全局样式与主题 token |
 | `.cursor/skills/travel-guide` | 攻略生成 Skill |
+| `.github/skills/` | 仓库级约定：`short-routes`（短路径命名）、`mobile-first-ui`（手机优先 UI） |
 | `.cursor/rules/` | AI 开发约定 |
 
 说明文档：
 
 - [旅行攻略](docs/travel-guides.md)
+- [健身训练模块（`/fit`）](docs/fit-plan.md)
 - [Skills 与 MCP](docs/cursor-skills-mcp.md)
 - [路线图（Auth / 评论收藏 / OTel）](docs/roadmap.md)
 - [站点设计备忘](docs/superpowers/specs/2026-09-19-travel-guides-vercel-design.md)

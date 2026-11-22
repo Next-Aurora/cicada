@@ -11,6 +11,7 @@ import {
   Flag,
   Info,
   Loader2,
+  ScanLine,
   SkipForward,
   Timer,
   VideoOff,
@@ -20,10 +21,12 @@ import {
 
 import { useFitData } from "@/components/fit/fit-data-provider"
 import { useFitFocus } from "@/components/fit/fit-focus"
+import { ReferencePose } from "@/components/fit/reference-pose"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatClock } from "@/lib/fit/date"
 import { createEvaluator, type Evaluator, FeedbackDecider, type FrameEvaluation, toPosePoints } from "@/lib/fit/engine"
+import type { Landmark } from "@/lib/fit/engine/pose"
 import type { MetricsSnapshot } from "@/lib/fit/metrics"
 import { type Notice, PoseRuntime, type RuntimeStatus } from "@/lib/fit/pose/runtime"
 import type { Delegate, PoseFrame } from "@/lib/fit/pose/types"
@@ -59,6 +62,23 @@ const ASSESSABILITY_LABELS: Record<FrameEvaluation["assessability"], string> = {
   TRACKING_LOST: "没检测到人",
 }
 
+const KEY_LANDMARKS = [11, 12, 23, 24, 25, 26, 27, 28]
+
+/** 多人入镜时选可见度最高的那个人体，避免误判到路人。 */
+function pickPrimaryPose(poses: Landmark[][]) {
+  let pose = poses[0] ?? []
+  let visible = -1
+  for (const candidate of poses) {
+    if (!candidate?.length) continue
+    const count = KEY_LANDMARKS.filter((index) => (candidate[index]?.visibility ?? 0) > 0.5).length
+    if (count > visible) {
+      visible = count
+      pose = candidate
+    }
+  }
+  return { pose, visible: Math.max(0, visible) }
+}
+
 export function LiveTrainer({ plan, onFinish, onExit }: Props) {
   const { data, updateSettings } = useFitData()
   const { setFocus } = useFitFocus()
@@ -79,6 +99,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
   const [manualElapsed, setManualElapsed] = useState(0)
   const [snapshot, setSnapshot] = useState<FrameEvaluation | null>(null)
   const [poseCount, setPoseCount] = useState(0)
+  const [bodyVisible, setBodyVisible] = useState(0)
   const [metrics, setMetrics] = useState<MetricsSnapshot>({ avg: 0, p95: 0, fps: 0, samples: 0 })
   const [useAi, setUseAi] = useState(false)
   const [paused, setPaused] = useState(false)
@@ -356,6 +377,8 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
   const handleFrame = useCallback((frame: PoseFrame) => {
     setPoseCount(frame.poseCount)
     runtimeRef.current?.draw(frame.landmarks, settingsRef.current.showSkeleton)
+    const primary = pickPrimaryPose(frame.landmarks)
+    setBodyVisible(primary.visible)
     if (stageRef.current !== "active" || pausedRef.current) return
 
     const evaluator = evaluatorRef.current
@@ -364,7 +387,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
     const video = videoRef.current
     const aspect = video && video.videoHeight > 0 ? video.videoWidth / video.videoHeight : 1
     const result = evaluator.evaluate({
-      points: toPosePoints(frame.landmarks[0] ?? []),
+      points: toPosePoints(primary.pose),
       aspect,
       timestamp: frame.timestamp,
       poseCount: frame.poseCount,
@@ -445,7 +468,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
       onDevices: setDevices,
     })
     runtimeRef.current = runtime
-    await runtime.start({ deviceId: deviceId || undefined, delegate: "CPU", numPoses: 2 })
+    await runtime.start({ deviceId: deviceId || undefined, delegate: "GPU", numPoses: 2 })
     setStarting(false)
   }, [beginSet, deviceId, handleFrame, updateSettings])
 
@@ -539,8 +562,34 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
         </div>
       ) : null}
 
-      <div className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
-        <div className="space-y-3 sm:space-y-4">
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+        <section className="order-2 space-y-2 lg:order-1" aria-label="参考动作">
+          <ReferencePose
+            exerciseId={exercise?.id ?? ""}
+            phase={snapshot?.phase}
+            className="h-60 sm:h-64 lg:h-72"
+          />
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(exercise?.cues ?? []).map((cue) => (
+              <span
+                key={cue}
+                className="border-border/60 bg-muted/30 text-muted-foreground rounded-full border px-2 py-0.5 text-[11px]"
+              >
+                {cue}
+              </span>
+            ))}
+            {exercise ? (
+              <Link
+                href={`/fit/exercises/${exercise.id}`}
+                className="text-muted-foreground hover:text-foreground text-[11px] underline-offset-4 hover:underline"
+              >
+                动作要点
+              </Link>
+            ) : null}
+          </div>
+        </section>
+
+        <div className="order-1 space-y-3 sm:space-y-4 lg:order-2">
           <div className="relative aspect-[3/4] max-h-[70dvh] overflow-hidden rounded-2xl bg-slate-950 ring-1 ring-foreground/10 sm:aspect-video sm:max-h-none">
             <video
               ref={videoRef}
@@ -710,8 +759,10 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
             <MetricBox label="识别状态" value={assessabilityText} />
           </div>
         </div>
+      </div>
 
-        <aside className="space-y-4">
+      <div className="grid gap-3 md:grid-cols-3">
+        <aside className="space-y-3 md:col-span-2">
           <Card className="bg-card/90 ring-foreground/10 border-0 ring-1">
             <CardHeader className="gap-1">
               <CardTitle className="flex items-center justify-between gap-2 text-base">
@@ -743,6 +794,22 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
 
               {aiActive && snapshot ? (
                 <div className="space-y-1.5 text-xs">
+                  <p className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-medium">
+                    <ScanLine className="size-3.5" aria-hidden />
+                    识别自检
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">画面人数</span>
+                    <span className={cn("font-medium", poseCount === 0 && "text-amber-600 dark:text-amber-400")}>
+                      {poseCount} 人
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground">关键点</span>
+                    <span className={cn("font-medium", bodyVisible < 6 && "text-amber-600 dark:text-amber-400")}>
+                      {bodyVisible}/8
+                    </span>
+                  </div>
                   <div className="flex items-center justify-between">
                     <span className="text-muted-foreground">动作阶段</span>
                     <span className="font-medium">{snapshot.phase}</span>
@@ -755,6 +822,13 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                     <span className="text-muted-foreground">识别覆盖</span>
                     <span className="font-medium">{Math.round(snapshot.coverage * 100)}%</span>
                   </div>
+                  {poseCount === 0 || snapshot.assessability !== "READY" ? (
+                    <p className="text-muted-foreground pt-1 text-[11px] leading-relaxed">
+                      {poseCount === 0
+                        ? "画面里没看到人：退后一点，让全身和脚都进入画面。"
+                        : (snapshot.reason ?? "站到画面中间，保持侧身，让髋、膝、踝都露出来。")}
+                    </p>
+                  ) : null}
                 </div>
               ) : aiActive ? (
                 <p className="text-muted-foreground text-xs leading-relaxed">
@@ -782,6 +856,9 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
             </CardContent>
           </Card>
 
+        </aside>
+
+        <div className="space-y-3">
           <Card className="bg-card/90 ring-foreground/10 border-0 ring-1">
             <CardHeader className="gap-1">
               <CardTitle className="flex items-center gap-2 text-sm">
@@ -822,7 +899,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
               第一次启动要联网加载识别模型；浏览器不支持时仍然能用手动模式。
             </div>
           ) : null}
-        </aside>
+        </div>
       </div>
 
       {stage === "active" || stage === "rest" ? (
@@ -882,11 +959,9 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
       ) : null}
 
       {stage === "prep" ? (
-        <div className="flex justify-center">
-          <Link href="/fit/exercises" className="text-muted-foreground hover:text-foreground text-xs underline-offset-4 hover:underline">
-            先查看动作要点
-          </Link>
-        </div>
+        <p className="text-muted-foreground text-center text-[11px]">
+          左边是参考动作，右边是你的画面。先站在原地，确认骨骼能跟上你。
+        </p>
       ) : null}
     </div>
   )

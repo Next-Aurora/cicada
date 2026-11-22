@@ -74,6 +74,7 @@ export class PoseRuntime {
   private metrics = new RollingMetrics()
   private lastMetricsAt = 0
   private disposed = false
+  private initTimer: ReturnType<typeof setTimeout> | null = null
 
   constructor(
     private video: HTMLVideoElement,
@@ -99,6 +100,7 @@ export class PoseRuntime {
         audio: false,
         video: {
           deviceId: config.deviceId ? { exact: config.deviceId } : undefined,
+          facingMode: config.deviceId ? undefined : { ideal: "user" },
           width: { ideal: 1280 },
           height: { ideal: 720 },
           frameRate: { ideal: 30, max: 30 },
@@ -151,6 +153,12 @@ export class PoseRuntime {
       this.lastVideoTime = -1
       this.startLoop(generation)
 
+      if (this.initTimer) clearTimeout(this.initTimer)
+      this.initTimer = setTimeout(() => {
+        if (this.workerReady || generation !== this.generation) return
+        this.callbacks.onError("识别模型加载超时。可以重试，或先用“不使用摄像头，手动开始”。")
+      }, 25000)
+
       const track = stream.getVideoTracks()[0]
       track?.addEventListener("mute", () => {
         if (generation === this.generation) {
@@ -181,6 +189,10 @@ export class PoseRuntime {
     this.startToken += 1
     this.generation += 1
     this.workerReady = false
+    if (this.initTimer) {
+      clearTimeout(this.initTimer)
+      this.initTimer = null
+    }
     this.stopLoop()
     if (this.worker) {
       try {
@@ -268,6 +280,10 @@ export class PoseRuntime {
         this.callbacks.onStatus("loading", { message: message.message })
       } else if (message.status === "ready") {
         this.workerReady = true
+        if (this.initTimer) {
+          clearTimeout(this.initTimer)
+          this.initTimer = null
+        }
         this.callbacks.onStatus("ready", { delegate: message.delegate })
         this.callbacks.onNotice?.({
           kind: "good",
