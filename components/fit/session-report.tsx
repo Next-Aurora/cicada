@@ -132,7 +132,7 @@ export function SessionReport({ session }: { session: SessionRecord }) {
       </Card>
 
       <div className="flex flex-wrap gap-2">
-        <Button render={<Link href="/fit/train" />} nativeButton={false} className="rounded-full">
+        <Button render={<Link href="/fit/train" />} nativeButton={false} className="h-10 touch-manipulation rounded-full">
           再练一次
         </Button>
         <Button render={<Link href="/fit/history" />} nativeButton={false} variant="outline" className="rounded-full">

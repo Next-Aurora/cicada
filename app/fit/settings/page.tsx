@@ -74,7 +74,7 @@ export default function FitSettingsPage() {
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Button size="sm" variant="outline" className="rounded-full" onClick={testVoice}>
+              <Button size="sm" variant="outline" className="h-10 touch-manipulation rounded-full" onClick={testVoice}>
                 测试语音
               </Button>
               <span className={cn("text-xs", voiceReady ? "text-muted-foreground" : "text-amber-600 dark:text-amber-400")}>
@@ -135,7 +135,7 @@ export default function FitSettingsPage() {
           <Button
             variant="destructive"
             size="sm"
-            className="rounded-full"
+            className="h-10 touch-manipulation rounded-full"
             onClick={() => {
               if (window.confirm("清空所有本地健身数据？模板、日程与训练记录都会删除，无法恢复。")) {
                 resetAll()
@@ -180,14 +180,14 @@ function ToggleRow({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={cn(
-          "relative mt-0.5 h-5 w-9 shrink-0 rounded-full transition-colors",
+          "relative mt-0.5 h-6 w-11 shrink-0 touch-manipulation rounded-full transition-colors",
           checked ? "bg-primary" : "bg-muted-foreground/30"
         )}
       >
         <span
           className={cn(
-            "bg-background absolute top-0.5 size-4 rounded-full shadow transition-transform",
-            checked ? "translate-x-4" : "translate-x-0.5"
+            "bg-background absolute top-0.5 size-5 rounded-full shadow transition-transform",
+            checked ? "translate-x-5" : "translate-x-0.5"
           )}
         />
       </button>

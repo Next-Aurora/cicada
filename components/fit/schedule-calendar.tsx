@@ -76,7 +76,7 @@ export function ScheduleCalendar() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
           <Card className="bg-card/90 ring-foreground/10 border-0 ring-1">
-            <CardHeader className="flex flex-row items-center justify-between gap-2">
+            <CardHeader className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <CalendarDays className="text-primary size-4" aria-hidden />
@@ -85,12 +85,13 @@ export function ScheduleCalendar() {
                 <CardDescription>点击日期查看或安排训练</CardDescription>
               </div>
               <div className="flex items-center gap-1">
-                <Button size="icon-sm" variant="ghost" aria-label="上个月" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>
+                <Button size="icon" variant="ghost" className="touch-manipulation" aria-label="上个月" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>
                   <ChevronLeft className="size-4" aria-hidden />
                 </Button>
                 <Button
                   size="sm"
                   variant="ghost"
+                  className="h-9 touch-manipulation"
                   onClick={() => {
                     const now = new Date()
                     setMonth(new Date(now.getFullYear(), now.getMonth(), 1))
@@ -99,7 +100,7 @@ export function ScheduleCalendar() {
                 >
                   今天
                 </Button>
-                <Button size="icon-sm" variant="ghost" aria-label="下个月" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>
+                <Button size="icon" variant="ghost" className="touch-manipulation" aria-label="下个月" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>
                   <ChevronRight className="size-4" aria-hidden />
                 </Button>
               </div>
@@ -121,7 +122,7 @@ export function ScheduleCalendar() {
                       type="button"
                       onClick={() => setSelected(key)}
                       className={cn(
-                        "relative flex min-h-14 flex-col items-start gap-0.5 rounded-lg border p-1 text-left transition-colors",
+                        "relative flex min-h-12 touch-manipulation flex-col items-start gap-0.5 rounded-lg border p-1 text-left transition-colors sm:min-h-14",
                         inMonth ? "border-border/50 bg-background/50" : "border-transparent bg-muted/20 opacity-50",
                         selected === key && "border-primary ring-primary/30 ring-2",
                         isToday(key) && selected !== key && "border-primary/40"
@@ -136,9 +137,12 @@ export function ScheduleCalendar() {
                         {date.getDate()}
                       </span>
                       {entries.length > 0 ? (
-                        <span className="bg-primary/10 text-primary w-full truncate rounded px-1 text-[10px] leading-4">
-                          {entries.length} 项训练
-                        </span>
+                        <>
+                          <span className="bg-primary size-1.5 rounded-full sm:hidden" aria-label={`${entries.length} 项训练`} />
+                          <span className="bg-primary/10 text-primary hidden w-full truncate rounded px-1 text-[10px] leading-4 sm:block">
+                            {entries.length} 项训练
+                          </span>
+                        </>
                       ) : null}
                     </button>
                   )
@@ -179,9 +183,9 @@ export function ScheduleCalendar() {
                             </Button>
                           ) : null}
                           <Button
-                            size="icon-xs"
+                            size="icon"
                             variant="ghost"
-                            className="text-destructive"
+                            className="text-destructive h-9 w-9 touch-manipulation"
                             aria-label="删除日程"
                             onClick={() => deleteSchedule(entry.id)}
                           >
@@ -209,7 +213,7 @@ export function ScheduleCalendar() {
                     id="schedule-template"
                     value={activeTemplateId}
                     onChange={(event) => setTemplateId(event.target.value)}
-                    className="border-input bg-background h-8 w-full rounded-lg border px-2 text-sm"
+                    className="border-input bg-background h-10 w-full rounded-lg border px-2 text-base sm:h-8 sm:text-sm"
                   >
                     {data.templates.map((template) => (
                       <option key={template.id} value={template.id}>
@@ -263,7 +267,7 @@ export function ScheduleCalendar() {
                                 )
                               }
                               className={cn(
-                                "size-7 rounded-full text-xs font-medium",
+                                "size-9 touch-manipulation rounded-full text-xs font-medium",
                                 active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                               )}
                             >
@@ -281,12 +285,13 @@ export function ScheduleCalendar() {
                         value={endDate}
                         min={selected}
                         onChange={(event) => setEndDate(event.target.value)}
+                        className="h-10 sm:h-8"
                       />
                     </div>
                   </>
                 ) : null}
 
-                <Button onClick={add} className="w-full rounded-full">
+                <Button onClick={add} className="h-10 w-full touch-manipulation rounded-full">
                   <Plus className="size-4" aria-hidden />
                   添加到 {formatDate(selected, { short: true })}
                 </Button>

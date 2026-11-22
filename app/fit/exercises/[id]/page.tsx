@@ -53,7 +53,11 @@ export default async function ExerciseDetailPage({ params }: Props) {
           <p className="text-muted-foreground mt-1 text-sm">{exercise.englishName}</p>
           <p className="text-foreground/85 mt-4 text-sm leading-relaxed">{exercise.summary}</p>
           <div className="mt-6 flex flex-wrap gap-2">
-            <Button render={<Link href={`/fit/train?exercise=${exercise.id}`} />} nativeButton={false} className="rounded-full px-4">
+            <Button
+              render={<Link href={`/fit/train?exercise=${exercise.id}`} />}
+              nativeButton={false}
+              className="h-11 touch-manipulation rounded-full px-4 sm:h-9"
+            >
               <Play className="size-4" aria-hidden />
               开始训练
             </Button>
@@ -61,7 +65,7 @@ export default async function ExerciseDetailPage({ params }: Props) {
               render={<Link href={`/fit/workouts/new?exercise=${exercise.id}`} />}
               nativeButton={false}
               variant="outline"
-              className="rounded-full px-4"
+              className="h-11 touch-manipulation rounded-full px-4 sm:h-9"
             >
               <Plus className="size-4" aria-hidden />
               加入模板

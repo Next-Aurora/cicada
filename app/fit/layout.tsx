@@ -13,7 +13,7 @@ export default function FitLayout({ children }: { children: React.ReactNode }) {
     <FitDataProvider>
       <div className="flex min-h-0 flex-1 flex-col">
         <FitNav />
-        <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-8 sm:py-10 lg:px-10">{children}</div>
+        <div className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-10 sm:px-8 sm:py-10 lg:px-10">{children}</div>
       </div>
     </FitDataProvider>
   )

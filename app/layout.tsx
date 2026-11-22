@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 
 import { LocaleProvider } from "@/components/locale-provider"
 import { SiteChrome } from "@/components/site-chrome"
@@ -10,6 +10,12 @@ import { messages } from "@/lib/i18n/messages"
 import { cn } from "@/lib/utils"
 
 import "styles/tailwind.css"
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()

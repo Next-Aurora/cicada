@@ -46,14 +46,14 @@ export default function ExercisesPage() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="搜索动作或肌群…"
-              className="pl-8"
+              className="h-10 pl-8 sm:h-8"
               aria-label="搜索动作"
             />
           </div>
           <select
             value={difficulty}
             onChange={(event) => setDifficulty(event.target.value as Difficulty | "all")}
-            className="border-input bg-background h-8 rounded-lg border px-2 text-sm"
+            className="border-input bg-background h-10 rounded-lg border px-2 text-base sm:h-8 sm:text-sm"
             aria-label="按难度筛选"
           >
             {DIFFICULTIES.map((item) => (
@@ -70,7 +70,7 @@ export default function ExercisesPage() {
               type="button"
               onClick={() => setCategory(item)}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors",
+                "min-h-9 touch-manipulation rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
                 category === item
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:bg-muted/70 hover:text-foreground"

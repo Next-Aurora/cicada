@@ -90,7 +90,7 @@ export function TrainingLauncher() {
                 <p className="text-muted-foreground text-xs">
                   {exercise.defaultSets} 组 · 每组 {exercise.defaultReps ?? exercise.defaultDuration} {unitLabel(exercise.unit)}
                 </p>
-                <Button size="sm" className="rounded-full" onClick={() => setPlan(planFromExercise(exercise.id))}>
+                <Button size="sm" className="h-9 touch-manipulation rounded-full" onClick={() => setPlan(planFromExercise(exercise.id))}>
                   <Play className="size-3.5" aria-hidden />
                   开始
                 </Button>
@@ -132,7 +132,7 @@ export function TrainingLauncher() {
             <Dumbbell className="text-primary size-4" aria-hidden />
             从模板开始
           </h2>
-          <Button render={<Link href="/fit/workouts" />} nativeButton={false} size="sm" variant="ghost">
+          <Button render={<Link href="/fit/workouts" />} nativeButton={false} size="sm" variant="ghost" className="h-9 touch-manipulation">
             管理模板
             <ArrowRight className="size-3.5" aria-hidden />
           </Button>
@@ -160,7 +160,7 @@ export function TrainingLauncher() {
                     </div>
                     <Button
                       size="sm"
-                      className="shrink-0 rounded-full"
+                      className="h-9 shrink-0 touch-manipulation rounded-full"
                       onClick={() => setPlan(planFromTemplate(template))}
                     >
                       <Play className="size-3.5" aria-hidden />

@@ -139,6 +139,7 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
                   onChange={(event) => setName(event.target.value)}
                   placeholder="例如：下肢力量 A"
                   maxLength={60}
+                  className="h-10 sm:h-8"
                 />
               </div>
               <div className="space-y-1.5">
@@ -149,7 +150,24 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
                   onChange={(event) => setDescription(event.target.value)}
                   placeholder="例如：热身 5 分钟后完成 3 轮"
                   maxLength={120}
+                  className="h-10 sm:h-8"
                 />
+              </div>
+              <div className="lg:hidden">
+                <p className="text-muted-foreground mb-1.5 text-xs font-medium">快速添加动作</p>
+                <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+                  {EXERCISES.map((exercise) => (
+                    <button
+                      key={exercise.id}
+                      type="button"
+                      onClick={() => addExercise(exercise.id)}
+                      className="border-border/60 bg-background flex min-h-10 shrink-0 touch-manipulation items-center gap-1.5 rounded-full border px-3 text-xs font-medium"
+                    >
+                      <Plus className="text-primary size-3.5" aria-hidden />
+                      {exercise.name}
+                    </button>
+                  ))}
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -159,7 +177,7 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
               <div className="border-border/70 bg-muted/30 rounded-2xl border border-dashed p-6 text-center">
                 <Dumbbell className="text-muted-foreground mx-auto size-6" aria-hidden />
                 <p className="mt-2 text-sm font-medium">还没有动作</p>
-                <p className="text-muted-foreground mt-1 text-xs">从右侧动作库添加，或从动作详情页点击“加入模板”。</p>
+                <p className="text-muted-foreground mt-1 text-xs">从动作库添加动作，或从动作详情页点击“加入模板”。</p>
               </div>
             ) : (
               items.map((item, index) => {
@@ -182,31 +200,33 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
                       </div>
                       <div className="flex shrink-0 items-center gap-1">
                         <Button
-                          size="icon-sm"
+                          size="icon"
                           variant="ghost"
+                          className="touch-manipulation"
                           onClick={() => moveItem(index, -1)}
                           disabled={index === 0}
                           aria-label="上移"
                         >
-                          <ArrowUp className="size-3.5" aria-hidden />
+                          <ArrowUp className="size-4" aria-hidden />
                         </Button>
                         <Button
-                          size="icon-sm"
+                          size="icon"
                           variant="ghost"
+                          className="touch-manipulation"
                           onClick={() => moveItem(index, 1)}
                           disabled={index === items.length - 1}
                           aria-label="下移"
                         >
-                          <ArrowDown className="size-3.5" aria-hidden />
+                          <ArrowDown className="size-4" aria-hidden />
                         </Button>
                         <Button
-                          size="icon-sm"
+                          size="icon"
                           variant="ghost"
-                          className="text-destructive"
+                          className="text-destructive touch-manipulation"
                           onClick={() => setItems((prev) => prev.filter((entry) => entry.id !== item.id))}
                           aria-label="移除动作"
                         >
-                          <Trash2 className="size-3.5" aria-hidden />
+                          <Trash2 className="size-4" aria-hidden />
                         </Button>
                       </div>
                     </CardHeader>
@@ -270,17 +290,22 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
           {error ? <p className="text-destructive text-sm">{error}</p> : null}
 
           <div className="flex flex-wrap gap-2">
-            <Button onClick={save} className="rounded-full px-4">
+            <Button onClick={save} className="h-10 touch-manipulation rounded-full px-4">
               <Save className="size-4" aria-hidden />
               保存模板
             </Button>
-            <Button render={<Link href="/fit/workouts" />} nativeButton={false} variant="outline" className="rounded-full">
+            <Button
+              render={<Link href="/fit/workouts" />}
+              nativeButton={false}
+              variant="outline"
+              className="h-10 touch-manipulation rounded-full"
+            >
               取消
             </Button>
           </div>
         </div>
 
-        <aside className="space-y-3 lg:sticky lg:top-28 lg:self-start">
+        <aside className="hidden space-y-3 lg:sticky lg:top-28 lg:block lg:self-start">
           <Card className="bg-card/90 ring-foreground/10 border-0 ring-1">
             <CardHeader>
               <CardTitle className="text-base">添加动作</CardTitle>
@@ -343,6 +368,7 @@ function NumberField({
         value={value}
         min={min}
         max={max}
+        className="h-10 sm:h-8"
         onChange={(event) => {
           const next = Number(event.target.value)
           onChange(Number.isFinite(next) ? Math.min(max, Math.max(min, Math.round(next))) : min)

@@ -21,7 +21,7 @@ export default function WorkoutsPage() {
             把动作、组数、次数与休息编排成模板。模板保存在本浏览器，可随时开始训练。
           </p>
         </div>
-        <Button render={<Link href="/fit/workouts/new" />} nativeButton={false} className="rounded-full px-4">
+        <Button render={<Link href="/fit/workouts/new" />} nativeButton={false} className="h-10 touch-manipulation rounded-full px-4">
           <Plus className="size-4" aria-hidden />
           新建模板
         </Button>
@@ -39,14 +39,14 @@ export default function WorkoutsPage() {
             <CardDescription>从动作库挑选动作，设置组数和次数即可创建。</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
-            <Button render={<Link href="/fit/workouts/new" />} nativeButton={false} className="rounded-full">
+            <Button render={<Link href="/fit/workouts/new" />} nativeButton={false} className="h-10 touch-manipulation rounded-full">
               创建第一个模板
             </Button>
             <Button
               render={<Link href="/fit/exercises" />}
               nativeButton={false}
               variant="outline"
-              className="rounded-full"
+              className="h-10 touch-manipulation rounded-full"
             >
               浏览动作库
             </Button>
@@ -98,7 +98,7 @@ export default function WorkoutsPage() {
                         render={<Link href={`/fit/train?template=${template.id}`} />}
                         nativeButton={false}
                         size="sm"
-                        className="rounded-full"
+                        className="h-9 touch-manipulation rounded-full"
                       >
                         <Play className="size-3.5" aria-hidden />
                         开始
@@ -108,7 +108,7 @@ export default function WorkoutsPage() {
                         nativeButton={false}
                         size="sm"
                         variant="outline"
-                        className="rounded-full"
+                        className="h-9 touch-manipulation rounded-full"
                       >
                         <Pencil className="size-3.5" aria-hidden />
                         编辑
@@ -116,7 +116,7 @@ export default function WorkoutsPage() {
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="text-destructive rounded-full"
+                        className="text-destructive h-9 touch-manipulation rounded-full"
                         onClick={() => {
                           if (window.confirm(`删除模板「${template.name}」？相关日程也会一并删除。`)) {
                             deleteTemplate(template.id)

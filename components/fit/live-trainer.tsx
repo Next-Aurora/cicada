@@ -495,7 +495,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
             : "未启动"
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 pb-24 sm:pb-0">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-primary text-xs font-semibold tracking-wide">LIVE TRAINING</p>
@@ -506,12 +506,12 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
         </div>
         <div className="flex gap-2">
           {stage === "prep" ? (
-            <Button variant="outline" className="rounded-full" onClick={onExit}>
+            <Button variant="outline" className="h-10 touch-manipulation rounded-full" onClick={onExit}>
               <X className="size-4" aria-hidden />
               返回
             </Button>
           ) : (
-            <Button variant="destructive" className="rounded-full" onClick={endTraining}>
+            <Button variant="destructive" className="h-10 touch-manipulation rounded-full" onClick={endTraining}>
               <Flag className="size-4" aria-hidden />
               结束训练
             </Button>
@@ -534,8 +534,8 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
       ) : null}
 
       <div className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
-        <div className="space-y-4">
-          <div className="relative aspect-video overflow-hidden rounded-2xl bg-slate-950 ring-1 ring-foreground/10">
+        <div className="space-y-3 sm:space-y-4">
+          <div className="relative aspect-[3/4] max-h-[70dvh] overflow-hidden rounded-2xl bg-slate-950 ring-1 ring-foreground/10 sm:aspect-video sm:max-h-none">
             <video
               ref={videoRef}
               playsInline
@@ -558,7 +558,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
             </div>
 
             {stage === "prep" ? (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/70 p-6 text-center text-white">
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-slate-950/70 p-4 text-center text-white sm:p-6">
                 <span className="flex size-12 items-center justify-center rounded-full bg-white/10">
                   <Camera className="size-6" aria-hidden />
                 </span>
@@ -568,7 +568,11 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                     请确保全身入镜、光线充足。深蹲与平板支撑建议侧身面对镜头；视频帧只在本地处理。
                   </p>
                 </div>
-                <Button onClick={startCamera} disabled={starting} className="rounded-full px-5">
+                <Button
+                  onClick={startCamera}
+                  disabled={starting}
+                  className="h-11 w-full max-w-xs touch-manipulation rounded-full px-5 sm:w-auto"
+                >
                   {starting ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <CirclePlay className="size-4" aria-hidden />}
                   {starting ? "正在启动…" : "启动摄像头并开始"}
                 </Button>
@@ -576,7 +580,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                   variant="ghost"
                   onClick={startManual}
                   disabled={starting}
-                  className="rounded-full text-white/80 hover:bg-white/10 hover:text-white"
+                  className="h-11 w-full max-w-xs touch-manipulation rounded-full text-white/80 hover:bg-white/10 hover:text-white sm:w-auto"
                 >
                   不使用摄像头，手动开始
                 </Button>
@@ -585,7 +589,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                     value={deviceId}
                     onChange={(event) => setDeviceId(event.target.value)}
                     disabled={starting}
-                    className="rounded-lg border border-white/20 bg-slate-900/80 px-2 py-1 text-xs text-white"
+                    className="h-9 w-full max-w-xs rounded-lg border border-white/20 bg-slate-900/80 px-2 text-base text-white sm:text-xs"
                     aria-label="选择摄像头"
                   >
                     <option value="">默认摄像头</option>
@@ -605,7 +609,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                 <p className="text-sm font-semibold">组间休息</p>
                 <p className="text-4xl font-black tabular-nums">{restLeft}</p>
                 <p className="text-xs text-white/70">下一组马上开始</p>
-                <Button size="sm" variant="secondary" className="rounded-full" onClick={() => setRestLeft(0)}>
+                <Button size="sm" variant="secondary" className="h-10 touch-manipulation rounded-full px-4" onClick={() => setRestLeft(0)}>
                   <SkipForward className="size-3.5" aria-hidden />
                   跳过休息
                 </Button>
@@ -628,14 +632,40 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
               </div>
             ) : null}
 
+            {stage === "active" && !paused ? (
+              <div className="pointer-events-none absolute inset-x-3 bottom-3 sm:hidden">
+                <div className="rounded-xl border border-white/10 bg-slate-950/65 p-3 text-white shadow-lg backdrop-blur-sm">
+                  <div className="flex items-end justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-[10px] tracking-wide text-white/70">
+                        第 {setNumber}/{currentItem?.sets ?? 0} 组 · {snapshot?.phase ?? (isSeconds ? "保持" : "计数")}
+                      </p>
+                      <p className="text-4xl leading-none font-black tabular-nums">
+                        {isSeconds ? formatClock(displayMs) : reps}
+                      </p>
+                    </div>
+                    <div className="shrink-0 text-right text-[11px] text-white/80">
+                      <p>目标 {target} {isSeconds ? "秒" : "次"}</p>
+                      <p>{aiActive ? (snapshot?.quality != null ? `${snapshot.quality} 分` : "评估中") : "手动"}</p>
+                    </div>
+                  </div>
+                  {isSeconds ? (
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/20">
+                      <div className="bg-primary h-full rounded-full" style={{ width: `${holdProgress * 100}%` }} />
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+
             {stage === "active" && !paused && snapshot?.assessability === "NOT_ASSESSABLE" ? (
-              <div className="absolute inset-x-3 bottom-3 rounded-lg bg-amber-500/90 px-3 py-2 text-xs font-medium text-amber-950">
+              <div className="absolute inset-x-3 bottom-28 rounded-lg bg-amber-500/90 px-3 py-2 text-xs font-medium text-amber-950 sm:bottom-3">
                 {snapshot.reason ?? "当前画面无法可靠评估，请调整位置或确保单人入镜"}
               </div>
             ) : null}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="hidden flex-wrap items-center gap-2 sm:flex">
             {stage === "active" ? (
               <>
                 <Button variant={paused ? "default" : "outline"} className="rounded-full" onClick={togglePause}>
@@ -668,7 +698,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
             ) : null}
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-2">
             <MetricBox label="推理耗时 P95" value={metrics.samples ? `${metrics.p95.toFixed(0)} ms` : "—"} />
             <MetricBox label="有效帧率" value={metrics.samples ? `${metrics.fps.toFixed(1)} FPS` : "—"} />
             <MetricBox label="可评估性" value={assessabilityText} />
@@ -790,6 +820,62 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
           ) : null}
         </aside>
       </div>
+
+      {stage === "active" || stage === "rest" ? (
+        <div
+          role="toolbar"
+          aria-label="训练控制"
+          className="border-border/60 bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden"
+        >
+          {stage === "rest" ? (
+            <div className="flex items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-muted-foreground text-[11px]">组间休息</p>
+                <p className="text-xl font-black tabular-nums">{restLeft} 秒</p>
+              </div>
+              <Button
+                className="h-12 flex-1 touch-manipulation rounded-full"
+                onClick={() => setRestLeft(0)}
+              >
+                <SkipForward className="size-4" aria-hidden />
+                跳过休息
+              </Button>
+            </div>
+          ) : (
+            <div className="flex gap-2">
+              <Button
+                variant={paused ? "default" : "outline"}
+                className="h-12 flex-1 touch-manipulation rounded-full"
+                onClick={togglePause}
+              >
+                {paused ? <CirclePlay className="size-4" aria-hidden /> : <CirclePause className="size-4" aria-hidden />}
+                {paused ? "继续" : "暂停"}
+              </Button>
+              {!useAi && exercise?.unit === "reps" ? (
+                <Button
+                  variant="secondary"
+                  className="h-12 flex-1 touch-manipulation rounded-full text-base font-bold"
+                  onClick={manualRep}
+                >
+                  +1 次
+                </Button>
+              ) : null}
+              <Button className="h-12 flex-1 touch-manipulation rounded-full" onClick={() => completeSetRef.current()}>
+                <Check className="size-4" aria-hidden />
+                完成本组
+              </Button>
+              <Button
+                variant="ghost"
+                aria-label="结束训练"
+                className="text-destructive h-12 w-12 shrink-0 touch-manipulation rounded-full"
+                onClick={endTraining}
+              >
+                <Flag className="size-4" aria-hidden />
+              </Button>
+            </div>
+          )}
+        </div>
+      ) : null}
 
       {stage === "prep" ? (
         <div className="flex justify-center">

@@ -69,9 +69,9 @@ export default function HistoryPage() {
                     <ChevronRight className="text-muted-foreground ml-auto size-4 shrink-0" aria-hidden />
                   </Link>
                   <Button
-                    size="icon-sm"
+                    size="icon"
                     variant="ghost"
-                    className="text-destructive self-end sm:self-center"
+                    className="text-destructive h-9 w-9 touch-manipulation self-end sm:self-center"
                     aria-label="删除记录"
                     onClick={() => {
                       if (window.confirm("删除这条训练记录？")) deleteSession(session.id)

@@ -73,3 +73,7 @@ workers/fit-*.worker.ts    # Worker（模块前缀）
 - 需要保留外部已发布链接且无法重定向时，先保留旧路径并标记废弃。
 - 路径会产生明显歧义时（例如单字母可能与用户、通用变量混淆），优先可读性。
 - 静态资源、API 版本路径（如 `/api/fit/v1`）按接口规范处理，不受一级入口长度限制。
+
+## 7. 相关 skill
+
+- 移动端布局与触控规范见 [`.github/skills/mobile-first-ui/SKILL.md`](../mobile-first-ui/SKILL.md)。

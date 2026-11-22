@@ -29,7 +29,7 @@ export function FitDashboard() {
 
   return (
     <div className="space-y-8">
-      <section className="from-primary/12 relative overflow-hidden rounded-2xl bg-gradient-to-br via-sky-500/5 to-transparent p-6 ring-1 ring-foreground/10 sm:p-8">
+      <section className="from-primary/12 relative overflow-hidden rounded-2xl bg-gradient-to-br via-sky-500/5 to-transparent p-5 ring-1 ring-foreground/10 sm:p-8">
         <div className="relative z-10 max-w-2xl">
           <p className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold">
             <span className="bg-primary size-1.5 rounded-full" aria-hidden />
@@ -41,8 +41,13 @@ export function FitDashboard() {
           <p className="text-muted-foreground mt-3 text-sm leading-relaxed sm:text-base">
             摄像头画面与姿态推理都在本机完成。深蹲计数和平板支撑计时已经开放，其余动作先提供演示与手动记录。
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button render={<Link href="/fit/train" />} nativeButton={false} size="lg" className="rounded-full px-5">
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
+            <Button
+              render={<Link href="/fit/train" />}
+              nativeButton={false}
+              size="lg"
+              className="h-11 touch-manipulation rounded-full px-5 sm:w-auto"
+            >
               <Play className="size-4" aria-hidden />
               开始训练
             </Button>
@@ -51,7 +56,7 @@ export function FitDashboard() {
               nativeButton={false}
               size="lg"
               variant="outline"
-              className="rounded-full px-5"
+              className="h-11 touch-manipulation rounded-full px-5 sm:w-auto"
             >
               浏览动作库
             </Button>
@@ -63,7 +68,7 @@ export function FitDashboard() {
         </div>
       </section>
 
-      <section aria-label="训练统计" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="训练统计" className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         <StatCard
           icon={<CalendarDays className="size-4" aria-hidden />}
           label="本周训练"
@@ -100,7 +105,7 @@ export function FitDashboard() {
               </CardTitle>
               <CardDescription>{formatDate(today, { withWeekday: true })}</CardDescription>
             </div>
-            <Button render={<Link href="/fit/calendar" />} nativeButton={false} size="sm" variant="ghost">
+            <Button render={<Link href="/fit/calendar" />} nativeButton={false} size="sm" variant="ghost" className="h-9 touch-manipulation">
               日程
               <ArrowRight className="size-3.5" aria-hidden />
             </Button>
@@ -123,7 +128,7 @@ export function FitDashboard() {
                   render={<Link href="/fit/train" />}
                   nativeButton={false}
                   size="sm"
-                  className="mt-3 rounded-full"
+                  className="mt-3 h-9 touch-manipulation rounded-full"
                 >
                   自由训练
                 </Button>
@@ -147,7 +152,7 @@ export function FitDashboard() {
                       render={<Link href={`/fit/train?template=${template.id}`} />}
                       nativeButton={false}
                       size="sm"
-                      className="shrink-0 rounded-full"
+                      className="h-9 shrink-0 touch-manipulation rounded-full"
                     >
                       <Play className="size-3.5" aria-hidden />
                       开始
@@ -168,7 +173,7 @@ export function FitDashboard() {
               </CardTitle>
               <CardDescription>从模板快速开始</CardDescription>
             </div>
-            <Button render={<Link href="/fit/workouts/new" />} nativeButton={false} size="sm" variant="ghost">
+            <Button render={<Link href="/fit/workouts/new" />} nativeButton={false} size="sm" variant="ghost" className="h-9 touch-manipulation">
               新建
               <ArrowRight className="size-3.5" aria-hidden />
             </Button>
@@ -185,7 +190,7 @@ export function FitDashboard() {
                   nativeButton={false}
                   size="sm"
                   variant="outline"
-                  className="mt-3 rounded-full"
+                  className="mt-3 h-9 touch-manipulation rounded-full"
                 >
                   创建模板
                 </Button>
@@ -228,8 +233,8 @@ export function FitDashboard() {
 
 function StatCard({ icon, label, value, hint }: { icon: React.ReactNode; label: string; value: string; hint: string }) {
   return (
-    <Card className="bg-card/90 ring-foreground/10 border-0 py-4 ring-1">
-      <CardContent className="flex items-start gap-3 px-4">
+    <Card className="bg-card/90 ring-foreground/10 border-0 py-3.5 ring-1">
+      <CardContent className="flex items-start gap-2.5 px-3 sm:px-4">
         <span className="bg-primary/10 text-primary mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg">
           {icon}
         </span>
