@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Camera, Sparkles } from "lucide-react"
+import { Camera, Repeat } from "lucide-react"
 
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { categoryLabel, difficultyLabel, unitLabel, viewLabel } from "@/lib/fit/exercises"
@@ -28,7 +28,11 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
                   : "bg-background/85 text-muted-foreground"
               )}
             >
-              {exercise.aiStatus === "supported" ? "AI 支持" : "仅演示 / 手动"}
+              {exercise.aiStatus === "supported"
+                ? exercise.unit === "seconds"
+                  ? "自动计时"
+                  : "自动计数"
+                : "手动记录"}
             </span>
           </div>
           <span className="text-foreground/15 absolute right-3 -bottom-3 text-5xl font-black tracking-tight select-none">
@@ -50,7 +54,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
               {viewLabel(exercise.view)}
             </span>
             <span className="inline-flex items-center gap-1">
-              <Sparkles className="size-3.5" aria-hidden />
+              <Repeat className="size-3.5" aria-hidden />
               {exercise.unit === "reps" ? "按次数" : "按时长"} · {unitLabel(exercise.unit)}
             </span>
           </div>

@@ -31,15 +31,11 @@ export function FitDashboard() {
     <div className="space-y-8">
       <section className="from-primary/12 relative overflow-hidden rounded-2xl bg-gradient-to-br via-sky-500/5 to-transparent p-5 ring-1 ring-foreground/10 sm:p-8">
         <div className="relative z-10 max-w-2xl">
-          <p className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold">
-            <span className="bg-primary size-1.5 rounded-full" aria-hidden />
-            LOCAL-FIRST AI FITNESS
-          </p>
-          <h1 className="font-heading text-foreground mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
-            把动作做标准，把训练留下来
+          <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">
+            今天练点什么？
           </h1>
           <p className="text-muted-foreground mt-3 text-sm leading-relaxed sm:text-base">
-            摄像头画面与姿态推理都在本机完成。深蹲计数和平板支撑计时已经开放，其余动作先提供演示与手动记录。
+            摄像头画面在本机处理，不会上传。深蹲和平板支撑能自动计数，其他动作用手动记录。
           </p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
             <Button
@@ -73,25 +69,25 @@ export function FitDashboard() {
           icon={<CalendarDays className="size-4" aria-hidden />}
           label="本周训练"
           value={`${weekSessions.length} 次`}
-          hint={`累计 ${sessions.length} 次训练`}
+          hint={`总共 ${sessions.length} 次`}
         />
         <StatCard
           icon={<Flame className="size-4" aria-hidden />}
           label="连续训练"
           value={`${streak} 天`}
-          hint={streak > 0 ? "保持节奏" : "今天开始第一次"}
+          hint={streak > 0 ? "连续训练中" : "今天还没练"}
         />
         <StatCard
           icon={<TrendingUp className="size-4" aria-hidden />}
           label="累计次数"
           value={`${totalReps} 次`}
-          hint="深蹲等按次动作"
+          hint="按次动作的总次数"
         />
         <StatCard
           icon={<Timer className="size-4" aria-hidden />}
           label="有效保持"
           value={totalHoldMs > 0 ? formatDuration(totalHoldMs) : "0 分钟"}
-          hint="平板支撑有效时长"
+          hint="平板支撑累计时长"
         />
       </section>
 
@@ -117,7 +113,7 @@ export function FitDashboard() {
               <div className="border-border/70 bg-muted/30 rounded-xl border border-dashed p-4">
                 <p className="text-sm font-medium">今天还没有安排</p>
                 <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
-                  可以直接开始一次自由训练，或到日程页为模板安排每周计划。
+                  可以直接开始一次自由训练，或到日程页给模板排个计划。
                 </p>
                 {upcoming ? (
                   <p className="text-muted-foreground mt-3 text-xs">
@@ -171,7 +167,7 @@ export function FitDashboard() {
                 <Dumbbell className="text-primary size-4" aria-hidden />
                 我的模板
               </CardTitle>
-              <CardDescription>从模板快速开始</CardDescription>
+              <CardDescription>选一个模板直接开始</CardDescription>
             </div>
             <Button render={<Link href="/fit/workouts/new" />} nativeButton={false} size="sm" variant="ghost" className="h-9 touch-manipulation">
               新建
@@ -183,7 +179,7 @@ export function FitDashboard() {
               <div className="border-border/70 bg-muted/30 rounded-xl border border-dashed p-4">
                 <p className="text-sm font-medium">还没有训练模板</p>
                 <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
-                  把常练的动作编排成模板，开始训练时就不必重复设置组数。
+                  把常练的动作存成模板，下次不用重新设组数。
                 </p>
                 <Button
                   render={<Link href="/fit/workouts/new" />}
@@ -221,9 +217,9 @@ export function FitDashboard() {
           <ShieldCheck className="size-4" aria-hidden />
         </span>
         <div className="text-xs leading-relaxed">
-          <p className="text-foreground font-semibold">隐私优先</p>
+          <p className="text-foreground font-semibold">视频不上传</p>
           <p className="text-muted-foreground mt-1">
-            视频帧只在当前设备处理，不上传服务器；训练记录与模板保存在本浏览器。首次使用需要联网加载模型文件，之后可直接开始。
+            摄像头画面只在你的设备上处理。模板和记录保存在这个浏览器里；第一次使用需要联网加载识别模型。
           </p>
         </div>
       </section>

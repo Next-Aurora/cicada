@@ -5,7 +5,7 @@ import { AlertTriangle, ArrowLeft, Camera, Check, ListChecks, Play, Plus, Sparkl
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { categoryLabel, difficultyLabel, EXERCISES, getExercise, unitLabel, viewLabel } from "@/lib/fit/exercises"
+import { categoryLabel, difficultyLabel, EXERCISES, getExercise, viewLabel } from "@/lib/fit/exercises"
 import { cn } from "@/lib/utils"
 
 type Props = { params: Promise<{ id: string }> }
@@ -46,7 +46,7 @@ export default async function ExerciseDetailPage({ params }: Props) {
                 supported ? "bg-primary text-primary-foreground" : "bg-background/85 text-muted-foreground"
               )}
             >
-              {supported ? "AI 支持" : "仅演示 / 手动"}
+              {supported ? (exercise.unit === "seconds" ? "自动计时" : "自动计数") : "手动记录"}
             </span>
           </div>
           <h1 className="font-heading text-foreground mt-4 text-3xl font-extrabold tracking-tight">{exercise.name}</h1>
@@ -106,7 +106,7 @@ export default async function ExerciseDetailPage({ params }: Props) {
                 <AlertTriangle className="text-amber-500 size-4" aria-hidden />
                 常见错误
               </CardTitle>
-              <CardDescription>训练时优先关注这些动作质量问题。</CardDescription>
+              <CardDescription>训练时先注意这几处。</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               {exercise.errors.map((error) => (
@@ -124,12 +124,12 @@ export default async function ExerciseDetailPage({ params }: Props) {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <Camera className="text-primary size-4" aria-hidden />
-                相机与 AI
+                拍摄与识别
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <InfoRow label="建议视角" value={viewLabel(exercise.view)} />
-              <InfoRow label="计量方式" value={exercise.unit === "reps" ? `按次数（${unitLabel(exercise.unit)}）` : `按时长（${unitLabel(exercise.unit)}）`} />
+              <InfoRow label="计量方式" value={exercise.unit === "reps" ? "按次数" : "按时长"} />
               <InfoRow label="默认安排" value={`${exercise.defaultSets} 组 · ${exercise.restSeconds} 秒休息`} />
               <div
                 className={cn(
@@ -139,7 +139,7 @@ export default async function ExerciseDetailPage({ params }: Props) {
               >
                 <p className="text-foreground flex items-center gap-1.5 font-medium">
                   <Sparkles className="size-3.5" aria-hidden />
-                  {supported ? "本地 AI 已开放" : "AI 评估未开放"}
+                  {supported ? (exercise.unit === "seconds" ? "可以自动计时" : "可以自动计数") : "需要手动记录"}
                 </p>
                 <p className="text-muted-foreground mt-1">{exercise.aiNote}</p>
               </div>
@@ -165,7 +165,7 @@ export default async function ExerciseDetailPage({ params }: Props) {
                 </div>
               </div>
               <div>
-                <p className="text-muted-foreground text-xs">评估指标</p>
+                <p className="text-muted-foreground text-xs">观察指标</p>
                 <ul className="mt-1.5 space-y-1">
                   {exercise.metrics.map((metric) => (
                     <li key={metric} className="text-muted-foreground flex items-center gap-1.5 text-xs">

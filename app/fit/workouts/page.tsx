@@ -15,10 +15,9 @@ export default function WorkoutsPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-primary text-xs font-semibold tracking-wide">WORKOUT TEMPLATES</p>
-          <h1 className="font-heading text-foreground mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">训练模板</h1>
+          <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">训练模板</h1>
           <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-            把动作、组数、次数与休息编排成模板。模板保存在本浏览器，可随时开始训练。
+            把动作、组数、次数和休息排成模板，存在这个浏览器里，随时开始。
           </p>
         </div>
         <Button render={<Link href="/fit/workouts/new" />} nativeButton={false} className="h-10 touch-manipulation rounded-full px-4">

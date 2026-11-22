@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Search, Sparkles } from "lucide-react"
+import { Search } from "lucide-react"
 
 import { ExerciseCard } from "@/components/fit/exercise-card"
 import { Input } from "@/components/ui/input"
@@ -31,10 +31,9 @@ export default function ExercisesPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-primary text-xs font-semibold tracking-wide">EXERCISE LIBRARY</p>
-        <h1 className="font-heading text-foreground mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">动作库</h1>
+        <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">动作库</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-          5 个基础动作。深蹲与平板支撑已经开放本地 AI 评估；其余动作先提供动作说明与手动记录。
+          5 个基础动作。深蹲和平板支撑能自动计数，其他动作用手动记录。
         </p>
       </header>
 
@@ -82,10 +81,7 @@ export default function ExercisesPage() {
         </div>
       </div>
 
-      <div className="text-muted-foreground flex items-center gap-2 text-xs">
-        <Sparkles className="size-3.5" aria-hidden />
-        共 {exercises.length} 个动作
-      </div>
+      <p className="text-muted-foreground text-xs">共 {exercises.length} 个动作</p>
 
       {exercises.length === 0 ? (
         <div className="border-border/70 bg-muted/30 rounded-2xl border border-dashed p-8 text-center">

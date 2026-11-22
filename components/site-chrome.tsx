@@ -8,6 +8,7 @@ import { LocaleSwitch } from "@/components/locale-switch"
 import { useI18n } from "@/components/locale-provider"
 import { PageAtmosphere } from "@/components/page-atmosphere"
 import { SiteHeader } from "@/components/site-header"
+import { cn } from "@/lib/utils"
 
 type SiteChromeProps = {
   children: React.ReactNode
@@ -18,9 +19,10 @@ export function SiteChrome({ children, idleTimeoutMs }: SiteChromeProps) {
   const pathname = usePathname()
   const { m } = useI18n()
   const hideSiteHeader = pathname.startsWith("/g/")
+  const isFit = pathname === "/fit" || pathname.startsWith("/fit/")
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={cn("flex min-h-dvh flex-col", isFit && "pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0")}>
       <PageAtmosphere />
       <IdleSessionGuard timeoutMs={idleTimeoutMs} />
       {hideSiteHeader ? null : <SiteHeader />}

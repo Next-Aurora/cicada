@@ -36,10 +36,13 @@ description: 本仓库的移动端优先 UI 约定。新增页面、改造现有
 
 ## 4. 导航与滚动
 
-- 模块内导航允许横向滚动：`overflow-x-auto no-scrollbar`。
+- **不要叠加第二个横向 header**：站点已有顶部 header 时，模块级导航桌面用左侧栏（`hidden lg:block`），手机用底部 tab bar（`fixed bottom-0 lg:hidden`）。
+- 专注流程页（如实时训练）隐藏底部 tab bar，让训练控制条独占底部，避免两条固定栏叠压。
+- 模块内导航若必须横向滚动，使用 `overflow-x-auto no-scrollbar`。
 - 导航项 `min-h-10`，文字在手机端 `text-xs`，桌面 `sm:text-sm`。
 - 使用 `dvh` 而不是 `vh`；页面根节点避免固定高度导致手机地址栏遮挡。
 - 长列表使用 `space-y-*`，不要用固定像素高度。
+- 说明性/隐私类长文案不要常驻占位：收进 `i` 图标 + hover/focus 气泡（`group`/`group-hover:opacity-100 group-focus-within:opacity-100`，气泡 `role="tooltip"`、`pointer-events-none`），按钮需带 `aria-label`；手机端隐藏时必须在页面正文保留同等信息。
 
 ## 5. 表格/日历/表单
 

@@ -70,14 +70,14 @@ export function createPlankEvaluator(): Evaluator {
 
     if (poseCount === 0) {
       state.holding = false
-      const result = { ...emptyEvaluation("plank"), assessability: "TRACKING_LOST" as const, reason: "等待人体进入画面" }
+      const result = { ...emptyEvaluation("plank"), assessability: "TRACKING_LOST" as const, reason: "等待你进入画面" }
       state.lastEvaluation = result
       return result
     }
 
     if (poseCount > 1) {
       state.holding = false
-      const result = { ...emptyEvaluation("plank"), assessability: "NOT_ASSESSABLE" as const, reason: "检测到多人，请确保画面中只有你一人" }
+      const result = { ...emptyEvaluation("plank"), assessability: "NOT_ASSESSABLE" as const, reason: "画面里有不止一个人，请保持只有你一人" }
       state.lastEvaluation = result
       return result
     }
@@ -105,7 +105,7 @@ export function createPlankEvaluator(): Evaluator {
         validHoldMs: state.validHoldMs,
         interruptedMs: state.interruptedMs,
         assessability: "NOT_ASSESSABLE" as const,
-        reason: "请侧身面对摄像头，正面视角无法评估躯干对齐",
+        reason: "正面看不出身体是否成一条直线，请侧身对着镜头",
       }
       state.lastEvaluation = result
       return result
@@ -119,7 +119,7 @@ export function createPlankEvaluator(): Evaluator {
         validHoldMs: state.validHoldMs,
         interruptedMs: state.interruptedMs,
         assessability: "TRACKING_LOST" as const,
-        reason: "请让肩、髋、踝完整进入画面",
+        reason: "让肩、髋、踝都进入画面",
       }
       state.lastEvaluation = result
       return result
@@ -133,7 +133,7 @@ export function createPlankEvaluator(): Evaluator {
 
     if (!Number.isFinite(alignment) || !Number.isFinite(offsetRatio)) {
       state.holding = false
-      const result = { ...emptyEvaluation("plank"), assessability: "TRACKING_LOST" as const, reason: "关键点位置异常，正在重新获取姿态" }
+      const result = { ...emptyEvaluation("plank"), assessability: "TRACKING_LOST" as const, reason: "没识别清楚，正在重新识别" }
       state.lastEvaluation = result
       return result
     }
@@ -150,7 +150,7 @@ export function createPlankEvaluator(): Evaluator {
         exerciseId: "plank",
         phase: "暂停",
         assessability: "DEGRADED",
-        reason: "帧间隔过长，有效保持计时已暂停",
+        reason: "画面卡顿了，计时暂停",
         coverage: 0,
         quality: state.lastQuality,
         repCount: 0,
@@ -211,7 +211,7 @@ export function createPlankEvaluator(): Evaluator {
       exerciseId: "plank",
       phase: state.holding ? (validPosture ? "保持中" : "需要调整") : "等待保持",
       assessability: validPosture ? "READY" : "DEGRADED",
-      reason: validPosture ? undefined : "身体没有保持在一条直线上，有效计时暂停",
+      reason: validPosture ? undefined : "身体没保持一条直线，计时暂停",
       coverage: 1,
       quality: state.lastQuality,
       repCount: 0,

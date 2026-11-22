@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { ArrowRight, Dumbbell, Play, ShieldCheck, Sparkles, Timer } from "lucide-react"
+import { Activity, ArrowRight, Dumbbell, Play, ShieldCheck, Timer } from "lucide-react"
 
 import { useFitData } from "@/components/fit/fit-data-provider"
 import { LiveTrainer } from "@/components/fit/live-trainer"
@@ -61,18 +61,17 @@ export function TrainingLauncher() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-primary text-xs font-semibold tracking-wide">START TRAINING</p>
-        <h1 className="font-heading text-foreground mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">开始训练</h1>
+        <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">开始训练</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-          选择动作或模板。摄像头与姿态推理在本地运行；未通过 AI 验收的动作会自动进入手动计数/计时。
+          选一个动作或模板。摄像头画面在本机处理；不能自动记录的动作用手动模式。
         </p>
       </header>
 
       <section className="space-y-3">
         <div className="flex items-center gap-2">
-          <Sparkles className="text-primary size-4" aria-hidden />
-          <h2 className="text-sm font-semibold">AI 已支持</h2>
-          <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[11px]">本地推理</span>
+          <Activity className="text-primary size-4" aria-hidden />
+          <h2 className="text-sm font-semibold">能自动记录</h2>
+          <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[11px]">本机处理</span>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {supported.map((exercise) => (
@@ -104,7 +103,7 @@ export function TrainingLauncher() {
         <div className="flex items-center gap-2">
           <Dumbbell className="text-primary size-4" aria-hidden />
           <h2 className="text-sm font-semibold">全部动作</h2>
-          <span className="text-muted-foreground text-[11px]">未开放 AI 的动作使用手动模式</span>
+          <span className="text-muted-foreground text-[11px]">不支持的动作用手动模式</span>
         </div>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {EXERCISES.map((exercise) => (
@@ -117,7 +116,12 @@ export function TrainingLauncher() {
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{exercise.name}</p>
                 <p className="text-muted-foreground text-[11px]">
-                  {exercise.aiStatus === "supported" ? "AI 辅助" : "演示 / 手动"} · {viewLabel(exercise.view)}
+                  {exercise.aiStatus === "supported"
+                    ? exercise.unit === "seconds"
+                      ? "自动计时"
+                      : "自动计数"
+                    : "手动记录"}{" "}
+                  · {viewLabel(exercise.view)}
                 </p>
               </div>
               <Play className="text-primary size-4 shrink-0" aria-hidden />
@@ -179,7 +183,7 @@ export function TrainingLauncher() {
         <div className="space-y-1">
           <p className="text-foreground font-medium">训练前提示</p>
           <p className="text-muted-foreground leading-relaxed">
-            确保全身入镜、光线充足；深蹲与平板支撑建议侧身面对镜头。首次训练需要联网加载模型，之后可直接开始。
+            全身入镜、光线充足；深蹲和平板支撑侧身对着镜头。第一次使用要联网加载识别模型，之后可直接开始。
           </p>
         </div>
       </div>

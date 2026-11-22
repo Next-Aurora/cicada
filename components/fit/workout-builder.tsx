@@ -263,7 +263,7 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
                         onChange={(value) => updateItem(item.id, { restSeconds: value })}
                       />
                       <div className="flex flex-col justify-end">
-                        <span className="text-muted-foreground mb-1 text-xs">AI 辅助</span>
+                        <span className="text-muted-foreground mb-1 text-xs">自动计数</span>
                         <button
                           type="button"
                           disabled={!supported}
@@ -277,7 +277,7 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
                           )}
                         >
                           <Sparkles className="size-3.5" aria-hidden />
-                          {supported ? (item.aiEnabled ? "已开启" : "已关闭") : "不可用"}
+                          {supported ? (item.aiEnabled ? "已开启" : "已关闭") : "不支持"}
                         </button>
                       </div>
                     </CardContent>
@@ -323,7 +323,7 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
                     <p className="truncate text-sm font-medium">{exercise.name}</p>
                     <p className="text-muted-foreground text-[11px]">
                       {exercise.unit === "reps" ? "按次数" : "按时长"} ·{" "}
-                      {exercise.aiStatus === "supported" ? "AI 支持" : "手动"}
+                      {exercise.aiStatus === "supported" ? "自动计数" : "手动"}
                     </p>
                   </div>
                   <Plus className="text-primary size-4 shrink-0" aria-hidden />
@@ -337,7 +337,7 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
               小提示
             </p>
             <p className="text-muted-foreground mt-1">
-              未通过 AI 验收的动作只能手动计数/计时，模板中会明确标记，不会伪装成 AI 已支持。
+              不支持自动识别的动作只能手动记录，列表里会标出来。
             </p>
           </div>
         </aside>

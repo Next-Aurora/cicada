@@ -98,7 +98,8 @@ workers/fit-pose.worker.ts
 
 - 手机为默认训练设备：训练页使用竖屏视频区域、视频内 HUD 和固定底部控制条。
 - 主要按钮 ≥44px；训练控制使用 `h-12`，次要操作在手机端隐藏或改为横向快捷入口。
-- 模块导航横向滚动，隐藏滚动条；页面容器为固定底栏预留 `pb-24`。
+- 不叠加第二个横向 header：桌面端使用左侧工作台侧栏，手机端使用底部 tab bar；训练页隐藏模块 tab bar，让训练控制条独占底部。
+- 页面容器为固定底栏预留 `pb-24`，站点外壳为模块 tab bar 预留安全区空间。
 - 摄像头失败时保留“手动开始”路径，手动模式不依赖摄像头。
 - 详情与验收清单见 [`.github/skills/mobile-first-ui/SKILL.md`](../.github/skills/mobile-first-ui/SKILL.md)。
 

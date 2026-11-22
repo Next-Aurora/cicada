@@ -26,8 +26,7 @@ export function SessionReport({ session }: { session: SessionRecord }) {
       <section className="from-primary/12 relative overflow-hidden rounded-2xl bg-gradient-to-br via-sky-500/5 to-transparent p-6 ring-1 ring-foreground/10 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-primary text-xs font-semibold tracking-wide">SESSION REPORT</p>
-            <h1 className="font-heading text-foreground mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{session.title}</h1>
+            <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">{session.title}</h1>
             <p className="text-muted-foreground mt-1 text-sm">
               {formatDateTime(session.startedAt)} · {formatDuration(session.durationMs)}
             </p>
@@ -49,7 +48,7 @@ export function SessionReport({ session }: { session: SessionRecord }) {
       </section>
 
       <section className="grid gap-3 sm:grid-cols-3">
-        <StatCard icon={<Target className="size-4" aria-hidden />} label="动作质量" value={session.avgQuality !== null ? `${session.avgQuality} 分` : "不可评估"} hint="仅汇总可评估指标" />
+        <StatCard icon={<Target className="size-4" aria-hidden />} label="动作质量" value={session.avgQuality !== null ? `${session.avgQuality} 分` : "无法评分"} hint="只统计能识别的动作" />
         <StatCard icon={<Clock className="size-4" aria-hidden />} label="训练时长" value={formatDuration(session.durationMs)} hint={`${session.sets.length} 个组结果`} />
         <StatCard
           icon={<MessageSquare className="size-4" aria-hidden />}
@@ -65,7 +64,7 @@ export function SessionReport({ session }: { session: SessionRecord }) {
             <Dumbbell className="text-primary size-4" aria-hidden />
             组结果
           </CardTitle>
-          <CardDescription>服务端不存在时，这些结果只保存在本浏览器。</CardDescription>
+          <CardDescription>结果只保存在这个浏览器里。</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {session.sets.map((set) => {
@@ -85,7 +84,7 @@ export function SessionReport({ session }: { session: SessionRecord }) {
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">
                     <span className="bg-muted rounded-full px-2 py-0.5">
-                      质量 {set.quality !== null ? `${set.quality} 分` : "不可评估"}
+                      质量 {set.quality !== null ? `${set.quality} 分` : "无法评分"}
                     </span>
                     <span className="bg-muted rounded-full px-2 py-0.5">覆盖率 {Math.round(set.coverage * 100)}%</span>
                   </div>
@@ -119,15 +118,15 @@ export function SessionReport({ session }: { session: SessionRecord }) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Sparkles className="text-primary size-4" aria-hidden />
-            AI 评估快照
+            识别环境
           </CardTitle>
-          <CardDescription>用于解释历史结果；模型或规则升级不会改写已完成训练。</CardDescription>
+          <CardDescription>记录这次训练用的识别版本，方便对照老记录。</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-2 text-xs sm:grid-cols-2">
           <InfoRow label="引擎版本" value={session.engine.engineVersion} />
           <InfoRow label="姿态模型" value={session.engine.poseModel} />
-          <InfoRow label="推理后端" value={session.engine.delegate} />
-          <InfoRow label="数据来源" value={session.source === "ai" ? "AI 评估" : session.source === "manual" ? "手动记录" : "混合"} />
+          <InfoRow label="运算方式" value={session.engine.delegate} />
+          <InfoRow label="数据来源" value={session.source === "ai" ? "自动计数" : session.source === "manual" ? "手动记录" : "混合"} />
         </CardContent>
       </Card>
 
@@ -142,7 +141,7 @@ export function SessionReport({ session }: { session: SessionRecord }) {
 
       <div className="text-muted-foreground flex items-start gap-2 rounded-xl border border-border/60 bg-muted/20 p-3 text-[11px] leading-relaxed">
         <Check className="text-primary mt-0.5 size-3.5 shrink-0" aria-hidden />
-        AI 反馈仅用于健身动作辅助，不是医疗建议或伤病诊断。动作质量分只在可评估指标覆盖足够时显示。
+        提示只用于动作参考，不能代替医疗建议。分数只在识别数据足够时显示。
       </div>
     </div>
   )

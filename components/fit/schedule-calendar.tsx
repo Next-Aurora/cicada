@@ -54,10 +54,9 @@ export function ScheduleCalendar() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-primary text-xs font-semibold tracking-wide">TRAINING CALENDAR</p>
-        <h1 className="font-heading text-foreground mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">训练日程</h1>
+        <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">训练日程</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-          为模板安排单次或每周重复训练。日程保存在当前浏览器；重复规则按本地日期生成。
+          给模板安排单次或每周的训练，日程保存在这个浏览器里。
         </p>
       </header>
 
@@ -65,7 +64,7 @@ export function ScheduleCalendar() {
         <Card className="bg-card/80 ring-foreground/10 border-0 ring-1">
           <CardHeader>
             <CardTitle className="text-base">先创建一个模板</CardTitle>
-            <CardDescription>日程需要关联训练模板。创建后即可安排每周计划。</CardDescription>
+            <CardDescription>日程要关联一个模板，先建模板就能排每周计划。</CardDescription>
           </CardHeader>
           <CardContent>
             <Button render={<Link href="/fit/workouts/new" />} nativeButton={false} className="rounded-full">

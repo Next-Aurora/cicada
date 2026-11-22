@@ -9,9 +9,9 @@ import {
   CirclePause,
   CirclePlay,
   Flag,
+  Info,
   Loader2,
   SkipForward,
-  Sparkles,
   Timer,
   VideoOff,
   Volume2,
@@ -19,6 +19,7 @@ import {
 } from "lucide-react"
 
 import { useFitData } from "@/components/fit/fit-data-provider"
+import { useFitFocus } from "@/components/fit/fit-focus"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatClock } from "@/lib/fit/date"
@@ -52,20 +53,21 @@ type PendingAction =
   | { kind: "finish" }
 
 const ASSESSABILITY_LABELS: Record<FrameEvaluation["assessability"], string> = {
-  READY: "可评估",
-  DEGRADED: "部分可评估",
-  NOT_ASSESSABLE: "不可评估",
-  TRACKING_LOST: "等待人体",
+  READY: "正常",
+  DEGRADED: "部分可用",
+  NOT_ASSESSABLE: "无法识别",
+  TRACKING_LOST: "没检测到人",
 }
 
 export function LiveTrainer({ plan, onFinish, onExit }: Props) {
   const { data, updateSettings } = useFitData()
+  const { setFocus } = useFitFocus()
   const settings = data.settings
 
   const [stage, setStage] = useState<Stage>("prep")
   const [runtimeStatus, setRuntimeStatus] = useState<RuntimeStatus>("idle")
   const [error, setError] = useState("")
-  const [notice, setNotice] = useState<Notice>({ kind: "good", text: "准备就绪 · 视频仅在本机处理" })
+  const [notice, setNotice] = useState<Notice>({ kind: "good", text: "准备就绪 · 画面只在本机处理" })
   const [delegate, setDelegate] = useState<Delegate>("CPU")
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([])
   const [deviceId, setDeviceId] = useState(settings.lastDeviceId)
@@ -143,6 +145,11 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
     voiceRef.current.setEnabled(settings.voiceEnabled)
     voiceRef.current.setRate(settings.voiceRate)
   }, [settings.voiceEnabled, settings.voiceRate])
+
+  useEffect(() => {
+    setFocus(true)
+    return () => setFocus(false)
+  }, [setFocus])
 
   useEffect(() => {
     return () => {
@@ -479,7 +486,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
   }
 
   const endTraining = () => {
-    if (!window.confirm("结束本次训练？已完成的组会保存为训练记录。")) return
+    if (!window.confirm("结束本次训练？已完成的组会保存到记录里。")) return
     finishSessionRef.current()
   }
 
@@ -498,8 +505,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
     <div className="space-y-5 pb-24 sm:pb-0">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-primary text-xs font-semibold tracking-wide">LIVE TRAINING</p>
-          <h1 className="font-heading text-foreground mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{plan.title}</h1>
+          <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">{plan.title}</h1>
           <p className="text-muted-foreground mt-1 text-sm">
             {totalSets} 组 · 已完成 {completedSets.length} 组
           </p>
@@ -565,7 +571,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                 <div>
                   <p className="text-sm font-semibold">准备好摄像头后开始</p>
                   <p className="mt-1 max-w-sm text-xs text-white/70">
-                    请确保全身入镜、光线充足。深蹲与平板支撑建议侧身面对镜头；视频帧只在本地处理。
+                    全身进入画面、光线充足。深蹲和平板支撑侧身对着镜头；画面只在本机处理。
                   </p>
                 </div>
                 <Button
@@ -620,7 +626,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/80 text-white">
                 <VideoOff className="size-8" aria-hidden />
                 <p className="text-sm font-semibold">手动训练模式</p>
-                <p className="text-xs text-white/70">未启用摄像头，使用下方按钮记录次数或计时</p>
+                <p className="text-xs text-white/70">没开摄像头，用下方按钮记次数或计时</p>
               </div>
             ) : null}
 
@@ -628,7 +634,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/70 text-white">
                 <CirclePause className="size-8" aria-hidden />
                 <p className="text-sm font-semibold">已暂停</p>
-                <p className="text-xs text-white/70">恢复后会重新评估当前姿态</p>
+                <p className="text-xs text-white/70">继续后会重新识别动作</p>
               </div>
             ) : null}
 
@@ -646,7 +652,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                     </div>
                     <div className="shrink-0 text-right text-[11px] text-white/80">
                       <p>目标 {target} {isSeconds ? "秒" : "次"}</p>
-                      <p>{aiActive ? (snapshot?.quality != null ? `${snapshot.quality} 分` : "评估中") : "手动"}</p>
+                      <p>{aiActive ? (snapshot?.quality != null ? `${snapshot.quality} 分` : "识别中") : "手动"}</p>
                     </div>
                   </div>
                   {isSeconds ? (
@@ -660,7 +666,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
 
             {stage === "active" && !paused && snapshot?.assessability === "NOT_ASSESSABLE" ? (
               <div className="absolute inset-x-3 bottom-28 rounded-lg bg-amber-500/90 px-3 py-2 text-xs font-medium text-amber-950 sm:bottom-3">
-                {snapshot.reason ?? "当前画面无法可靠评估，请调整位置或确保单人入镜"}
+                {snapshot.reason ?? "画面里看不清，调整一下位置，确保只有你一个人"}
               </div>
             ) : null}
           </div>
@@ -682,7 +688,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                   完成本组
                 </Button>
                 <span className="text-muted-foreground ml-auto text-xs">
-                  {useAi ? "AI 计数中" : "手动记录"} · {supported ? "本地推理" : "仅演示"}
+                  {useAi ? "自动计数中" : "手动记录"} · {supported ? "本机处理" : "手动"}
                 </span>
               </>
             ) : null}
@@ -699,9 +705,9 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
           </div>
 
           <div className="grid grid-cols-3 gap-2">
-            <MetricBox label="推理耗时 P95" value={metrics.samples ? `${metrics.p95.toFixed(0)} ms` : "—"} />
-            <MetricBox label="有效帧率" value={metrics.samples ? `${metrics.fps.toFixed(1)} FPS` : "—"} />
-            <MetricBox label="可评估性" value={assessabilityText} />
+            <MetricBox label="识别耗时 P95" value={metrics.samples ? `${metrics.p95.toFixed(0)} ms` : "—"} />
+            <MetricBox label="画面帧率" value={metrics.samples ? `${metrics.fps.toFixed(1)} FPS` : "—"} />
+            <MetricBox label="识别状态" value={assessabilityText} />
           </div>
         </div>
 
@@ -715,7 +721,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                 </span>
               </CardTitle>
               <CardDescription>
-                目标 {target} {isSeconds ? "秒" : "次"} · {aiActive ? "AI 辅助" : "手动"}
+                目标 {target} {isSeconds ? "秒" : "次"} · {aiActive ? "自动计数" : "手动"}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -743,22 +749,20 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-muted-foreground">动作质量</span>
-                    <span className="font-medium">{snapshot.quality !== null ? `${snapshot.quality} 分` : "不可评估"}</span>
+                    <span className="font-medium">{snapshot.quality !== null ? `${snapshot.quality} 分` : "无法评分"}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">指标覆盖率</span>
+                    <span className="text-muted-foreground">识别覆盖</span>
                     <span className="font-medium">{Math.round(snapshot.coverage * 100)}%</span>
                   </div>
                 </div>
               ) : aiActive ? (
                 <p className="text-muted-foreground text-xs leading-relaxed">
-                  启动摄像头后，这里会显示动作阶段、质量分与指标覆盖率。
+                  启动摄像头后，这里会显示动作阶段和评分。
                 </p>
               ) : (
                 <p className="text-muted-foreground text-xs leading-relaxed">
-                  {supported
-                    ? "当前动作已关闭 AI 辅助，使用手动计数/计时。"
-                    : "该动作尚未通过 AI 验收，本期只提供演示与手动记录。"}
+                  {supported ? "已关闭自动计数，用下方按钮记录。" : "这个动作暂不支持自动识别，用下方按钮记录。"}
                 </p>
               )}
 
@@ -784,7 +788,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                 <Activity className="text-primary size-4" aria-hidden />
                 已完成
               </CardTitle>
-              <CardDescription>{completedSets.length} 组已保存到本次训练</CardDescription>
+              <CardDescription>{completedSets.length} 组已记录到本次训练</CardDescription>
             </CardHeader>
             <CardContent className="space-y-1.5">
               {completedSets.length === 0 ? (
@@ -805,17 +809,17 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
           <div className="border-primary/20 bg-primary/5 rounded-xl border p-3 text-xs leading-relaxed">
             <p className="text-foreground flex items-center gap-1.5 font-medium">
               <Check className="text-primary size-3.5" aria-hidden />
-              {aiActive ? "本地推理" : "数据与隐私"}
+              {aiActive ? "画面不上传" : "数据与隐私"}
             </p>
             <p className="text-muted-foreground mt-1">
-              {aiActive ? "姿态模型在浏览器 Worker 中运行，视频帧不会上传。" : "手动模式不上传任何摄像头数据，也不会进行姿态推理。"}
+              {aiActive ? "识别在浏览器里完成，摄像头画面不会上传。" : "手动模式不会用到摄像头，也不会上传任何数据。"}
             </p>
           </div>
 
           {stage === "prep" && willUseAi ? (
             <div className="text-muted-foreground flex items-start gap-2 text-xs leading-relaxed">
-              <Sparkles className="text-primary mt-0.5 size-3.5 shrink-0" aria-hidden />
-              首次启动需要联网加载 MediaPipe 模型与 WASM；如果浏览器不支持，仍可使用手动模式。
+              <Info className="text-primary mt-0.5 size-3.5 shrink-0" aria-hidden />
+              第一次启动要联网加载识别模型；浏览器不支持时仍然能用手动模式。
             </div>
           ) : null}
         </aside>

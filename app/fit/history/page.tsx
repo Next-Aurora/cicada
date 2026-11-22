@@ -15,10 +15,9 @@ export default function HistoryPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-primary text-xs font-semibold tracking-wide">TRAINING HISTORY</p>
-        <h1 className="font-heading text-foreground mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">训练记录</h1>
+        <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">训练记录</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-          每次训练结束会保存组结果、质量分与反馈事件。报告页可查看每个动作的完成情况和 AI 评估快照。
+          每次训练结束会存下每组的结果和提示，点开可以看每组详情。
         </p>
       </header>
 

@@ -118,7 +118,7 @@ export function createSquatEvaluator(): Evaluator {
         ...emptyEvaluation("squat"),
         repCount: state.repCount,
         assessability: "TRACKING_LOST",
-        reason: "等待人体进入画面",
+        reason: "等待你进入画面",
       }
       state.lastEvaluation = result
       return result
@@ -131,7 +131,7 @@ export function createSquatEvaluator(): Evaluator {
         ...emptyEvaluation("squat"),
         repCount: state.repCount,
         assessability: "NOT_ASSESSABLE",
-        reason: "检测到多人，请确保画面中只有你一人",
+        reason: "画面里有不止一个人，请保持只有你一人",
       }
       state.lastEvaluation = result
       return result
@@ -174,7 +174,7 @@ export function createSquatEvaluator(): Evaluator {
         ...emptyEvaluation("squat"),
         repCount: state.repCount,
         assessability: "TRACKING_LOST",
-        reason: "请让髋、膝、踝完整进入画面",
+        reason: "让髋、膝、踝都进入画面",
       }
       state.lastEvaluation = result
       return result
@@ -186,7 +186,7 @@ export function createSquatEvaluator(): Evaluator {
         ...emptyEvaluation("squat"),
         repCount: state.repCount,
         assessability: "TRACKING_LOST",
-        reason: "关键点位置异常，正在重新获取姿态",
+        reason: "没识别清楚，正在重新识别",
       }
       state.lastEvaluation = result
       return result
@@ -204,7 +204,7 @@ export function createSquatEvaluator(): Evaluator {
         ...emptyEvaluation("squat"),
         repCount: state.repCount,
         assessability: "DEGRADED",
-        reason: "帧间隔过长，已重置本组动作状态",
+        reason: "画面卡顿了，本组重新开始",
         metrics: { kneeAngle: round(kneeAngle) },
       }
       state.lastEvaluation = result
@@ -313,7 +313,7 @@ export function createSquatEvaluator(): Evaluator {
       exerciseId: "squat",
       phase: phaseLabel(state.phase),
       assessability,
-      reason: upperReady ? undefined : "上半身关键点不完整，仅评估下蹲幅度",
+      reason: upperReady ? undefined : "看不到上半身，只判断下蹲幅度",
       coverage,
       quality,
       repCount: state.repCount,
