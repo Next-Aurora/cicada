@@ -12,6 +12,7 @@
 | 出生信息   | 不强制、第一期不入库；页面说明补全后更贴合个人节奏             |
 | LLM        | DeepSeek；配了 `DESTINY_DIET_LLM_API_KEY` 就调用，失败回兜底库 |
 | 第一期范围 | 今日食签 + 兜底库 + LLM 改写                                   |
+| 第二期范围 | 今日页打卡 + 快捷链接；邮件催打卡仍不做                       |
 
 ## 1. 第一期目标
 
@@ -72,6 +73,8 @@ DESTINY_DIET_LLM_API_KEY=
 DESTINY_DIET_LLM_BASE_URL=https://api.deepseek.com
 DESTINY_DIET_LLM_MODEL=deepseek-flash
 DESTINY_DIET_LLM_TIMEOUT_MS=8000
+DESTINY_USER_TOKEN_SALT=
+ACTION_TOKEN_SECRET=
 ```
 
 本地可把 `NEXT_PUBLIC_DIET_HOST` 设为 `diet.localhost`，用 `http://diet.localhost:3000` 打开。未设子域名时，仍可用主站 `/diet` 调试。
@@ -84,10 +87,14 @@ DESTINY_DIET_LLM_TIMEOUT_MS=8000
 
 ### 第二期：免登录打卡
 
-- 页面 `/diet/checkin/quick`
-- `GET` 只读验签预检，零写库；用户确认后 `POST .../confirm`
-- 表 `diet_checkins` 放 cicadar-api
+- 今日页可按 `lunch|tea|evening|ad_hoc` 打卡，动作为 `kept|overate|no_bloating|skipped`
+- 未登录用 HttpOnly Cookie `diet_guest`；登录后用 `user.id` 经 HMAC 得到 `user_token`
+- 站点 BFF：`GET/POST /api/diet/checkin`，`POST /api/diet/checkin/quick/link`
+- 页面 `/diet/checkin/quick`（子域名 `/checkin/quick`）
+- `GET /api/diet/checkin/quick` 只读验签预检，零写库；用户确认后 `POST /api/diet/checkin/quick/confirm`
+- 表 `diet_checkins` 放 cicadar-api，唯一键 `user_token + checkin_date + window_slot`
 - 防止邮件安全扫描器打开链接就写库
+- 邮件催打卡仍不做；今日页可复制快捷链接
 
 ### 第三期：可选出生信息
 
@@ -136,3 +143,12 @@ DESTINY_DIET_LLM_TIMEOUT_MS=8000
 - [ ] 有 DeepSeek 密钥时走改写，失败回兜底
 - [ ] 兜底库测试能拦住违规样本
 - [ ] 页脚保留非医疗声明
+
+## 7. 第二期验收
+
+- [ ] 今日页可打卡，刷新后仍能看到本时段结果
+- [ ] 未登录可打卡；登录用户身份不暴露主站 `user.id`
+- [ ] 今日页可生成并复制快捷链接
+- [ ] 打开快捷链接只预览，点选后才写入
+- [ ] 子域名 `/checkin/quick` 能打开同一页
+- [ ] `diet_checkins` 按人、日、时段唯一，重复确认会覆盖

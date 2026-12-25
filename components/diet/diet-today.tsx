@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 
+import { DietCheckin } from "@/components/diet/diet-checkin"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -160,6 +161,8 @@ export function DietToday() {
           </Card>
         </article>
       ) : null}
+
+      <DietCheckin />
 
       <aside className="border-border/70 bg-muted/40 mt-8 rounded-2xl border px-4 py-4">
         <p className="text-sm font-medium">{copy.birthTitle}</p>

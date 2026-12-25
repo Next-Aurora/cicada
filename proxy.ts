@@ -65,6 +65,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(url)
   }
 
+  if (pathname === "/checkin/quick" || pathname.startsWith("/checkin/")) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/diet${pathname}`
+    return NextResponse.rewrite(url)
+  }
+
   return NextResponse.redirect(new URL(pathname + request.nextUrl.search, mainOrigin()))
 }
 

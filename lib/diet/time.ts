@@ -63,3 +63,27 @@ export function resolveSolarTerm(dateText: string) {
 export function isDietSceneTag(value: unknown): value is import("./types").DietSceneTag {
   return value === "daily_anchor" || value === "tea" || value === "meal" || value === "rescue"
 }
+
+export function isDietWindowSlot(value: unknown): value is import("./types").DietWindowSlot {
+  return value === "lunch" || value === "tea" || value === "evening" || value === "ad_hoc"
+}
+
+export function isDietCheckinAction(value: unknown): value is import("./types").DietCheckinAction {
+  return value === "kept" || value === "overate" || value === "no_bloating" || value === "skipped"
+}
+
+export function resolveHongKongHour(date: Date = new Date(), timeZone = "Asia/Hong_Kong") {
+  const hour = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).format(date)
+  return Number(hour)
+}
+
+export function resolveWindowSlot(date: Date = new Date(), timeZone = "Asia/Hong_Kong"): import("./types").DietWindowSlot {
+  const hour = resolveHongKongHour(date, timeZone)
+  if (hour >= 5 && hour < 14) return "lunch"
+  if (hour >= 14 && hour < 17) return "tea"
+  return "evening"
+}

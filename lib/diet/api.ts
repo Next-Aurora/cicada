@@ -1,0 +1,73 @@
+import { isDietCheckinAction, isDietWindowSlot } from "./time"
+import type { DietCheckinAction, DietCheckinRecord, DietCheckinSource, DietWindowSlot } from "./types"
+
+function apiBase() {
+  return process.env.CICADA_API_URL?.trim().replace(/\/$/, "") ?? ""
+}
+
+function internalToken() {
+  return process.env.CICADA_INTERNAL_TOKEN?.trim() ?? ""
+}
+
+export function isDietStoreConfigured() {
+  return Boolean(apiBase() && internalToken())
+}
+
+async function callDietApi(path: string, init?: RequestInit) {
+  const base = apiBase()
+  const token = internalToken()
+  if (!base || !token) {
+    throw new Error("DIET_STORE_UNCONFIGURED")
+  }
+  const response = await fetch(`${base}${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      "X-Cicada-Internal-Token": token,
+      ...(init?.headers ?? {}),
+    },
+    cache: "no-store",
+  })
+  const payload = (await response.json().catch(() => ({}))) as Record<string, unknown>
+  if (!response.ok) {
+    const message = typeof payload.message === "string" ? payload.message : "打卡服务暂时不可用。"
+    throw new Error(message)
+  }
+  return payload
+}
+
+export async function listDietCheckins(userToken: string, date: string) {
+  const query = new URLSearchParams({ userToken, date })
+  const payload = await callDietApi(`/internal/diet/checkins?${query.toString()}`)
+  const rows = Array.isArray(payload.checkins) ? payload.checkins : []
+  const checkins: DietCheckinRecord[] = []
+  for (const row of rows) {
+    if (!row || typeof row !== "object") continue
+    const item = row as Record<string, unknown>
+    const windowSlot = item.windowSlot ?? item.WindowSlot
+    const action = item.action ?? item.Action
+    const source = item.source ?? item.Source
+    if (!isDietWindowSlot(windowSlot) || !isDietCheckinAction(action)) continue
+    checkins.push({
+      windowSlot,
+      action,
+      source: source === "quick_link" || source === "buddy_receipt" || source === "web_card" ? source : "web_card",
+      updatedAt: typeof item.updatedAt === "string" ? item.updatedAt : undefined,
+    })
+  }
+  return checkins
+}
+
+export async function upsertDietCheckin(input: {
+  userToken: string
+  checkinDate: string
+  windowSlot: DietWindowSlot
+  action: DietCheckinAction
+  source: DietCheckinSource
+  userTz: string
+}) {
+  return callDietApi("/internal/diet/checkins", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+}

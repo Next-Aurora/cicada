@@ -60,6 +60,33 @@ export type Messages = {
     birthTitle: string
     birthBody: string
     disclaimer: string
+    checkinTitle: string
+    checkinLead: string
+    checkinLoading: string
+    checkinError: string
+    checkinSaved: string
+    checkinCurrent: string
+    checkinEmpty: string
+    slotLunch: string
+    slotTea: string
+    slotEvening: string
+    slotAdHoc: string
+    actionKept: string
+    actionOverate: string
+    actionNoBloating: string
+    actionSkipped: string
+    makeQuickLink: string
+    copyLink: string
+    copied: string
+    copyFailed: string
+    quickEyebrow: string
+    quickHeadline: string
+    quickLead: string
+    quickHint: string
+    quickMissing: string
+    quickInvalid: string
+    quickSaved: string
+    backToday: string
   }
   guides: {
     title: string
@@ -263,6 +290,33 @@ const zh: Messages = {
     birthTitle: "怎样更精准",
     birthBody: "当前食签按日期、节气和场景生成。若以后补全出生信息，可以按个人节奏对齐得更准；现在不填也可以继续使用。",
     disclaimer: "仅提供日常饮食灵感与情绪陪伴，不构成医疗、诊断或营养处方建议。",
+    checkinTitle: "今日打卡",
+    checkinLead: "记下这一时段吃得怎样。未登录也可以打卡，快捷链接只预览、确认后才写入。",
+    checkinLoading: "正在读取打卡…",
+    checkinError: "打卡暂时不可用，请稍后再试。",
+    checkinSaved: "已记下这一时段。",
+    checkinCurrent: "本时段已记：",
+    checkinEmpty: "这个时段还没有打卡。",
+    slotLunch: "午餐",
+    slotTea: "午茶",
+    slotEvening: "晚间",
+    slotAdHoc: "临时",
+    actionKept: "守住了",
+    actionOverate: "吃多了",
+    actionNoBloating: "没怎么胀",
+    actionSkipped: "先跳过",
+    makeQuickLink: "生成快捷链接",
+    copyLink: "复制",
+    copied: "已复制",
+    copyFailed: "复制失败，请手动选中链接。",
+    quickEyebrow: "快捷 · 打卡",
+    quickHeadline: "确认这一时段",
+    quickLead: "打开链接只会看到预览。点选结果后才会记下。",
+    quickHint: "邮件或聊天里的链接被扫描时，不会自动打卡。",
+    quickMissing: "缺少打卡链接参数。",
+    quickInvalid: "打卡链接无效或已过期。",
+    quickSaved: "已记下：",
+    backToday: "回到今日食签",
   },
   guides: {
     title: "旅行攻略",
@@ -459,6 +513,33 @@ const en: Messages = {
       "Today's card uses the date, solar term, and scene. Birth details can align it more closely later; you can keep using it without them.",
     disclaimer:
       "For everyday meal inspiration and emotional company only. Not medical, diagnostic, or nutrition advice.",
+    checkinTitle: "Today's check-in",
+    checkinLead: "Log how this window went. You can check in without signing in. Quick links only preview until you confirm.",
+    checkinLoading: "Loading check-ins…",
+    checkinError: "Check-in is unavailable right now. Please try again.",
+    checkinSaved: "Saved for this window.",
+    checkinCurrent: "This window: ",
+    checkinEmpty: "No check-in for this window yet.",
+    slotLunch: "Lunch",
+    slotTea: "Tea",
+    slotEvening: "Evening",
+    slotAdHoc: "Anytime",
+    actionKept: "Kept it",
+    actionOverate: "Overate",
+    actionNoBloating: "No bloating",
+    actionSkipped: "Skipped",
+    makeQuickLink: "Make a quick link",
+    copyLink: "Copy",
+    copied: "Copied",
+    copyFailed: "Copy failed. Please select the link yourself.",
+    quickEyebrow: "Quick · check-in",
+    quickHeadline: "Confirm this window",
+    quickLead: "Opening the link only shows a preview. The check-in is saved after you choose a result.",
+    quickHint: "Mail or chat scanners will not write a check-in.",
+    quickMissing: "This check-in link is missing its token.",
+    quickInvalid: "This check-in link is invalid or expired.",
+    quickSaved: "Saved: ",
+    backToday: "Back to today's card",
   },
   guides: {
     title: "Travel guides",
@@ -656,6 +737,33 @@ const yue: Messages = {
     birthTitle: "点样更精准",
     birthBody: "而家食签按日期、节气同场景生成。以后补全出生资料，可以按个人节奏对齐得更准；而家唔填都可以继续用。",
     disclaimer: "只提供日常饮食灵感同情绪陪伴，唔构成医疗、诊断或营养处方建议。",
+    checkinTitle: "今日打卡",
+    checkinLead: "记低呢个时段食得点。未登录都可以打卡，快捷链接只预览，确认之后先写入。",
+    checkinLoading: "读紧打卡…",
+    checkinError: "打卡暂时用唔到，请阵间再试。",
+    checkinSaved: "已经记低呢个时段。",
+    checkinCurrent: "呢个时段已记：",
+    checkinEmpty: "呢个时段仲未打卡。",
+    slotLunch: "午餐",
+    slotTea: "午茶",
+    slotEvening: "晚间",
+    slotAdHoc: "临时",
+    actionKept: "守住咗",
+    actionOverate: "食多咗",
+    actionNoBloating: "冇点胀",
+    actionSkipped: "先跳过",
+    makeQuickLink: "产生快捷链接",
+    copyLink: "复制",
+    copied: "已复制",
+    copyFailed: "复制失败，请自己拣选链接。",
+    quickEyebrow: "快捷 · 打卡",
+    quickHeadline: "确认呢个时段",
+    quickLead: "打开链接只会睇到预览。拣完结果先会记低。",
+    quickHint: "邮件或者倾偈入面嘅链接就算被扫描，都唔会自动打卡。",
+    quickMissing: "打卡链接缺少参数。",
+    quickInvalid: "打卡链接无效或者已经过期。",
+    quickSaved: "已记低：",
+    backToday: "返去今日食签",
   },
   guides: {
     title: "旅行攻略",
