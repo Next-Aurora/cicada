@@ -8,6 +8,7 @@
 | **版本发布流水线** | `main` 推送后 GitHub Actions 跑 [semantic-release](../.releaserc)：分析 Conventional Commits、更新 `CHANGELOG.md` / 版本号、创建 GitHub Release（**不**发 npm） |
 | **自建 Docker / Portainer** | `Dockerfile` + `docker-compose.yml`；`v*` tag 触发 [docker-build.yml](../.github/workflows/docker-build.yml) 推镜像并更新 Portainer Stack（与 Vercel 并行，见 [README.docker.md](../README.docker.md)） |
 | **健身训练 `/fit`** | 本地 MediaPipe 姿态推理，训练页为「左参考骨架 / 右实时画面」双栏并带识别自检；深蹲自动计数、平板支撑自动计时，其余动作手动记录。动作库、训练模板、日程与训练记录齐备。见 [fit-plan.md](fit-plan.md) |
+| **命途减肥 `diet.cicadar.cn`** | 第一期：今日食签 + 兜底库；配了 DeepSeek 密钥就改写文案。见 [diet-plan.md](diet-plan.md) |
 | **账号体系** | Better Auth 发 Cookie；用户、会话、微信票据由 cicadar-api 读写。邮箱密码、可选 GitHub、可选微信内 H5 拉起小程序登录 |
 
 提交信息请用 Conventional Commits（如 `feat:`、`fix:`、`docs:`），否则可能不会 bump 版本。

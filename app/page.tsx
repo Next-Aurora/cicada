@@ -3,6 +3,7 @@ import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { dietEntryHref } from "@/lib/diet/host"
 import { getLocale } from "@/lib/i18n/get-locale"
 import { messages } from "@/lib/i18n/messages"
 import { cn } from "@/lib/utils"
@@ -44,6 +45,13 @@ export default async function HomePage() {
       title: m.fitTitle,
       desc: m.fitDesc,
       mark: m.fitMark,
+      available: true,
+    },
+    {
+      href: dietEntryHref(),
+      title: m.dietTitle,
+      desc: m.dietDesc,
+      mark: m.dietMark,
       available: true,
     },
   ]

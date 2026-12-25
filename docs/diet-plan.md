@@ -1,0 +1,138 @@
+# 命途减肥模块实施计划（Destiny Diet · `diet.cicadar.cn`）
+
+> 按本仓库现状落地：站点是 Next.js 16 + React 19 + Tailwind 4，根目录 `app/`，**不**改成 `src/`。
+> 登录走 Better Auth；业务表若出现，放在 cicadar-api 的 MySQL，本仓不新增 Prisma 迁移。
+> 公开入口是子域名 `diet.cicadar.cn`，站内路由 `/diet`。命名对齐 [short-routes](../.github/skills/short-routes/SKILL.md)。
+
+## 已定边界
+
+| 项         | 决定                                                           |
+| ---------- | -------------------------------------------------------------- |
+| 入口       | `https://diet.cicadar.cn`                                      |
+| 出生信息   | 不强制、第一期不入库；页面说明补全后更贴合个人节奏             |
+| LLM        | DeepSeek；配了 `DESTINY_DIET_LLM_API_KEY` 就调用，失败回兜底库 |
+| 第一期范围 | 今日食签 + 兜底库 + LLM 改写                                   |
+
+## 1. 第一期目标
+
+1. 子域名打开即今日食签；主站首页有入口卡。
+2. 未登录、未填出生信息也能出签。
+3. 场景可切换：今日节奏、午茶、正餐、救场。
+4. 同一天同一场景，兜底底稿稳定；有密钥时由 DeepSeek 改写文案。
+5. 备注先做高危词预检，命中只出关怀卡。
+6. 兜底库结构与合规扫描进入 `pnpm test`。
+7. 页脚保留非医疗声明；品牌仍只在顶栏。
+
+第一期不建库、不做打卡 / 合盘 / 分享海报 / 删号。
+
+## 2. 技术方案
+
+| 层          | 方案                                                                              |
+| ----------- | --------------------------------------------------------------------------------- |
+| 子域名      | 根目录 `proxy.ts`：`diet.cicadar.cn` / `diet.localhost` 的 `/` rewrite 到 `/diet` |
+| 页面        | `app/diet/**`，`components/diet/**`，`lib/diet/**`                                |
+| 出签        | `POST /api/diet/readings/today`                                                   |
+| 底稿        | `data/diet/fallback-library/*.json`                                               |
+| 模型        | DeepSeek OpenAI 兼容接口，默认 `https://api.deepseek.com`，模型 `deepseek-flash`  |
+| 登录 Cookie | 生产设置 `AUTH_COOKIE_DOMAIN=.cicadar.cn`，语言 Cookie 同步跨子域                 |
+| 数据        | 第一期无 MySQL 表；进程内短缓存，避免同一天同一场景反复打模型                     |
+
+出签顺序：
+
+1. 备注 `checkPreSafety`
+2. 按本地日期、节气、日干、场景从兜底库取结构化底稿
+3. 有密钥则限时调用 DeepSeek 改写
+4. Schema 校验 + 合规扫描；soften 时做一次确定性改写
+5. 失败则返回兜底签
+
+## 3. 目录
+
+```text
+proxy.ts
+app/diet/layout.tsx
+app/diet/page.tsx
+app/api/diet/readings/today/route.ts
+components/diet/diet-today.tsx
+lib/diet/**
+data/diet/fallback-library/cards.json
+data/diet/__fixtures__/sample-invalid.json
+docs/diet-plan.md
+```
+
+主站访问 `/diet` 时 308 到子域名。子域名上的 `/login`、`/register`、`/api/auth` 仍可用。
+
+## 4. 环境变量
+
+```env
+NEXT_PUBLIC_DIET_HOST=diet.cicadar.cn
+AUTH_COOKIE_DOMAIN=.cicadar.cn
+AUTH_TRUSTED_ORIGINS=https://diet.cicadar.cn
+DESTINY_DIET_ENABLED=true
+DESTINY_DIET_LLM_API_KEY=
+DESTINY_DIET_LLM_BASE_URL=https://api.deepseek.com
+DESTINY_DIET_LLM_MODEL=deepseek-flash
+DESTINY_DIET_LLM_TIMEOUT_MS=8000
+```
+
+本地可把 `NEXT_PUBLIC_DIET_HOST` 设为 `diet.localhost`，用 `http://diet.localhost:3000` 打开。未设子域名时，仍可用主站 `/diet` 调试。
+
+`DESTINY_DIET_LLM_TIMEOUT_MS` 默认 8000。过短会几乎总是回兜底，模型等于没接上。
+
+## 5. 后续阶段
+
+依赖：第三期依赖第一期抽签键；第四、五期依赖 cicadar-api 表；第七期依赖个人特征与合规闭环。第二期不依赖出生信息。
+
+### 第二期：免登录打卡
+
+- 页面 `/diet/checkin/quick`
+- `GET` 只读验签预检，零写库；用户确认后 `POST .../confirm`
+- 表 `diet_checkins` 放 cicadar-api
+- 防止邮件安全扫描器打开链接就写库
+
+### 第三期：可选出生信息
+
+- 说明升级为可跳过表单
+- 主站 `user.id` 经 HMAC 得到模块内 `user_token`
+- 命盘写入 `diet_profiles` 加密字段
+- 未填的人继续用第一期通用签
+- 抽签键扩到日干 + 五行桶 + 场景
+
+### 第四期：饭局合盘
+
+- 登录用户建局，搭子免注册加入
+- 会话行锁、结果主键、短期 HttpOnly Cookie 认领局后打卡
+- 页面 `/diet/buddy/[code]`
+
+### 第五期：公开分享
+
+- `diet_share_cards` 不带 `user_token`
+- 短链 + OG 海报
+- 限流走可共享存储
+- 过期数据由 API 后台任务分批清理
+
+### 第六期：彻底删号
+
+- 事务内清理命盘 / 打卡 / 合盘
+- 随机化模块内 token
+- 审计只留范围与时间
+- 主站账号是否一并删除单独决定
+
+### 第七期：LLM 加深
+
+- 合盘分工、连续打卡记忆、按命盘细写
+- 继续走缓存 → 受控生成 → Schema → 合规 → 兜底
+
+### 第八期：观测
+
+- 事件只带 `user_token` / `scene_tag` / `source`
+- fallback 占比过高或生成过慢时收紧到纯缓存 / 兜底
+
+## 6. 第一期验收
+
+- [ ] `diet.cicadar.cn` 打开即今日食签，主站入口可到达
+- [ ] 未填出生信息也能出签，并看到精准度说明
+- [ ] 切换场景会换签；同一天同一场景底稿稳定
+- [ ] 高危备注只出关怀卡
+- [ ] 有 DeepSeek 密钥时走改写，失败回兜底
+- [ ] 兜底库测试能拦住违规样本
+- [ ] 页脚保留非医疗声明

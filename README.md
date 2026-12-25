@@ -1,6 +1,6 @@
 # 凌风蝉 · cicadar
 
-**旅行攻略**、**健身训练**（本地摄像头、不上传视频），博客与小工具陆续开放。
+**旅行攻略**、**健身训练**（本地摄像头、不上传视频）、**命途减肥**（今日食签），博客与小工具陆续开放。
 
 - 仓库：[Next-Aurora/cicada](https://github.com/Next-Aurora/cicada)
 - UI：shadcn **base-nova**（`components/ui`）
@@ -33,6 +33,9 @@ pnpm dev
 | `AUTH_IDLE_TIMEOUT_MINUTES` | 无操作自动退出分钟数，默认 `10`（范围 1～1440；客户端闲置检测，跨标签同步；到期前约 1 分钟提示） |
 | `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub OAuth；回调 `{BETTER_AUTH_URL}/api/auth/callback/github`；未配置时登录页不显示 GitHub 按钮 |
 | `WECHAT_MINI_APP_ID` / `WECHAT_MINI_APP_SECRET` | 微信内 H5 拉起小程序登录；可验证邮箱密码后绑定同一账号；未配置时不显示微信按钮；见 `wechat-miniprogram/README.md` |
+| `NEXT_PUBLIC_DIET_HOST` | 命途减肥公开入口，生产为 `diet.cicadar.cn` |
+| `AUTH_COOKIE_DOMAIN` | 跨子域共享登录与语言 Cookie，生产为 `.cicadar.cn` |
+| `DESTINY_DIET_LLM_API_KEY` | DeepSeek 密钥；留空则今日食签只出兜底库 |
 
 ## 服务器 MySQL 与 Portainer
 
@@ -123,6 +126,7 @@ mysql -h 127.0.0.1 -u cicada -p cicada < Persistence/Migrations/baseline-existin
 |------|------|
 | `app/` | Next App Router 站点壳 |
 | `app/fit/` | 健身训练模块（`/fit`）：动作库、模板、日程、实时训练、记录 |
+| `app/diet/` | 命途减肥（`/diet`，公开入口 `diet.cicadar.cn`）：今日食签与兜底库 |
 | `components/fit/` | 训练模块组件（含 `live-trainer.tsx` 训练台与 `reference-pose.tsx` 参考骨架） |
 | `workers/fit-pose.worker.ts` | 本地姿态识别 Worker（MediaPipe Pose Landmarker） |
 | `app/login` · `app/register` | 登录 / 注册 |
@@ -141,6 +145,7 @@ mysql -h 127.0.0.1 -u cicada -p cicada < Persistence/Migrations/baseline-existin
 
 - [旅行攻略](docs/travel-guides.md)
 - [健身训练模块（`/fit`）](docs/fit-plan.md)
+- [命途减肥（`diet.cicadar.cn`）](docs/diet-plan.md)
 - [Skills 与 MCP](docs/cursor-skills-mcp.md)
 - [路线图（Auth / 评论收藏 / OTel）](docs/roadmap.md)
 - [站点设计备忘](docs/superpowers/specs/2026-09-19-travel-guides-vercel-design.md)

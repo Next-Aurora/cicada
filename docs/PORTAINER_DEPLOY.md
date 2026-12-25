@@ -66,6 +66,9 @@ GitHub 托管 Runner 只能访问公网。Portainer 若仅内网可达，需公�
 | `CICADA_INTERNAL_TOKEN` | 与 API 栈的 `INTERNAL_AUTH_TOKEN` 相同 |
 | `BETTER_AUTH_SECRET` | ≥32 字符 |
 | `BETTER_AUTH_URL` | 对外站点 URL |
+| `NEXT_PUBLIC_DIET_HOST` | 命途减肥子域名，生产为 `diet.cicadar.cn` |
+| `AUTH_COOKIE_DOMAIN` | 跨子域 Cookie，生产为 `.cicadar.cn` |
+| `DESTINY_DIET_LLM_API_KEY` | DeepSeek 密钥；留空则今日食签只出兜底库 |
 | `WEB_PORT` | 默认 `127.0.0.1:3000`，配合 Nginx 反代 |
 | 其余 | GitHub / 微信等可选，见 `.env.example` |
 

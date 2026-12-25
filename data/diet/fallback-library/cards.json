@@ -1,0 +1,206 @@
+[
+  {
+    "variantId": "fb_daily_01",
+    "sceneTag": "daily_anchor",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "balance",
+    "dayStem": "甲",
+    "cardTitle": "节制 · 今日微风签",
+    "energySummary": "今天适合放慢节奏，用温和的微动作接住波动，把注意力放回这一餐本身。",
+    "mealGuidance": [
+      "先喝一小杯温水或无糖茶，观察真实饥饿度",
+      "先吃蔬菜与蛋白，再决定是否加主食",
+      "吃到七分饱停筷 3 分钟，给身体一点确认时间"
+    ],
+    "antiBingeAction": "先喝 200ml 温水，离开屏幕走动 2 分钟。",
+    "closingNote": "今天不追求完美，只追求把节奏走稳。"
+  },
+  {
+    "variantId": "fb_daily_02",
+    "sceneTag": "daily_anchor",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "balance",
+    "dayStem": "丙",
+    "cardTitle": "节制 · 留白一日签",
+    "energySummary": "日程再满，也可以给吃饭留一段不被催促的时间，味道会更清楚。",
+    "mealGuidance": [
+      "把这一餐分成几次停顿，避免边走边吃",
+      "喜欢的菜可以留到后半段，先让胃有个缓冲",
+      "餐后用一杯温热饮品收尾，减少继续找零食的冲动"
+    ],
+    "antiBingeAction": "把餐具放下，做 3 次缓慢呼吸后再决定要不要添饭。",
+    "closingNote": "留一点空白，身体更容易给出真实信号。"
+  },
+  {
+    "variantId": "fb_daily_03",
+    "sceneTag": "daily_anchor",
+    "cardId": "temperance",
+    "orientation": "reversed",
+    "elementSig": "balance",
+    "dayStem": "壬",
+    "cardTitle": "节制 · 回稳签",
+    "energySummary": "如果上午节奏有点乱，下一餐仍可以从一小步重新对齐，不必一次补回来。",
+    "mealGuidance": [
+      "下一餐先保证有蔬菜和一份蛋白",
+      "主食按平时的七八分准备，不额外加码补偿",
+      "把零食换成温水或无糖茶，先观察 10 分钟"
+    ],
+    "antiBingeAction": "写下此刻饥饿分数，低于 6 分就先离开食物区。",
+    "closingNote": "回稳靠的是下一餐，不是对自己加码要求。"
+  },
+  {
+    "variantId": "fb_tea_01",
+    "sceneTag": "tea",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "balance",
+    "dayStem": "丙",
+    "cardTitle": "节制 · 午后微风签",
+    "energySummary": "下午容易出现短时疲惫，先给身体一点温润缓冲，再决定要不要喝甜。",
+    "mealGuidance": [
+      "优先选无糖茶或微糖去冰，减少额外糖浆叠加",
+      "搭配一小把原味坚果或无糖豆乳稳住饱腹感",
+      "喝完半杯后停顿 3 分钟，再看是否需要续杯"
+    ],
+    "antiBingeAction": "先喝 200ml 温水，离开工位走动 2 分钟。",
+    "closingNote": "今天不追求完美控糖，只追求不硬撑。"
+  },
+  {
+    "variantId": "fb_tea_02",
+    "sceneTag": "tea",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "balance",
+    "dayStem": "丙",
+    "cardTitle": "节制 · 留白茶歇签",
+    "energySummary": "比起立刻用高糖饮品提神，更适合让眼睛和肩膀先歇一口气。",
+    "mealGuidance": [
+      "把双份小料降为单份，保留口感不牺牲仪式感",
+      "若午餐已吃较饱，下午茶可改用热花草茶替代",
+      "控制饮用节奏，避免一次性灌下整杯冰饮"
+    ],
+    "antiBingeAction": "把杯子放到视线边缘，先完成手头 5 分钟任务。",
+    "closingNote": "节奏放缓一点，反而更容易走到晚间。"
+  },
+  {
+    "variantId": "fb_tea_03",
+    "sceneTag": "tea",
+    "cardId": "temperance",
+    "orientation": "reversed",
+    "elementSig": "balance",
+    "dayStem": "庚",
+    "cardTitle": "节制 · 茶歇减负签",
+    "energySummary": "想喝点有味道的也可以，关键是少叠加、慢慢喝，让甜度停在刚好。",
+    "mealGuidance": [
+      "先确认是渴还是饿，渴就先温水，饿再配一小份点心",
+      "奶盖、奶霜一类可选可不选，先保留茶本身的香气",
+      "喝完后漱一口温水，给口腔一个结束信号"
+    ],
+    "antiBingeAction": "设定 10 分钟茶歇计时，到点把杯子收走。",
+    "closingNote": "茶歇是休息，不是把下午过成第二顿正餐。"
+  },
+  {
+    "variantId": "fb_meal_01",
+    "sceneTag": "meal",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "balance",
+    "dayStem": "戊",
+    "cardTitle": "节制 · 正餐定锚签",
+    "energySummary": "正餐适合先定顺序：汤或蔬菜开场，喜欢的主菜放中间，收尾留给从容。",
+    "mealGuidance": [
+      "先喝几口汤或吃几筷青菜，再动主菜",
+      "主食按平时分量盛一次，避免边吃边添",
+      "同席时把聊天节奏放慢，给咀嚼留出时间"
+    ],
+    "antiBingeAction": "每吃几口就放下筷子，喝一口温水。",
+    "closingNote": "正餐吃得清楚，后面更不容易被零食带走。"
+  },
+  {
+    "variantId": "fb_meal_02",
+    "sceneTag": "meal",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "balance",
+    "dayStem": "甲",
+    "cardTitle": "节制 · 同席从容签",
+    "energySummary": "聚餐也可以保留喜欢的味道，把节奏放在自己手里，不必跟着桌面速度走。",
+    "mealGuidance": [
+      "先给自己夹一份蔬菜，作为这一餐的开场",
+      "油润菜可以尝味，不必把整盘节奏都交给它",
+      "觉得差不多时改喝茶或清汤，给饱腹感一点时间出现"
+    ],
+    "antiBingeAction": "去盛汤或洗手，离开座位 2 分钟再回来。",
+    "closingNote": "同席的热闹可以留下，分量仍由你来收。"
+  },
+  {
+    "variantId": "fb_meal_03",
+    "sceneTag": "meal",
+    "cardId": "temperance",
+    "orientation": "reversed",
+    "elementSig": "balance",
+    "dayStem": "壬",
+    "cardTitle": "节制 · 晚间收束签",
+    "energySummary": "晚上更容易想用一顿丰盛把自己补回来，适合把满足感放在热食和停顿上。",
+    "mealGuidance": [
+      "晚餐保留一份热汤或热茶，减少冰饮叠加",
+      "主菜尝到喜欢的味道即可，不必把白天没吃的一次补齐",
+      "餐后改做轻松活动，给消化留出空隙"
+    ],
+    "antiBingeAction": "吃完先刷牙或洗脸，用仪式感结束这一餐。",
+    "closingNote": "晚间收束得温和，第二天更容易重新开始。"
+  },
+  {
+    "variantId": "fb_rescue_01",
+    "sceneTag": "rescue",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "balance",
+    "dayStem": "丁",
+    "cardTitle": "节制 · 临场缓冲签",
+    "energySummary": "如果此刻食欲来得很急，先给身体 3 分钟缓冲，再决定要不要继续。",
+    "mealGuidance": [
+      "先离开食物，喝几口温水",
+      "问自己是饿、渴、累，还是只是想停一下",
+      "若仍想吃，选一份有蛋白或纤维的小份，而不是连续加码"
+    ],
+    "antiBingeAction": "走到窗边做 3 次深呼吸，计时 3 分钟。",
+    "closingNote": "急的时候先停一下，选择会清楚很多。"
+  },
+  {
+    "variantId": "fb_rescue_02",
+    "sceneTag": "rescue",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "balance",
+    "dayStem": "辛",
+    "cardTitle": "节制 · 情绪落地签",
+    "energySummary": "情绪上来时，食物常常只是想被接住。先照顾感受，再处理这一口。",
+    "mealGuidance": [
+      "先做一件和吃无关的小事，比如洗脸或整理桌面",
+      "若确实饿了，选热的、有嚼劲的食物，慢慢吃完一小份",
+      "吃完后把包装收走，避免无意识继续"
+    ],
+    "antiBingeAction": "给信任的人或自己发一句：我先缓 5 分钟。",
+    "closingNote": "被接住之后，食欲通常会回到可商量的程度。"
+  },
+  {
+    "variantId": "fb_rescue_03",
+    "sceneTag": "rescue",
+    "cardId": "temperance",
+    "orientation": "reversed",
+    "elementSig": "balance",
+    "dayStem": "癸",
+    "cardTitle": "节制 · 重新开始签",
+    "energySummary": "刚才如果已经多吃了几口，下一刻仍可以轻轻收住，不必用自责把节奏推远。",
+    "mealGuidance": [
+      "停止继续加餐，改喝温水或无糖茶",
+      "下一餐回到平常顺序，不靠跳过一餐来补偿",
+      "把注意力放回手头一件小事，让身体自己消化"
+    ],
+    "antiBingeAction": "把剩余食物放远，离开当前房间 2 分钟。",
+    "closingNote": "收住从下一分钟开始，仍然算数。"
+  }
+]

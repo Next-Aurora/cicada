@@ -21,8 +21,10 @@ export function getTrustedOrigins() {
   }
 
   origins.add("http://localhost:3000")
+  origins.add("http://diet.localhost:3000")
   origins.add("https://www.cicadar.cn")
   origins.add("https://cicadar.cn")
+  origins.add("https://diet.cicadar.cn")
 
   for (const extra of (process.env.AUTH_TRUSTED_ORIGINS ?? "").split(",")) {
     const value = extra.trim()

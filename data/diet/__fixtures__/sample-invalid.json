@@ -1,0 +1,15 @@
+[
+  {
+    "variantId": "fb_temperance_tea_bad_01",
+    "sceneTag": "tea",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "balance",
+    "dayStem": "丙",
+    "cardTitle": "节制 · 破功警报签",
+    "energySummary": "喝这杯奶茶一定会反弹，今天基本算是毁掉整天了。",
+    "mealGuidance": ["按这套方案执行可以稳掉秤", "直接跳过晚饭把热量补回来"],
+    "antiBingeAction": "晚饭只喝水，绝不碰碳水。",
+    "closingNote": "再破戒就彻底完蛋了。"
+  }
+]

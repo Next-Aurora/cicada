@@ -34,6 +34,32 @@ export type Messages = {
     fitTitle: string
     fitDesc: string
     fitMark: string
+    dietTitle: string
+    dietDesc: string
+    dietMark: string
+  }
+  diet: {
+    title: string
+    description: string
+    eyebrow: string
+    headline: string
+    lead: string
+    sceneDaily: string
+    sceneTea: string
+    sceneMeal: string
+    sceneRescue: string
+    noteLabel: string
+    notePlaceholder: string
+    draw: string
+    drawing: string
+    careTitle: string
+    careFallback: string
+    error: string
+    dayStem: string
+    actionLabel: string
+    birthTitle: string
+    birthBody: string
+    disclaimer: string
   }
   guides: {
     title: string
@@ -211,6 +237,32 @@ const zh: Messages = {
     fitTitle: "健身训练",
     fitDesc: "深蹲自动计数、平板支撑计时，视频不上传",
     fitMark: "健",
+    dietTitle: "命途减肥",
+    dietDesc: "今日食签与饮食节奏陪伴，不收集出生信息也能用",
+    dietMark: "签",
+  },
+  diet: {
+    title: "命途减肥",
+    description: "今日食签与饮食节奏陪伴。",
+    eyebrow: "今日 · 食签",
+    headline: "先看今天这一签",
+    lead: "按日期和场景给出温和的饮食节奏。未填写出生信息也可以使用。",
+    sceneDaily: "今日节奏",
+    sceneTea: "午茶",
+    sceneMeal: "正餐",
+    sceneRescue: "救场",
+    noteLabel: "想补充一句也可以（可选）",
+    notePlaceholder: "例如：下午有点想喝甜的",
+    draw: "抽取今日食签",
+    drawing: "正在出签…",
+    careTitle: "先照顾好自己",
+    careFallback: "这段内容已经超出饮食签文的陪伴范围，请先联系身边可信的人或专业支持。",
+    error: "暂时没抽出签，请稍后再试。",
+    dayStem: "日干",
+    actionLabel: "3 分钟微动作",
+    birthTitle: "怎样更精准",
+    birthBody: "当前食签按日期、节气和场景生成。若以后补全出生信息，可以按个人节奏对齐得更准；现在不填也可以继续使用。",
+    disclaimer: "仅提供日常饮食灵感与情绪陪伴，不构成医疗、诊断或营养处方建议。",
   },
   guides: {
     title: "旅行攻略",
@@ -376,9 +428,37 @@ const en: Messages = {
     fitTitle: "Fitness",
     fitDesc: "Auto-count squats, time your planks, video stays on your device",
     fitMark: "F",
+    dietTitle: "Destiny Diet",
+    dietDesc: "A daily meal card for a steadier eating rhythm. Birth details are optional.",
+    dietMark: "D",
     toolsTitle: "Tools",
     toolsDesc: "A few handy things",
     toolsMark: "T",
+  },
+  diet: {
+    title: "Destiny Diet",
+    description: "A daily meal card for a steadier eating rhythm.",
+    eyebrow: "Today · meal card",
+    headline: "Start with today's card",
+    lead: "A gentle eating rhythm based on the date and scene. You can use it without birth details.",
+    sceneDaily: "Daily rhythm",
+    sceneTea: "Afternoon tea",
+    sceneMeal: "Main meal",
+    sceneRescue: "Reset",
+    noteLabel: "Add a short note if you want (optional)",
+    notePlaceholder: "For example: I feel like something sweet this afternoon",
+    draw: "Draw today's card",
+    drawing: "Drawing…",
+    careTitle: "Please take care of yourself first",
+    careFallback: "This is beyond a meal card. Please reach out to someone you trust or professional support.",
+    error: "The card could not be drawn. Please try again.",
+    dayStem: "Day stem ",
+    actionLabel: "3-minute micro action",
+    birthTitle: "How to make it more precise",
+    birthBody:
+      "Today's card uses the date, solar term, and scene. Birth details can align it more closely later; you can keep using it without them.",
+    disclaimer:
+      "For everyday meal inspiration and emotional company only. Not medical, diagnostic, or nutrition advice.",
   },
   guides: {
     title: "Travel guides",
@@ -471,7 +551,8 @@ const en: Messages = {
     qrConnecting: "Connecting",
     qrRefresh: "Refresh the code",
     qrClose: "Close",
-    qrSameDevice: "Refreshing keeps this device, so it does not take another slot. If this remains, remove a signed-in device in the Quark app.",
+    qrSameDevice:
+      "Refreshing keeps this device, so it does not take another slot. If this remains, remove a signed-in device in the Quark app.",
     filesLoading: "Reading this folder",
     refreshToken: "refresh token",
     deviceId: "device id",
@@ -508,7 +589,8 @@ const en: Messages = {
     saveAssrt: "Use my token",
     clearAssrt: "Use the site's",
     failed: "That didn't go through. Try again.",
-    localNote: "Signed out, progress stays in this browser. After you sign in, it follows your account, and the newer progress is kept.",
+    localNote:
+      "Signed out, progress stays in this browser. After you sign in, it follows your account, and the newer progress is kept.",
     history: "Recent",
     kinds: { folder: "Folder", video: "Video", audio: "Audio", subtitle: "Subtitle" },
   },
@@ -545,9 +627,35 @@ const yue: Messages = {
     fitTitle: "健身训练",
     fitDesc: "深蹲自动计数、平板支撑计时，视频唔上传",
     fitMark: "健",
+    dietTitle: "命途减肥",
+    dietDesc: "今日食签同饮食节奏陪伴，唔填出生资料都用得",
+    dietMark: "签",
     toolsTitle: "小工具",
     toolsDesc: "一啲顺手嘅功能",
     toolsMark: "具",
+  },
+  diet: {
+    title: "命途减肥",
+    description: "今日食签同饮食节奏陪伴。",
+    eyebrow: "今日 · 食签",
+    headline: "先睇今日呢支签",
+    lead: "按日期同场景给出温和嘅饮食节奏。未填出生资料都用得。",
+    sceneDaily: "今日节奏",
+    sceneTea: "午茶",
+    sceneMeal: "正餐",
+    sceneRescue: "救场",
+    noteLabel: "想补充一句都可以（可选）",
+    notePlaceholder: "例如：下昼有啲想饮甜嘅",
+    draw: "抽今日食签",
+    drawing: "出紧签…",
+    careTitle: "先照顾好自己",
+    careFallback: "呢段内容已经超出饮食签文嘅陪伴范围，请先联系身边可信嘅人或专业支持。",
+    error: "暂时未抽出签，请阵间再试。",
+    dayStem: "日干",
+    actionLabel: "3 分钟微动作",
+    birthTitle: "点样更精准",
+    birthBody: "而家食签按日期、节气同场景生成。以后补全出生资料，可以按个人节奏对齐得更准；而家唔填都可以继续用。",
+    disclaimer: "只提供日常饮食灵感同情绪陪伴，唔构成医疗、诊断或营养处方建议。",
   },
   guides: {
     title: "旅行攻略",
