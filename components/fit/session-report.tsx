@@ -15,6 +15,15 @@ export function SessionReport({ session }: { session: SessionRecord }) {
   for (const event of allFeedback) {
     feedbackCounts.set(event.code, (feedbackCounts.get(event.code) ?? 0) + 1)
   }
+  const replayHref = session.programId ? `/fit/follow/${session.programId}` : "/fit/train"
+  const sourceLabel =
+    session.source === "ai"
+      ? "自动计数"
+      : session.source === "manual"
+        ? "手动记录"
+        : session.source === "follow"
+          ? "跟练"
+          : "混合"
 
   return (
     <div className="space-y-6">
@@ -48,7 +57,12 @@ export function SessionReport({ session }: { session: SessionRecord }) {
       </section>
 
       <section className="grid gap-3 sm:grid-cols-3">
-        <StatCard icon={<Target className="size-4" aria-hidden />} label="动作质量" value={session.avgQuality !== null ? `${session.avgQuality} 分` : "无法评分"} hint="只统计能识别的动作" />
+        <StatCard
+          icon={<Target className="size-4" aria-hidden />}
+          label="动作质量"
+          value={session.source === "follow" ? "不评分" : session.avgQuality !== null ? `${session.avgQuality} 分` : "无法评分"}
+          hint={session.source === "follow" ? "跟练只记录完成情况" : "只统计能识别的动作"}
+        />
         <StatCard icon={<Clock className="size-4" aria-hidden />} label="训练时长" value={formatDuration(session.durationMs)} hint={`${session.sets.length} 个组结果`} />
         <StatCard
           icon={<MessageSquare className="size-4" aria-hidden />}
@@ -79,14 +93,22 @@ export function SessionReport({ session }: { session: SessionRecord }) {
                     <p className="text-muted-foreground mt-0.5 text-xs">
                       目标 {set.target} {set.unit === "seconds" ? "秒" : "次"} · 实际 {set.actual}{" "}
                       {set.unit === "seconds" ? "秒" : "次"}
-                      {!set.aiEnabled ? " · 手动模式" : ""}
+                      {session.source === "follow" ? " · 跟练" : !set.aiEnabled ? " · 手动模式" : ""}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                    <span className="bg-muted rounded-full px-2 py-0.5">
-                      质量 {set.quality !== null ? `${set.quality} 分` : "无法评分"}
-                    </span>
-                    <span className="bg-muted rounded-full px-2 py-0.5">覆盖率 {Math.round(set.coverage * 100)}%</span>
+                    {session.source === "follow" ? (
+                      <span className="bg-muted rounded-full px-2 py-0.5">已完成 {set.actual} 秒</span>
+                    ) : (
+                      <>
+                        <span className="bg-muted rounded-full px-2 py-0.5">
+                          质量 {set.quality !== null ? `${set.quality} 分` : "无法评分"}
+                        </span>
+                        <span className="bg-muted rounded-full px-2 py-0.5">
+                          覆盖率 {Math.round(set.coverage * 100)}%
+                        </span>
+                      </>
+                    )}
                   </div>
                 </div>
                 {set.feedback.length > 0 ? (
@@ -126,12 +148,12 @@ export function SessionReport({ session }: { session: SessionRecord }) {
           <InfoRow label="引擎版本" value={session.engine.engineVersion} />
           <InfoRow label="姿态模型" value={session.engine.poseModel} />
           <InfoRow label="运算方式" value={session.engine.delegate} />
-          <InfoRow label="数据来源" value={session.source === "ai" ? "自动计数" : session.source === "manual" ? "手动记录" : "混合"} />
+          <InfoRow label="数据来源" value={sourceLabel} />
         </CardContent>
       </Card>
 
       <div className="flex flex-wrap gap-2">
-        <Button render={<Link href="/fit/train" />} nativeButton={false} className="h-10 touch-manipulation rounded-full">
+        <Button render={<Link href={replayHref} />} nativeButton={false} className="h-10 touch-manipulation rounded-full">
           再练一次
         </Button>
         <Button render={<Link href="/fit/history" />} nativeButton={false} variant="outline" className="rounded-full">

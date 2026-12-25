@@ -125,9 +125,11 @@ mysql -h 127.0.0.1 -u cicada -p cicada < Persistence/Migrations/baseline-existin
 | 路径 | 用途 |
 |------|------|
 | `app/` | Next App Router 站点壳 |
-| `app/fit/` | 健身训练模块（`/fit`）：动作库、模板、日程、实时训练、记录 |
+| `app/fit/` | 健身训练模块（`/fit`）：1,324 条动作目录、模板、日程、实时训练、跟练、记录 |
 | `app/diet/` | 命途减肥（`/diet`，公开入口 `diet.cicadar.cn`）：今日食签与兜底库 |
-| `components/fit/` | 训练模块组件（含 `live-trainer.tsx` 训练台与 `reference-pose.tsx` 参考骨架） |
+| `components/fit/` | 训练模块组件（含 `live-trainer.tsx` 训练台、`follow-player.tsx` 跟练播放器、`exercise-demo.tsx` 示范出口） |
+| `lib/fit/` | 动作类型、目录访问、跟练课程、本地存储、姿态评估器 |
+| `data/fit/` | 动作数据快照与许可说明（exercises-dataset，MIT；不含 Gym visual 媒体） |
 | `workers/fit-pose.worker.ts` | 本地姿态识别 Worker（MediaPipe Pose Landmarker） |
 | `app/login` · `app/register` | 登录 / 注册 |
 | `components/ui/` | shadcn 组件 |

@@ -25,9 +25,13 @@ export function SiteChrome({ children, idleTimeoutMs }: SiteChromeProps) {
     <div className={cn("flex min-h-dvh flex-col", isFit && "pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0")}>
       <PageAtmosphere />
       <IdleSessionGuard timeoutMs={idleTimeoutMs} />
-      {hideSiteHeader ? null : <SiteHeader />}
+      {hideSiteHeader ? null : (
+        <div className="site-header">
+          <SiteHeader />
+        </div>
+      )}
       <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-      <footer className="shrink-0 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-10">
+      <footer className="site-footer shrink-0 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-10">
         <div className="border-border/60 mx-auto max-w-6xl border-t pt-6">
           <div className="relative">
             <div className="flex flex-col items-center gap-1.5 text-center sm:px-36">

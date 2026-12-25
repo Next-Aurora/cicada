@@ -3,27 +3,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import {
-  Activity,
   Camera,
   Check,
   CirclePause,
   CirclePlay,
   Flag,
-  Info,
   Loader2,
-  ScanLine,
   SkipForward,
   Timer,
   VideoOff,
-  Volume2,
   X,
 } from "lucide-react"
 
 import { useFitData } from "@/components/fit/fit-data-provider"
 import { useFitFocus } from "@/components/fit/fit-focus"
-import { ReferencePose } from "@/components/fit/reference-pose"
+import { ExerciseDemo } from "@/components/fit/exercise-demo"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatClock } from "@/lib/fit/date"
 import { createEvaluator, type Evaluator, FeedbackDecider, type FrameEvaluation, toPosePoints } from "@/lib/fit/engine"
 import type { Landmark } from "@/lib/fit/engine/pose"
@@ -90,6 +85,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
   const [notice, setNotice] = useState<Notice>({ kind: "good", text: "准备就绪 · 画面只在本机处理" })
   const [delegate, setDelegate] = useState<Delegate>("CPU")
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([])
+  const [deviceWarning, setDeviceWarning] = useState("")
   const [deviceId, setDeviceId] = useState(settings.lastDeviceId)
   const [starting, setStarting] = useState(false)
   const [itemIndex, setItemIndex] = useState(0)
@@ -466,6 +462,11 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
       },
       onNotice: setNotice,
       onDevices: setDevices,
+      onDeviceReset: () => {
+        setDeviceId("")
+        updateSettings({ lastDeviceId: "" })
+        setDeviceWarning("上次用的摄像头不可用，已切换到默认摄像头")
+      },
     })
     runtimeRef.current = runtime
     await runtime.start({ deviceId: deviceId || undefined, delegate: "GPU", numPoses: 2 })
@@ -524,31 +525,41 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
             ? "等待姿态"
             : "未启动"
 
+  const phaseText = !snapshot || snapshot.phase === "idle" ? "待机" : snapshot.phase
+
   return (
-    <div className="space-y-5 pb-24 sm:pb-0">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">{plan.title}</h1>
-          <p className="text-muted-foreground mt-1 text-sm">
-            {totalSets} 组 · 已完成 {completedSets.length} 组
+    <div className="space-y-3 pb-24 sm:pb-0">
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <h1 className="font-heading text-foreground truncate text-lg font-extrabold tracking-tight sm:text-xl">
+              {plan.title}
+            </h1>
+            <span className="bg-primary/10 text-primary shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium">
+              第 {setNumber}/{currentItem?.sets ?? 0} 组
+            </span>
+          </div>
+          <p className="text-muted-foreground mt-0.5 truncate text-xs">
+            {exercise?.name} · 目标 {target} {isSeconds ? "秒" : "次"} · {aiActive ? "自动计数" : "手动记录"} · 已完成{" "}
+            {completedSets.length}/{totalSets} 组
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex shrink-0 gap-2">
           {stage === "prep" ? (
-            <Button variant="outline" className="h-10 touch-manipulation rounded-full" onClick={onExit}>
-              <X className="size-4" aria-hidden />
+            <Button variant="outline" size="sm" className="h-9 touch-manipulation rounded-full" onClick={onExit}>
+              <X className="size-3.5" aria-hidden />
               返回
             </Button>
           ) : (
-            <Button variant="destructive" className="h-10 touch-manipulation rounded-full" onClick={endTraining}>
-              <Flag className="size-4" aria-hidden />
+            <Button variant="destructive" size="sm" className="h-9 touch-manipulation rounded-full" onClick={endTraining}>
+              <Flag className="size-3.5" aria-hidden />
               结束训练
             </Button>
           )}
         </div>
       </header>
 
-      <div className="bg-muted h-1.5 overflow-hidden rounded-full">
+      <div className="bg-muted h-1 overflow-hidden rounded-full">
         <div className="bg-primary h-full rounded-full transition-all" style={{ width: `${progress}%` }} />
       </div>
 
@@ -557,18 +568,14 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
           <VideoOff className="mt-0.5 size-4 shrink-0" aria-hidden />
           <div>
             <p className="font-medium">{error}</p>
-            <p className="mt-1 text-xs opacity-80">可以返回后重新开始，或检查浏览器摄像头权限。</p>
+            <p className="mt-1 text-xs opacity-80">可以重试，或先用“不使用摄像头，手动开始”。</p>
           </div>
         </div>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-        <section className="order-2 space-y-2 lg:order-1" aria-label="参考动作">
-          <ReferencePose
-            exerciseId={exercise?.id ?? ""}
-            phase={snapshot?.phase}
-            className="h-60 sm:h-64 lg:h-72"
-          />
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
+        <section className="order-2 space-y-1.5 lg:order-1" aria-label="参考动作">
+          <ExerciseDemo exercise={exercise} phase={snapshot?.phase} className="h-44 sm:h-52 lg:h-60" />
           <div className="flex flex-wrap items-center gap-1.5">
             {(exercise?.cues ?? []).map((cue) => (
               <span
@@ -590,7 +597,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
         </section>
 
         <div className="order-1 space-y-3 sm:space-y-4 lg:order-2">
-          <div className="relative aspect-[3/4] max-h-[70dvh] overflow-hidden rounded-2xl bg-slate-950 ring-1 ring-foreground/10 sm:aspect-video sm:max-h-none">
+          <div className="relative aspect-[3/4] max-h-[70dvh] overflow-hidden rounded-2xl bg-slate-950 ring-1 ring-foreground/10 sm:aspect-video sm:max-h-none lg:aspect-[4/3]">
             <video
               ref={videoRef}
               playsInline
@@ -693,7 +700,7 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
                   <div className="flex items-end justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate text-[10px] tracking-wide text-white/70">
-                        第 {setNumber}/{currentItem?.sets ?? 0} 组 · {snapshot?.phase ?? (isSeconds ? "保持" : "计数")}
+                        第 {setNumber}/{currentItem?.sets ?? 0} 组 · {aiActive ? phaseText : isSeconds ? "计时" : "计数"}
                       </p>
                       <p className="text-4xl leading-none font-black tabular-nums">
                         {isSeconds ? formatClock(displayMs) : reps}
@@ -752,155 +759,76 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
               </span>
             ) : null}
           </div>
-
-          <div className="grid grid-cols-3 gap-2">
-            <MetricBox label="识别耗时 P95" value={metrics.samples ? `${metrics.p95.toFixed(0)} ms` : "—"} />
-            <MetricBox label="画面帧率" value={metrics.samples ? `${metrics.fps.toFixed(1)} FPS` : "—"} />
-            <MetricBox label="识别状态" value={assessabilityText} />
-          </div>
         </div>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-3">
-        <aside className="space-y-3 md:col-span-2">
-          <Card className="bg-card/90 ring-foreground/10 border-0 ring-1">
-            <CardHeader className="gap-1">
-              <CardTitle className="flex items-center justify-between gap-2 text-base">
-                <span className="truncate">{exercise?.name ?? "训练"}</span>
-                <span className="bg-primary/10 text-primary shrink-0 rounded-full px-2 py-0.5 text-[11px]">
-                  第 {setNumber}/{currentItem?.sets ?? 0} 组
-                </span>
-              </CardTitle>
-              <CardDescription>
-                目标 {target} {isSeconds ? "秒" : "次"} · {aiActive ? "自动计数" : "手动"}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="bg-muted/40 rounded-xl p-3 text-center">
-                {isSeconds ? (
-                  <p className="text-4xl font-black tracking-tight tabular-nums">{formatClock(displayMs)}</p>
-                ) : (
-                  <p className="text-5xl font-black tracking-tight tabular-nums">{reps}</p>
-                )}
-                <p className="text-muted-foreground mt-1 text-xs">
-                  {isSeconds ? `有效保持 / 目标 ${target} 秒` : `完成次数 / 目标 ${target} 次`}
-                </p>
-                {isSeconds ? (
-                  <div className="bg-muted mt-2 h-1.5 overflow-hidden rounded-full">
-                    <div className="bg-primary h-full rounded-full" style={{ width: `${holdProgress * 100}%` }} />
-                  </div>
-                ) : null}
-              </div>
+      {stage !== "prep" && (deviceWarning || notice.kind !== "good") ? (
+        <p className="rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
+          {deviceWarning || notice.text}
+        </p>
+      ) : null}
 
-              {aiActive && snapshot ? (
-                <div className="space-y-1.5 text-xs">
-                  <p className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-medium">
-                    <ScanLine className="size-3.5" aria-hidden />
-                    识别自检
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">画面人数</span>
-                    <span className={cn("font-medium", poseCount === 0 && "text-amber-600 dark:text-amber-400")}>
-                      {poseCount} 人
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">关键点</span>
-                    <span className={cn("font-medium", bodyVisible < 6 && "text-amber-600 dark:text-amber-400")}>
-                      {bodyVisible}/8
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">动作阶段</span>
-                    <span className="font-medium">{snapshot.phase}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">动作质量</span>
-                    <span className="font-medium">{snapshot.quality !== null ? `${snapshot.quality} 分` : "无法评分"}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">识别覆盖</span>
-                    <span className="font-medium">{Math.round(snapshot.coverage * 100)}%</span>
-                  </div>
-                  {poseCount === 0 || snapshot.assessability !== "READY" ? (
-                    <p className="text-muted-foreground pt-1 text-[11px] leading-relaxed">
-                      {poseCount === 0
-                        ? "画面里没看到人：退后一点，让全身和脚都进入画面。"
-                        : (snapshot.reason ?? "站到画面中间，保持侧身，让髋、膝、踝都露出来。")}
-                    </p>
-                  ) : null}
-                </div>
-              ) : aiActive ? (
-                <p className="text-muted-foreground text-xs leading-relaxed">
-                  启动摄像头后，这里会显示动作阶段和评分。
-                </p>
-              ) : (
-                <p className="text-muted-foreground text-xs leading-relaxed">
-                  {supported ? "已关闭自动计数，用下方按钮记录。" : "这个动作暂不支持自动识别，用下方按钮记录。"}
-                </p>
-              )}
-
-              {feedbackLog.length > 0 ? (
-                <div className="space-y-1.5">
-                  <p className="text-muted-foreground flex items-center gap-1.5 text-xs font-medium">
-                    <Volume2 className="size-3.5" aria-hidden />
-                    实时反馈
-                  </p>
-                  {feedbackLog.slice(0, 3).map((event) => (
-                    <p key={event.id} className="rounded-lg bg-amber-500/10 px-2 py-1 text-xs text-amber-700 dark:text-amber-300">
-                      {event.message}
-                    </p>
-                  ))}
-                </div>
-              ) : null}
-            </CardContent>
-          </Card>
-
-        </aside>
-
-        <div className="space-y-3">
-          <Card className="bg-card/90 ring-foreground/10 border-0 ring-1">
-            <CardHeader className="gap-1">
-              <CardTitle className="flex items-center gap-2 text-sm">
-                <Activity className="text-primary size-4" aria-hidden />
-                已完成
-              </CardTitle>
-              <CardDescription>{completedSets.length} 组已记录到本次训练</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-1.5">
-              {completedSets.length === 0 ? (
-                <p className="text-muted-foreground text-xs">完成一组后会显示在这里。</p>
-              ) : (
-                completedSets.map((set) => (
-                  <div key={set.id} className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-muted-foreground truncate">
-                      第 {set.setNumber} 组 · {set.unit === "seconds" ? `${set.actual} 秒` : `${set.actual} 次`}
-                    </span>
-                    <span className="shrink-0">{set.quality !== null ? `${set.quality} 分` : "手动"}</span>
-                  </div>
-                ))
-              )}
-            </CardContent>
-          </Card>
-
-          <div className="border-primary/20 bg-primary/5 rounded-xl border p-3 text-xs leading-relaxed">
-            <p className="text-foreground flex items-center gap-1.5 font-medium">
-              <Check className="text-primary size-3.5" aria-hidden />
-              {aiActive ? "画面不上传" : "数据与隐私"}
-            </p>
-            <p className="text-muted-foreground mt-1">
-              {aiActive ? "识别在浏览器里完成，摄像头画面不会上传。" : "手动模式不会用到摄像头，也不会上传任何数据。"}
-            </p>
-          </div>
-
-          {stage === "prep" && willUseAi ? (
-            <div className="text-muted-foreground flex items-start gap-2 text-xs leading-relaxed">
-              <Info className="text-primary mt-0.5 size-3.5 shrink-0" aria-hidden />
-              第一次启动要联网加载识别模型；浏览器不支持时仍然能用手动模式。
-            </div>
-          ) : null}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="border-border/60 bg-card/80 rounded-xl border p-2.5 text-center">
+          <p className="text-muted-foreground text-[11px]">{isSeconds ? "有效保持" : "当前次数"}</p>
+          <p className="text-foreground mt-0.5 text-3xl leading-none font-black tabular-nums">
+            {isSeconds ? formatClock(displayMs) : reps}
+          </p>
+          <p className="text-muted-foreground mt-1 text-[11px]">
+            目标 {target} {isSeconds ? "秒" : "次"}
+          </p>
         </div>
+        <MetricBox label="动作阶段" value={stage === "prep" ? "未开始" : phaseText} />
+        <MetricBox
+          label="动作质量"
+          value={snapshot?.quality != null ? `${snapshot.quality} 分` : aiActive ? "识别中" : "手动"}
+        />
+        <MetricBox
+          label="识别"
+          value={assessabilityText}
+          hint={
+            aiActive
+              ? `${poseCount} 人 · 关键点 ${bodyVisible}/8${snapshot ? ` · 覆盖 ${Math.round(snapshot.coverage * 100)}%` : ""}`
+              : undefined
+          }
+        />
       </div>
+
+      {aiActive && stage !== "prep" && (poseCount === 0 || snapshot?.assessability !== "READY") ? (
+        <p className="rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
+          {poseCount === 0
+            ? "没看到人：退后一点，让全身和脚都进入画面。"
+            : (snapshot?.reason ?? "站到画面中间，保持侧身，让髋、膝、踝都露出来。")}
+        </p>
+      ) : null}
+
+      {feedbackLog.length > 0 ? (
+        <div className="flex flex-wrap gap-1.5">
+          {feedbackLog.slice(0, 3).map((event) => (
+            <p key={event.id} className="rounded-lg bg-amber-500/10 px-2 py-1 text-xs text-amber-700 dark:text-amber-300">
+              {event.message}
+            </p>
+          ))}
+        </div>
+      ) : null}
+
+      {completedSets.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span className="text-muted-foreground">已完成</span>
+          {completedSets.map((set) => (
+            <span key={set.id} className="border-border/60 bg-muted/30 rounded-full border px-2 py-0.5">
+              第 {set.setNumber} 组 {set.unit === "seconds" ? `${set.actual} 秒` : `${set.actual} 次`}
+              {set.quality !== null ? ` · ${set.quality} 分` : ""}
+            </span>
+          ))}
+        </div>
+      ) : null}
+
+      {stage === "prep" ? (
+        <p className="text-muted-foreground text-[11px] leading-relaxed">
+          第一次启动要联网加载识别模型；浏览器不支持时可以用「不使用摄像头，手动开始」。
+        </p>
+      ) : null}
 
       {stage === "active" || stage === "rest" ? (
         <div
@@ -967,11 +895,12 @@ export function LiveTrainer({ plan, onFinish, onExit }: Props) {
   )
 }
 
-function MetricBox({ label, value }: { label: string; value: string }) {
+function MetricBox({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="border-border/60 bg-card/80 rounded-xl border p-2.5 text-center">
       <p className="text-muted-foreground text-[11px]">{label}</p>
       <p className="text-foreground mt-0.5 text-sm font-semibold">{value}</p>
+      {hint ? <p className="text-muted-foreground mt-0.5 truncate text-[10px]">{hint}</p> : null}
     </div>
   )
 }

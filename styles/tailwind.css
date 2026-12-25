@@ -177,6 +177,12 @@
   }
 }
 
+/* 训练专注模式：隐藏站点顶栏与页脚，让训练页面独占屏幕。 */
+html[data-fit-focus="true"] .site-header,
+html[data-fit-focus="true"] .site-footer {
+  display: none;
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;

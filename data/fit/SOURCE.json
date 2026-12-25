@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/hasaneyldrm/exercises-dataset",
+  "commit": "7455efae41b330c265e7cd4b78dfa848e7ce5ebd",
+  "license": "MIT (exercise data and instruction text only; Gym visual media is NOT included)",
+  "count": 1324,
+  "fields": [
+    "id",
+    "name",
+    "bodyPart",
+    "equipment",
+    "target",
+    "muscleGroup",
+    "secondaryMuscles",
+    "steps.zh",
+    "steps.en"
+  ]
+}

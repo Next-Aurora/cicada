@@ -110,9 +110,9 @@ export function ReferencePose({ exerciseId, phase, className }: ReferencePosePro
           className
         )}
       >
-        <p className="text-sm font-medium">这个动作没有示范动画</p>
+        <p className="text-sm font-medium">示范画面制作中</p>
         <p className="text-muted-foreground max-w-56 text-xs leading-relaxed">
-          按动作要点练习，用下方按钮记录次数。
+          先按动作步骤和要点练习，用下方按钮记录次数。
         </p>
       </div>
     )

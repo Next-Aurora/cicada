@@ -56,6 +56,16 @@ export function FitDashboard() {
             >
               浏览动作库
             </Button>
+            <Button
+              render={<Link href="/fit/follow" />}
+              nativeButton={false}
+              size="lg"
+              variant="outline"
+              className="h-11 touch-manipulation rounded-full px-5 sm:w-auto"
+            >
+              <Flame className="size-4" aria-hidden />
+              跟练课程
+            </Button>
           </div>
         </div>
         <div className="pointer-events-none absolute -top-20 -right-16 size-64 rounded-full bg-sky-400/15 blur-3xl" />

@@ -17,6 +17,23 @@ export type RuntimeCallbacks = {
   onError: (message: string) => void
   onNotice?: (notice: Notice) => void
   onDevices?: (devices: MediaDeviceInfo[]) => void
+  /** 上次记住的摄像头已不可用，已回退到默认摄像头，调用方应清掉本地记录。 */
+  onDeviceReset?: () => void
+}
+
+function describeCameraError(error: unknown) {
+  const name = error instanceof Error ? error.name : ""
+  if (name === "NotAllowedError" || name === "SecurityError") {
+    return "摄像头权限被拒绝。请在浏览器地址栏允许摄像头，或先用“不使用摄像头，手动开始”。"
+  }
+  if (name === "NotFoundError" || name === "OverconstrainedError" || name === "DevicesNotFoundError") {
+    return "没有找到可用的摄像头。接上摄像头后重试，或先用“不使用摄像头，手动开始”。"
+  }
+  if (name === "NotReadableError" || name === "TrackStartError") {
+    return "摄像头被其他程序占用。关掉占用它的应用后重试，或先用手动模式。"
+  }
+  if (error instanceof Error && error.message) return error.message
+  return "无法访问摄像头"
 }
 
 type PendingFrame = {
@@ -96,16 +113,28 @@ export class PoseRuntime {
 
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error("当前浏览器不支持摄像头 API")
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: {
-          deviceId: config.deviceId ? { exact: config.deviceId } : undefined,
-          facingMode: config.deviceId ? undefined : { ideal: "user" },
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
-          frameRate: { ideal: 30, max: 30 },
-        },
-      })
+      const requestStream = (deviceId?: string) =>
+        navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: {
+            deviceId: deviceId ? { exact: deviceId } : undefined,
+            facingMode: deviceId ? undefined : { ideal: "user" },
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+            frameRate: { ideal: 30, max: 30 },
+          },
+        })
+
+      let stream: MediaStream
+      let usedFallback = false
+      try {
+        stream = await requestStream(config.deviceId)
+      } catch (error) {
+        // 记住的摄像头被拔掉或换了机器时，回退到默认摄像头而不是直接报错。
+        if (!config.deviceId) throw error
+        stream = await requestStream()
+        usedFallback = true
+      }
 
       if (token !== this.startToken || generation !== this.generation) {
         stream.getTracks().forEach((track) => track.stop())
@@ -127,6 +156,14 @@ export class PoseRuntime {
         return
       }
       this.callbacks.onDevices?.(devices.filter((device) => device.kind === "videoinput"))
+      if (usedFallback) {
+        this.callbacks.onDeviceReset?.()
+        this.callbacks.onNotice?.({ kind: "warn", text: "上次用的摄像头不可用，已切换到默认摄像头" })
+      }
+      if (usedFallback) {
+        this.callbacks.onDeviceReset?.()
+        this.callbacks.onNotice?.({ kind: "warn", text: "上次用的摄像头不可用，已切换到默认摄像头" })
+      }
 
       this.callbacks.onStatus("loading")
       const worker = new Worker(new URL("../../../workers/fit-pose.worker.ts", import.meta.url), {
@@ -179,7 +216,7 @@ export class PoseRuntime {
     } catch (error) {
       if (token !== this.startToken) return
       this.stop()
-      const message = error instanceof Error ? error.message : "无法访问摄像头"
+      const message = describeCameraError(error)
       this.callbacks.onStatus("error", { message })
       this.callbacks.onError(message)
     }

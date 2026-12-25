@@ -3,14 +3,15 @@
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowDown, ArrowLeft, ArrowUp, Check, Dumbbell, Plus, Save, Sparkles, Trash2 } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowUp, Check, Dumbbell, Save, Sparkles, Trash2 } from "lucide-react"
 
+import { ExercisePicker } from "@/components/fit/exercise-picker"
 import { useFitData } from "@/components/fit/fit-data-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { defaultTarget, EXERCISES, getExercise, unitLabel } from "@/lib/fit/exercises"
+import { defaultTarget, getExercise, unitLabel } from "@/lib/fit/exercises"
 import { createTemplate, createWorkoutItem } from "@/lib/fit/store"
 import type { ExerciseId, WorkoutItem } from "@/lib/fit/types"
 import { cn } from "@/lib/utils"
@@ -155,19 +156,7 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
               </div>
               <div className="lg:hidden">
                 <p className="text-muted-foreground mb-1.5 text-xs font-medium">快速添加动作</p>
-                <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-                  {EXERCISES.map((exercise) => (
-                    <button
-                      key={exercise.id}
-                      type="button"
-                      onClick={() => addExercise(exercise.id)}
-                      className="border-border/60 bg-background flex min-h-10 shrink-0 touch-manipulation items-center gap-1.5 rounded-full border px-3 text-xs font-medium"
-                    >
-                      <Plus className="text-primary size-3.5" aria-hidden />
-                      {exercise.name}
-                    </button>
-                  ))}
-                </div>
+                <ExercisePicker onPick={addExercise} limit={12} />
               </div>
             </CardContent>
           </Card>
@@ -311,24 +300,8 @@ export function WorkoutBuilder({ templateId, initialExerciseId }: { templateId?:
               <CardTitle className="text-base">添加动作</CardTitle>
               <CardDescription>点击加入，可重复添加同一动作。</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-2">
-              {EXERCISES.map((exercise) => (
-                <button
-                  key={exercise.id}
-                  type="button"
-                  onClick={() => addExercise(exercise.id)}
-                  className="border-border/60 hover:bg-muted/50 flex w-full items-center justify-between gap-2 rounded-xl border p-2.5 text-left transition-colors"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">{exercise.name}</p>
-                    <p className="text-muted-foreground text-[11px]">
-                      {exercise.unit === "reps" ? "按次数" : "按时长"} ·{" "}
-                      {exercise.aiStatus === "supported" ? "自动计数" : "手动"}
-                    </p>
-                  </div>
-                  <Plus className="text-primary size-4 shrink-0" aria-hidden />
-                </button>
-              ))}
+            <CardContent>
+              <ExercisePicker onPick={addExercise} limit={40} />
             </CardContent>
           </Card>
           <div className="border-border/60 bg-muted/20 rounded-2xl border p-3 text-xs leading-relaxed">

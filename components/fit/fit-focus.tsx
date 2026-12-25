@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useMemo, useState } from "react"
+import { createContext, useContext, useEffect, useMemo, useState } from "react"
 
 type FitFocusContextValue = {
   focus: boolean
@@ -9,10 +9,20 @@ type FitFocusContextValue = {
 
 const FitFocusContext = createContext<FitFocusContextValue | null>(null)
 
-/** 训练进行中隐藏模块底部 tab bar，让训练控制条独占底部。 */
+/** 训练进行中进入专注模式：隐藏模块侧栏、底部 tab bar 与站点顶栏/页脚。 */
 export function FitFocusProvider({ children }: { children: React.ReactNode }) {
   const [focus, setFocus] = useState(false)
   const value = useMemo(() => ({ focus, setFocus }), [focus])
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (focus) root.dataset.fitFocus = "true"
+    else delete root.dataset.fitFocus
+    return () => {
+      delete root.dataset.fitFocus
+    }
+  }, [focus])
+
   return <FitFocusContext.Provider value={value}>{children}</FitFocusContext.Provider>
 }
 

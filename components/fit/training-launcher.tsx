@@ -3,8 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Activity, ArrowRight, Dumbbell, Play, ShieldCheck, Timer } from "lucide-react"
+import { Activity, ArrowRight, Dumbbell, Flame, Play, ShieldCheck, Timer } from "lucide-react"
 
+import { ExercisePicker } from "@/components/fit/exercise-picker"
+import { FollowLauncher } from "@/components/fit/follow-launcher"
 import { useFitData } from "@/components/fit/fit-data-provider"
 import { LiveTrainer } from "@/components/fit/live-trainer"
 import { Button } from "@/components/ui/button"
@@ -63,9 +65,23 @@ export function TrainingLauncher() {
       <header>
         <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">开始训练</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
-          选一个动作或模板。摄像头画面在本机处理；不能自动记录的动作用手动模式。
+          选一个动作、模板，或者直接跟练。摄像头画面在本机处理；不能自动记录的动作用手动模式。
         </p>
       </header>
+
+      <section className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-sm font-semibold">
+            <Flame className="text-primary size-4" aria-hidden />
+            跟练课程
+          </h2>
+          <Button render={<Link href="/fit/follow" />} nativeButton={false} size="sm" variant="ghost" className="h-9 touch-manipulation">
+            全部课程
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Button>
+        </div>
+        <FollowLauncher limit={2} />
+      </section>
 
       <section className="space-y-3">
         <div className="flex items-center gap-2">
@@ -100,33 +116,24 @@ export function TrainingLauncher() {
       </section>
 
       <section className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Dumbbell className="text-primary size-4" aria-hidden />
-          <h2 className="text-sm font-semibold">全部动作</h2>
-          <span className="text-muted-foreground text-[11px]">不支持的动作用手动模式</span>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-sm font-semibold">
+            <Dumbbell className="text-primary size-4" aria-hidden />
+            自由训练
+          </h2>
+          <Button render={<Link href="/fit/exercises" />} nativeButton={false} size="sm" variant="ghost" className="h-9 touch-manipulation">
+            动作库
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Button>
         </div>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {EXERCISES.map((exercise) => (
-            <button
-              key={exercise.id}
-              type="button"
-              onClick={() => setPlan(planFromExercise(exercise.id))}
-              className="border-border/60 bg-card/80 hover:bg-muted/50 flex items-center justify-between gap-2 rounded-xl border p-3 text-left transition-colors"
-            >
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium">{exercise.name}</p>
-                <p className="text-muted-foreground text-[11px]">
-                  {exercise.aiStatus === "supported"
-                    ? exercise.unit === "seconds"
-                      ? "自动计时"
-                      : "自动计数"
-                    : "手动记录"}{" "}
-                  · {viewLabel(exercise.view)}
-                </p>
-              </div>
-              <Play className="text-primary size-4 shrink-0" aria-hidden />
-            </button>
-          ))}
+        <div className="border-border/60 bg-card/80 rounded-2xl border p-4">
+          <ExercisePicker
+            onPick={(exerciseId) => {
+              const next = planFromExercise(exerciseId)
+              if (next) setPlan(next)
+            }}
+            limit={24}
+          />
         </div>
       </section>
 
