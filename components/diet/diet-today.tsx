@@ -1,23 +1,20 @@
 "use client"
 
+import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 
-import { DietBirthForm } from "@/components/diet/diet-birth-form"
 import { DietBuddyCreate } from "@/components/diet/diet-buddy-create"
 import { DietCheckin } from "@/components/diet/diet-checkin"
 import { DietCheckinSeal, dietCheckinSealPadClass } from "@/components/diet/diet-checkin-seal"
-import { DietErase } from "@/components/diet/diet-erase"
-import { DietLifeCard } from "@/components/diet/diet-life-card"
-import { DietProfile } from "@/components/diet/diet-profile"
 import { DietReadingResult } from "@/components/diet/diet-reading-result"
 import { DietRevealCard } from "@/components/diet/diet-reveal"
 import { dietSolarCardClass, DietSolarLine, DietSolarMotif } from "@/components/diet/diet-solar-mark"
+import { useDietBirth } from "@/components/diet/use-diet-birth"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { type DietBirthRecord, readDietBirthStore, writeDietBirthStore } from "@/lib/diet/birth-store"
-import { isDietLifePathNumber } from "@/lib/diet/life-path"
+import { dietHomeHref } from "@/lib/diet/quick-path"
 import { isDietSceneTag, resolveDayStem, resolveDietDate, resolveSolarTerm } from "@/lib/diet/time"
 import { DIET_SCENES, type DietSceneTag, type DietTodayReading } from "@/lib/diet/types"
 import { cn } from "@/lib/utils"
@@ -31,8 +28,6 @@ type ViewState =
   | { kind: "care"; message: string }
   | { kind: "error"; message: string }
   | { kind: "ready"; result: DietTodayReading }
-
-type BirthState = { kind: "loading" } | { kind: "missing" } | { kind: "ready"; record: DietBirthRecord }
 
 function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -58,11 +53,12 @@ export function DietToday() {
     const date = resolveDietDate()
     return { date, solarTerm: resolveSolarTerm(date), dayStem: resolveDayStem(date) }
   }, [])
-  const [birth, setBirth] = useState<BirthState>({ kind: "loading" })
+  const [birth] = useDietBirth()
   const [sceneTag, setSceneTag] = useState<DietSceneTag>("daily_anchor")
   const [note, setNote] = useState("")
   const [view, setView] = useState<ViewState>({ kind: "idle" })
   const [streakDays, setStreakDays] = useState(0)
+  const [homeHref, setHomeHref] = useState("/diet")
 
   const sceneLabel = useMemo(
     () => ({
@@ -75,48 +71,7 @@ export function DietToday() {
   )
 
   useEffect(() => {
-    let cancelled = false
-    async function loadBirth() {
-      try {
-        const response = await fetch("/api/diet/profile")
-        const payload = (await response.json()) as {
-          ok?: boolean
-          saved?: boolean
-          birthDate?: string
-          birthTime?: string
-          lunar?: DietBirthRecord["lunar"]
-          lunarLabel?: string
-          lifePath?: number
-        }
-        if (cancelled) return
-        if (
-          payload.ok &&
-          payload.saved &&
-          payload.birthDate &&
-          payload.lunar &&
-          isDietLifePathNumber(payload.lifePath)
-        ) {
-          const record: DietBirthRecord = {
-            solarDate: payload.birthDate,
-            lunar: payload.lunar,
-            lunarLabel: payload.lunarLabel ?? "",
-            birthTime: payload.birthTime ?? "",
-            lifePath: payload.lifePath,
-          }
-          writeDietBirthStore(record)
-          setBirth({ kind: "ready", record })
-          return
-        }
-      } catch {
-        // Fall through to the local birthday if the account profile cannot be read.
-      }
-      const local = readDietBirthStore()
-      if (!cancelled) setBirth(local ? { kind: "ready", record: local } : { kind: "missing" })
-    }
-    void loadBirth()
-    return () => {
-      cancelled = true
-    }
+    setHomeHref(dietHomeHref(window.location.hostname))
   }, [])
 
   useEffect(() => {
@@ -193,12 +148,14 @@ export function DietToday() {
       <header className="animate-[fade-up_0.7s_ease-out_both] text-center">
         <p className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold tracking-wide">
           <span aria-hidden className="bg-primary size-1.5 rounded-full" />
-          {copy.eyebrow}
+          {copy.todayEyebrow}
         </p>
         <h1 className="font-heading text-foreground/80 mt-6 text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
-          {copy.headline}
+          {copy.todayHeadline}
         </h1>
-        <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base">{copy.lead}</p>
+        <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
+          {copy.todayLead}
+        </p>
       </header>
 
       {birth.kind === "loading" ? (
@@ -210,20 +167,23 @@ export function DietToday() {
           <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
           <CardHeader className="gap-2">
             <CardTitle className="text-lg font-medium">{copy.birthTitle}</CardTitle>
-            <CardDescription className="text-sm leading-relaxed">{copy.birthBody}</CardDescription>
+            <CardDescription className="text-sm leading-relaxed">{copy.todayNeedBirth}</CardDescription>
           </CardHeader>
           <CardContent>
-            <DietBirthForm submitLabel={copy.birthSubmit} onSaved={(record) => setBirth({ kind: "ready", record })} />
+            <Button
+              render={<Link href={homeHref} />}
+              nativeButton={false}
+              className="h-11 w-full touch-manipulation rounded-full"
+            >
+              {copy.todayBackLife}
+            </Button>
           </CardContent>
         </Card>
       ) : null}
 
       {birth.kind === "ready" ? (
         <>
-          <DietLifeCard birth={birth.record} />
-
-          <section className="mt-10">
-            <p className="text-muted-foreground text-center text-xs tracking-wide">{copy.mealDeepTitle}</p>
+          <section className="mt-8">
             {view.kind === "ready" ? (
               <DietReadingResult
                 result={view.result}
@@ -320,8 +280,11 @@ export function DietToday() {
             <p className="text-muted-foreground text-center text-xs tracking-wide">{copy.moreTitle}</p>
             <DietCheckin onStreakDays={setStreakDays} />
             <DietBuddyCreate />
-            <DietProfile birth={birth.record} onBirth={(record) => setBirth({ kind: "ready", record })} />
-            <DietErase />
+            <p className="mt-8 text-center">
+              <Link href={homeHref} className="text-primary text-sm">
+                {copy.todayBackLife}
+              </Link>
+            </p>
           </section>
         </>
       ) : null}

@@ -1,0 +1,137 @@
+html[data-diet-skin="true"][data-diet-life="true"],
+html.dark[data-diet-skin="true"][data-diet-life="true"],
+html[data-diet-life="true"] {
+  --background: #0b0814;
+  --foreground: #d9d2e8;
+  --card: #1a1530;
+  --card-foreground: #d9d2e8;
+  --popover: #1a1530;
+  --popover-foreground: #d9d2e8;
+  --primary: #c2a46d;
+  --primary-foreground: #1a140c;
+  --secondary: #201939;
+  --secondary-foreground: #d9d2e8;
+  --muted: #201939;
+  --muted-foreground: #8f85a8;
+  --accent: #201939;
+  --accent-foreground: #d9d2e8;
+  --border: rgba(194, 164, 109, 0.18);
+  --input: rgba(194, 164, 109, 0.28);
+  --ring: #c2a46d;
+  --chart-1: #c2a46d;
+  color-scheme: dark;
+  color: #d9d2e8;
+  background-color: #0b0814;
+}
+
+html[data-diet-skin="true"][data-diet-life="true"] body,
+html[data-diet-life="true"] body {
+  color: #d9d2e8;
+  background-color: #0b0814;
+  background-image:
+    radial-gradient(1.2px 1.2px at 10% 12%, rgba(224, 196, 143, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 26% 6%, rgba(224, 196, 143, 0.35) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 78% 10%, rgba(179, 160, 232, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 24%, rgba(224, 196, 143, 0.3) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 42% 30%, rgba(179, 160, 232, 0.28) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 6% 58%, rgba(224, 196, 143, 0.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 64%, rgba(179, 160, 232, 0.3) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 56% 84%, rgba(224, 196, 143, 0.28) 50%, transparent 51%),
+    radial-gradient(1px 1px at 20% 90%, rgba(179, 160, 232, 0.28) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 80% 96%, rgba(224, 196, 143, 0.3) 50%, transparent 51%),
+    radial-gradient(circle at 15% 0%, rgba(80, 50, 140, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 85% 100%, rgba(50, 70, 130, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 50% -12%, transparent 58%, rgba(194, 164, 109, 0.06) 58.5%, transparent 59.5%),
+    radial-gradient(circle at 50% -12%, transparent 70%, rgba(139, 111, 214, 0.05) 70.5%, transparent 71.5%);
+  background-attachment: fixed;
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+html[data-diet-life="true"] .bg-atmosphere,
+html[data-diet-life="true"] .diet-sky-blob,
+html[data-diet-life="true"] .bg-primary\/12 {
+  display: none;
+}
+
+html[data-diet-life="true"] .site-header header {
+  border-color: rgba(194, 164, 109, 0.16);
+  background: rgba(11, 8, 20, 0.78);
+}
+
+html[data-diet-life="true"] .site-footer .border-border\/60 {
+  border-color: rgba(194, 164, 109, 0.16);
+}
+
+html[data-diet-life="true"] [data-slot="button"].border-border {
+  border-color: rgba(194, 164, 109, 0.28);
+  background: rgba(194, 164, 109, 0.06);
+  color: #d9d2e8;
+}
+
+.diet-life-home {
+  max-width: 680px;
+  padding: 8px 14px 32px;
+}
+
+.diet-life-home .diet-life-gate,
+.diet-life-home .diet-life-adjust {
+  margin-top: 1.25rem;
+  padding: 18px;
+  border: 1px solid rgba(194, 164, 109, 0.18);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(26, 21, 48, 0.92), rgba(32, 25, 57, 0.92));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.diet-life-home .diet-life-gate h2,
+.diet-life-home .diet-life-gate [data-slot="card-title"] {
+  color: #e0c48f;
+}
+
+.diet-life-home .diet-life-adjust summary {
+  cursor: pointer;
+  color: #e0c48f;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  list-style: none;
+}
+
+.diet-life-home .diet-life-adjust summary::-webkit-details-marker {
+  display: none;
+}
+
+.diet-life-home .diet-life-adjust[open] summary {
+  margin-bottom: 14px;
+}
+
+.diet-life-home aside {
+  margin-top: 1rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.diet-life-home select,
+.diet-life-home input[type="time"] {
+  border-color: rgba(194, 164, 109, 0.28);
+  background: rgba(11, 8, 20, 0.72);
+  color: #d9d2e8;
+}
+
+.diet-life-cta {
+  margin-top: 1.25rem;
+}
+
+.diet-life-cta [data-slot="button"] {
+  height: 44px;
+  border: 1px solid rgba(194, 164, 109, 0.4);
+  background: rgba(194, 164, 109, 0.12);
+  color: #e0c48f;
+  box-shadow: none;
+}
+
+.diet-life-cta [data-slot="button"]:hover {
+  background: rgba(194, 164, 109, 0.2);
+}

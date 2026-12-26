@@ -13,7 +13,16 @@ export function dietQuickCheckinUrl(token: string, requestHost: string | null) {
   return dietQuickCheckinPath(token, onDietHost)
 }
 
+export function dietOnDietHost(hostname: string) {
+  return hostname === "diet.localhost" || hostname.startsWith("diet.")
+}
+
 export function dietHomeHref(hostname: string) {
-  if (hostname === "diet.localhost" || hostname.startsWith("diet.")) return "/"
+  if (dietOnDietHost(hostname)) return "/"
   return "/diet"
+}
+
+export function dietTodayHref(hostname: string) {
+  if (dietOnDietHost(hostname)) return "/today"
+  return "/diet/today"
 }

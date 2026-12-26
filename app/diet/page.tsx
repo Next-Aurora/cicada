@@ -1,5 +1,5 @@
-import { DietToday } from "@/components/diet/diet-today"
+import { DietLifeHome } from "@/components/diet/diet-life-home"
 
 export default function DietPage() {
-  return <DietToday />
+  return <DietLifeHome />
 }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 
-import { DIET_SKIN_HEADER, isDietSkinPath } from "@/lib/diet/skin"
+import { DIET_LIFE_HEADER, DIET_SKIN_HEADER, isDietLifePath, isDietSkinPath } from "@/lib/diet/skin"
 
 function hostnameOf(hostHeader: string | null) {
   return hostHeader?.split(":")[0]?.trim().toLowerCase() ?? ""
@@ -51,6 +51,11 @@ function requestHeadersWithSkin(request: NextRequest) {
   } else {
     headers.delete(DIET_SKIN_HEADER)
   }
+  if (isDietLifePath(request.nextUrl.pathname, hostname)) {
+    headers.set(DIET_LIFE_HEADER, "1")
+  } else {
+    headers.delete(DIET_LIFE_HEADER)
+  }
   return headers
 }
 
@@ -83,6 +88,12 @@ export function proxy(request: NextRequest) {
   if (pathname === "/") {
     const url = request.nextUrl.clone()
     url.pathname = "/diet"
+    return rewriteWithSkin(request, url)
+  }
+
+  if (pathname === "/today" || pathname.startsWith("/today/")) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/diet${pathname}`
     return rewriteWithSkin(request, url)
   }
 

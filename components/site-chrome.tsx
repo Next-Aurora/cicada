@@ -9,7 +9,7 @@ import { useI18n } from "@/components/locale-provider"
 import { LocaleSwitch } from "@/components/locale-switch"
 import { PageAtmosphere } from "@/components/page-atmosphere"
 import { SiteHeader } from "@/components/site-header"
-import { isDietSkinPath } from "@/lib/diet/skin"
+import { isDietLifePath, isDietSkinPath } from "@/lib/diet/skin"
 import { dietSolarSeason } from "@/lib/diet/solar-skin"
 import { resolveDietDate, resolveSolarTerm } from "@/lib/diet/time"
 import { cn } from "@/lib/utils"
@@ -30,10 +30,16 @@ export function SiteChrome({ children, idleTimeoutMs }: SiteChromeProps) {
     if (isDietSkinPath(pathname, hostname)) {
       document.documentElement.dataset.dietSkin = "true"
       document.documentElement.dataset.dietSeason = dietSolarSeason(resolveSolarTerm(resolveDietDate()))
+      if (isDietLifePath(pathname, hostname)) {
+        document.documentElement.dataset.dietLife = "true"
+      } else {
+        delete document.documentElement.dataset.dietLife
+      }
       return
     }
     delete document.documentElement.dataset.dietSkin
     delete document.documentElement.dataset.dietSeason
+    delete document.documentElement.dataset.dietLife
   }, [pathname])
 
   return (

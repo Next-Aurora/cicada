@@ -48,11 +48,36 @@ export type Messages = {
     pendingTitle: string
     pendingLead: string
     mealDeepTitle: string
+    todayEyebrow: string
+    todayHeadline: string
+    todayLead: string
+    todayNeedBirth: string
+    todayBackLife: string
     lifeNumberLabel: string
+    lifeKicker: string
+    lifeBadgeCore: string
+    lifeBadgeGift: string
+    lifeBadgeWatch: string
+    lifeBadgeInner: string
+    lifeBadgeEnv: string
+    lifeAdjustBirth: string
     lifeTagsTitle: string
     lifeCoreLabel: string
+    lifeTagCore: string
+    lifeTagGrowth: string
+    lifeTagInner: string
+    lifeTagEnv: string
+    lifeCoreTitle: string
     lifeGiftTitle: string
     lifeWatchTitle: string
+    lifeAdjustTitle: string
+    lifeInnerTitle: string
+    lifeEnvTitle: string
+    lifeEnvFit: string
+    lifeEnvUnfit: string
+    lifeGenerating: string
+    lifeError: string
+    lifeToToday: string
     moreTitle: string
     tagsTitle: string
     tagsRhythm: string
@@ -373,11 +398,36 @@ const zh: Messages = {
     pendingTitle: "今日食签",
     pendingLead: "揭开后，你会看到今天这一餐怎么走。",
     mealDeepTitle: "今日食签",
+    todayEyebrow: "今日 · 食签",
+    todayHeadline: "按你的节奏揭开今日食签",
+    todayLead: "这一页只谈今天这一餐怎么走。",
+    todayNeedBirth: "先回到生命数字页填写农历生日，再来揭今日食签。",
+    todayBackLife: "回到生命数字",
     lifeNumberLabel: "生命数字",
+    lifeKicker: "生命数字星图",
+    lifeBadgeCore: "核心",
+    lifeBadgeGift: "可走",
+    lifeBadgeWatch: "留意",
+    lifeBadgeInner: "内在",
+    lifeBadgeEnv: "环境",
+    lifeAdjustBirth: "调整生日与资料",
     lifeTagsTitle: "标签速览",
     lifeCoreLabel: "核心节奏",
+    lifeTagCore: "核心能量",
+    lifeTagGrowth: "成长课题",
+    lifeTagInner: "内在状态",
+    lifeTagEnv: "环境偏好",
+    lifeCoreTitle: "核心底色",
     lifeGiftTitle: "可以这样走",
     lifeWatchTitle: "留意",
+    lifeAdjustTitle: "可用的调整",
+    lifeInnerTitle: "内在天气",
+    lifeEnvTitle: "适合待的地方",
+    lifeEnvFit: "适合",
+    lifeEnvUnfit: "不太适合",
+    lifeGenerating: "正在生成生命数字专页…",
+    lifeError: "生命数字专页暂时不可用，请稍后再试。",
+    lifeToToday: "去揭今日食签",
     moreTitle: "今日还可",
     tagsTitle: "今日标签",
     tagsRhythm: "今日节奏",
@@ -714,11 +764,36 @@ const en: Messages = {
     pendingTitle: "Today's card",
     pendingLead: "Reveal it to see how this meal can go.",
     mealDeepTitle: "Today's meal card",
+    todayEyebrow: "Today · card",
+    todayHeadline: "Reveal today's card in your rhythm",
+    todayLead: "This page is only about today's meal.",
+    todayNeedBirth: "Go back to the life-number page, enter a lunar birthday, then reveal today's card.",
+    todayBackLife: "Back to life number",
     lifeNumberLabel: "Life number",
+    lifeKicker: "LIFE NUMBER MAP",
+    lifeBadgeCore: "CORE",
+    lifeBadgeGift: "PATH",
+    lifeBadgeWatch: "WATCH",
+    lifeBadgeInner: "INNER",
+    lifeBadgeEnv: "PLACE",
+    lifeAdjustBirth: "Adjust birthday and data",
     lifeTagsTitle: "Tags",
     lifeCoreLabel: "Core rhythm",
+    lifeTagCore: "Core energy",
+    lifeTagGrowth: "Growth task",
+    lifeTagInner: "Inner state",
+    lifeTagEnv: "Setting",
+    lifeCoreTitle: "Core tone",
     lifeGiftTitle: "What helps",
     lifeWatchTitle: "Watch for",
+    lifeAdjustTitle: "A usable shift",
+    lifeInnerTitle: "Inner weather",
+    lifeEnvTitle: "Where you settle",
+    lifeEnvFit: "Fits",
+    lifeEnvUnfit: "Less so",
+    lifeGenerating: "Preparing the life-number page…",
+    lifeError: "The life-number page is unavailable right now. Please try again.",
+    lifeToToday: "Reveal today's card",
     moreTitle: "Also today",
     tagsTitle: "Today's tags",
     tagsRhythm: "Rhythm",
@@ -1065,11 +1140,36 @@ const yue: Messages = {
     pendingTitle: "今日食签",
     pendingLead: "揭开之后，你会睇到今日呢餐点行。",
     mealDeepTitle: "今日食签",
+    todayEyebrow: "今日 · 食签",
+    todayHeadline: "按你嘅节奏揭开今日食签",
+    todayLead: "呢页只谈今日呢餐点行。",
+    todayNeedBirth: "先返生命数字页填农历生日，再嚟揭今日食签。",
+    todayBackLife: "返去生命数字",
     lifeNumberLabel: "生命数字",
+    lifeKicker: "生命数字星图",
+    lifeBadgeCore: "核心",
+    lifeBadgeGift: "可走",
+    lifeBadgeWatch: "留意",
+    lifeBadgeInner: "内在",
+    lifeBadgeEnv: "环境",
+    lifeAdjustBirth: "调整生日同资料",
     lifeTagsTitle: "标签速览",
     lifeCoreLabel: "核心节奏",
+    lifeTagCore: "核心能量",
+    lifeTagGrowth: "成长课题",
+    lifeTagInner: "内在状态",
+    lifeTagEnv: "环境偏好",
+    lifeCoreTitle: "核心底色",
     lifeGiftTitle: "可以咁行",
     lifeWatchTitle: "留意",
+    lifeAdjustTitle: "用得着嘅调整",
+    lifeInnerTitle: "内在天气",
+    lifeEnvTitle: "适合待嘅地方",
+    lifeEnvFit: "适合",
+    lifeEnvUnfit: "唔太适合",
+    lifeGenerating: "生成紧生命数字专页…",
+    lifeError: "生命数字专页暂时用唔到，请阵间再试。",
+    lifeToToday: "去揭今日食签",
     moreTitle: "今日仲可以",
     tagsTitle: "今日标签",
     tagsRhythm: "今日节奏",
