@@ -26,3 +26,7 @@ export function dietTodayHref(hostname: string) {
   if (dietOnDietHost(hostname)) return "/today"
   return "/diet/today"
 }
+
+export function dietLoginHref(hostname: string) {
+  return `/login?callbackUrl=${encodeURIComponent(dietHomeHref(hostname))}`
+}

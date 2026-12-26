@@ -31,7 +31,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
   zh: {
     1: {
       growth: ["收住开场", "别铺太满", "先完成一步"],
-      inner: ["行动先行", "心里有冲劲", "需要落点"],
+      inner: ["先动后齐", "冲劲在前", "需要收束"],
       env: ["允许开局", "目标清楚", "少被拖住"],
       core: [
         "开路的人习惯先迈一步，日常也容易从“先开始”长成“一下子铺开”。",
@@ -49,7 +49,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     2: {
       growth: ["先顾自己", "别为合群", "说出需要"],
-      inner: ["在意回应", "气氛敏感", "需要陪伴"],
+      inner: ["等一句回应", "场面一紧", "想被接住"],
       env: ["有人同行", "语气温和", "少被冷落"],
       core: [
         "相伴的人会先看桌上的气氛，也容易为了合拍把自己的饱饿往后放。",
@@ -70,7 +70,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     3: {
       growth: ["兴致留停", "先说再加", "别用零食"],
-      inner: ["感受直接", "兴致来得快", "需要表达"],
+      inner: ["话要说完", "兴致未退", "心里还热"],
       env: ["能把话说清", "热闹有边", "少被闷住"],
       core: [
         "说清楚的人感受来得快，桌上的兴致也容易把这一餐越说越满。",
@@ -88,7 +88,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     4: {
       growth: ["乱了先还原", "例外就停", "按步完成"],
-      inner: ["喜欢确定", "按步才稳", "重落实"],
+      inner: ["步骤要看见", "心里才踏实", "乱了会紧"],
       env: ["顺序清楚", "规则明白", "少被打乱"],
       core: [
         "定顺序的人靠步骤站稳，计划一乱就容易将就，或把一次例外扩成整天。",
@@ -106,7 +106,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     5: {
       growth: ["变化有边", "新鲜能停", "别无限加"],
-      inner: ["爱新鲜", "不喜拘束", "现场感强"],
+      inner: ["不想被绑", "现场再定", "停点要在"],
       env: ["可以换一道", "不被卡死", "少被催死板"],
       core: ["留弹性的人不喜被卡死，变化本身不是问题，没有停点才会把这一步吃散。", "允许换一道，也给自由留一条边。"],
       giftSub: "你比较容易走稳的地方，是在变化里仍留一个停点。",
@@ -121,7 +121,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     6: {
       growth: ["先顾自己餐", "别吃负担", "关心回碗里"],
-      inner: ["会照顾人", "容易先紧别人", "需要被看见"],
+      inner: ["先见别人", "自己靠后", "需要被顾"],
       env: ["被允许先吃", "桌上不抢", "少被当成依靠"],
       core: [
         "先照料的人容易把桌上别人的需要排在自己前面，这一餐也常常最后才轮到自己。",
@@ -139,7 +139,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     7: {
       growth: ["先吃一口", "别事后补", "饿馋分开"],
-      inner: ["观察细", "需要安静", "不爱被催"],
+      inner: ["信号要静", "催了会乱", "先分清楚"],
       env: ["能安静吃完", "不被催促", "少被打断"],
       core: [
         "先看清的人要把饿和馋分开，想太多时反而容易忘了吃，或事后再补回来。",
@@ -157,7 +157,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     8: {
       growth: ["掌舵不绷", "别收太死", "拿回决定"],
-      inner: ["目标感", "能收住", "重结果"],
+      inner: ["结果要握", "余地易忘", "紧了还收"],
       env: ["节奏自己定", "不被气氛推", "少被架着加"],
       core: ["掌舵的人能把节奏收回来，也容易用紧绷证明自己还握得住。", "掌舵是稳，不是把每一处都收死。"],
       giftSub: "你比较容易走稳的地方，是先定今天停在哪里。",
@@ -172,7 +172,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     9: {
       growth: ["刚好就停", "别再续上", "收束不责"],
-      inner: ["能放下", "顾全场", "收尾清楚"],
+      inner: ["结束才放下", "场面还热", "挽留会拖"],
       env: ["有结束动作", "吃完能离桌", "少被挽留"],
       core: [
         "会收束的人能把事情带到刚好，也容易因为不好意思，把已经结束的一步又续上。",
@@ -190,7 +190,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     11: {
       growth: ["先停一下", "别急下结论", "情绪分开"],
-      inner: ["感受快", "容易被带动", "需要缓冲"],
+      inner: ["信号先到", "容易跟着晃", "需要缓一缓"],
       env: ["允许停顿", "信号被看见", "少被催决定"],
       core: [
         "照见的人感受来得快，外面的节奏一变，里面也容易跟着晃。",
@@ -208,7 +208,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     22: {
       growth: ["不因一次否定", "今天一件", "基础优先"],
-      inner: ["能坚持", "看长远", "重基础"],
+      inner: ["要见积累", "一次会放大", "先守基础"],
       env: ["小事能重复", "节奏可积累", "少被成败绑住"],
       core: [
         "筑基的人能看长远，也容易因为一次没做好，就把整段基础一起否定。",
@@ -226,7 +226,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     33: {
       growth: ["温柔有停点", "心软别加", "不责备停"],
-      inner: ["心软", "会体谅", "需要边界"],
+      inner: ["先体谅", "边界会松", "停点要回"],
       env: ["温和被允许", "边界被尊重", "少被心软推着"],
       core: [
         "温养的人对自己心软，温柔本身不是问题，没有停点才会把这一步放任下去。",
@@ -246,7 +246,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
   yue: {
     1: {
       growth: ["收住开场", "唔好铺太满", "先完成一步"],
-      inner: ["行动先行", "心里有冲劲", "需要落点"],
+      inner: ["先动后齐", "冲劲在前", "需要收束"],
       env: ["允许开局", "目标清楚", "少被拖住"],
       core: [
         "开路嘅人习惯先迈一步，日常都容易由“先开始”变成“一下子铺开”。",
@@ -264,7 +264,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     2: {
       growth: ["先顾自己", "唔好为合群", "讲出需要"],
-      inner: ["在意回应", "气氛敏感", "需要陪伴"],
+      inner: ["等一句回应", "场面一紧", "想被接住"],
       env: ["有人同行", "语气温和", "少被冷落"],
       core: ["相伴嘅人会先睇台上气氛，亦都容易为咗合拍将自己饱未摆后。", "先顾好自己呢一份，陪伴先唔会变成硬撑。"],
       giftSub: "你比较容易行稳嘅地方，系将呢餐过成温和嘅陪伴。",
@@ -279,7 +279,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     3: {
       growth: ["兴致留停", "先讲再加", "唔好用零食"],
-      inner: ["感受直接", "兴致嚟得快", "需要表达"],
+      inner: ["话要讲完", "兴致未退", "心里还热"],
       env: ["讲得清楚", "热闹有边", "少被闷住"],
       core: [
         "讲清楚嘅人感受嚟得快，台上兴致亦都容易将呢餐越讲越满。",
@@ -297,7 +297,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     4: {
       growth: ["乱咗先还原", "例外就停", "按步完成"],
-      inner: ["鍾意确定", "按步先稳", "重落实"],
+      inner: ["步骤要睇见", "心里先踏实", "乱咗会紧"],
       env: ["顺序清楚", "规则明白", "少被打乱"],
       core: [
         "定顺序嘅人靠步骤站稳，计划一乱就容易将就，或者一次例外扩成成日。",
@@ -315,7 +315,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     5: {
       growth: ["变化有边", "新鲜能停", "唔好无限加"],
-      inner: ["爱新鲜", "唔鍾意拘束", "现场感强"],
+      inner: ["唔想被绑", "现场再定", "停点要喺"],
       env: ["可以换一道", "唔被卡死", "少被催死板"],
       core: ["留弹性嘅人唔鍾意被卡死，变化本身唔系问题，冇停点先会将呢一步食散。", "允许换一道，都要畀自由留一条边。"],
       giftSub: "你比较容易行稳嘅地方，系喺变化入面仍然留一个停点。",
@@ -330,7 +330,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     6: {
       growth: ["先顾自己餐", "唔好吃负担", "关心返碗度"],
-      inner: ["会照顾人", "容易先紧人", "需要被看见"],
+      inner: ["先见人哋", "自己靠后", "需要被顾"],
       env: ["被允许先食", "台上唔抢", "少被当依靠"],
       core: [
         "先照料嘅人容易将台上人哋需要排喺自己前面，呢餐亦都成日最后先轮到自己。",
@@ -348,7 +348,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     7: {
       growth: ["先食一啖", "唔好事後补", "饿馋分开"],
-      inner: ["观察细", "需要安静", "唔鍾意被催"],
+      inner: ["信号要静", "催就会乱", "先分清楚"],
       env: ["安静食得完", "唔被催促", "少被打断"],
       core: [
         "先睇清嘅人要将饿同想食分开，谂太多时反而容易唔记得食，或者事后再补返。",
@@ -366,7 +366,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     8: {
       growth: ["掌舵唔好绷", "唔好收太死", "拎返决定"],
-      inner: ["目标感", "收得住", "重结果"],
+      inner: ["结果要握", "余地易忘", "紧住还收"],
       env: ["节奏自己定", "唔被气氛推", "少被架住加"],
       core: ["掌舵嘅人可以将节奏收返嚟，亦都容易用紧绷证明自己仲握得住。", "掌舵系稳，唔系将每一处都收死。"],
       giftSub: "你比较容易行稳嘅地方，系先定今日停喺边度。",
@@ -381,7 +381,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     9: {
       growth: ["刚好就停", "唔好再续上", "收束唔责备"],
-      inner: ["放得低", "顾全场", "收尾清楚"],
+      inner: ["结束先放下", "场面还热", "挽留会拖"],
       env: ["有结束动作", "食完离得开", "少被挽留"],
       core: [
         "识收束嘅人可以将事情带到刚好，亦都容易因为唔好意思，将已经结束嘅一步又续上。",
@@ -399,7 +399,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     11: {
       growth: ["先停一停", "唔好急结论", "情绪分开"],
-      inner: ["感受快", "容易被带动", "需要缓冲"],
+      inner: ["信号先到", "容易跟着晃", "需要缓一缓"],
       env: ["允许停顿", "信号被看见", "少被催决定"],
       core: [
         "照见嘅人感受嚟得快，出面节奏一变，入面亦都容易跟着晃。",
@@ -417,7 +417,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     22: {
       growth: ["唔好一次否定", "今日一件", "基础优先"],
-      inner: ["捱得住", "睇得远", "重基础"],
+      inner: ["要见积累", "一次会放大", "先守基础"],
       env: ["小事重复得", "节奏可积累", "少被成败绑"],
       core: [
         "筑基嘅人睇得远，亦都容易因为一次未做好，将成段基础一齐否定。",
@@ -435,7 +435,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     33: {
       growth: ["温柔有停点", "心软唔好加", "唔责备停"],
-      inner: ["心软", "识体谅", "需要边界"],
+      inner: ["先体谅", "边界会松", "停点要返"],
       env: ["温和被允许", "边界被尊重", "少被心软推"],
       core: [
         "温养嘅人对自己心软，温柔本身唔系问题，冇停点先会将呢一步放任落去。",
@@ -455,7 +455,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
   en: {
     1: {
       growth: ["Hold the start", "Don't overfill", "Finish one step"],
-      inner: ["Moves first", "Has drive", "Needs a landing"],
+      inner: ["Moves then aligns", "Drive comes first", "Needs a close"],
       env: ["Can begin", "Clear aim", "Less stalling"],
       core: [
         "The one who starts tends to open a day by moving first, then spreading the step too wide.",
@@ -479,7 +479,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     2: {
       growth: ["Tend yourself", "Don't match in", "Say the need"],
-      inner: ["Needs a reply", "Reads the room", "Wants company"],
+      inner: ["Waits for a reply", "Tightens with mood", "Wants to be met"],
       env: ["Company nearby", "Gentle tone", "Less left out"],
       core: [
         "The one who keeps company reads the table first, and can put their own hunger second to keep the peace.",
@@ -503,7 +503,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     3: {
       growth: ["Keep a stop", "Say then add", "Skip the snack"],
-      inner: ["Direct feeling", "Mood arrives fast", "Needs to speak"],
+      inner: ["Wants the talk done", "Mood still warm", "Heart still lit"],
       env: ["Can say it", "Noise has an edge", "Less bottled up"],
       core: [
         "The one who says it plainly feels quickly, and table mood can make the meal keep growing.",
@@ -527,7 +527,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     4: {
       growth: ["Restore the step", "Stop the exception", "Finish in order"],
-      inner: ["Likes certainty", "Steadier in steps", "Follows through"],
+      inner: ["Needs to see steps", "Settles with order", "Tightens when lost"],
       env: ["Clear order", "Plain rules", "Less disruption"],
       core: [
         "The one who sets the order stands on steps. A broken plan can turn into settling, or one exception into the whole day.",
@@ -551,7 +551,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     5: {
       growth: ["Change with an edge", "Novelty can stop", "Don't keep adding"],
-      inner: ["Likes novelty", "Dislikes a tight rein", "Lives in the moment"],
+      inner: ["Dislikes a bind", "Decides on site", "Needs a stop kept"],
       env: ["Can swap one", "Not boxed in", "Less rigid pushing"],
       core: [
         "The one who leaves room dislikes being boxed in. Change is not the problem. A missing stop is.",
@@ -575,7 +575,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     6: {
       growth: ["Tend your meal", "Don't take leftovers", "Care back to you"],
-      inner: ["Looks after others", "Puts others first", "Needs to be seen"],
+      inner: ["Sees others first", "Own need waits", "Needs care back"],
       env: ["Allowed to eat first", "No grabbing", "Less relied on"],
       core: [
         "The one who cares first often puts the table ahead of their own meal, and eats last.",
@@ -599,7 +599,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     7: {
       growth: ["Eat this bite", "Don't refill later", "Split hunger"],
-      inner: ["Notices details", "Needs quiet", "Dislikes being rushed"],
+      inner: ["Needs a quiet signal", "Rush muddies it", "Splits it first"],
       env: ["Can eat quietly", "Not rushed", "Less interrupted"],
       core: [
         "The one who looks first needs hunger and craving kept apart. Overthinking can skip the meal, or bring a later refill.",
@@ -624,7 +624,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     8: {
       growth: ["Steer, don't strain", "Don't hold too hard", "Take the choice"],
-      inner: ["Goal-minded", "Can hold a line", "Cares about the result"],
+      inner: ["Holds the result", "Forgets spare room", "Keeps holding tight"],
       env: ["Sets own pace", "Not pushed by mood", "Less forced adding"],
       core: [
         "The one who holds the helm can take the pace back, and can also use tightness to prove the grip is still there.",
@@ -648,7 +648,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     9: {
       growth: ["Stop at enough", "Don't continue", "Close without blame"],
-      inner: ["Can let go", "Reads the room", "Clear endings"],
+      inner: ["Lets go at the end", "Room still warm", "Invite can drag"],
       env: ["Has a closing act", "Can leave after", "Less held back"],
       core: [
         "The one who can close can bring a step to enough, and can also reopen it out of politeness.",
@@ -672,7 +672,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     11: {
       growth: ["Pause first", "Don't rush a verdict", "Split mood from hunger"],
-      inner: ["Feels quickly", "Easily moved", "Needs a buffer"],
+      inner: ["Signal arrives first", "Sways with the room", "Needs a slower beat"],
       env: ["Pause allowed", "Signal noticed", "Less rushed deciding"],
       core: [
         "The one who sees the signal feels quickly. When the outer pace shifts, the inner pace can sway with it.",
@@ -696,7 +696,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     22: {
       growth: ["One miss is not all", "One thing today", "Base first"],
-      inner: ["Can keep going", "Looks far", "Values the base"],
+      inner: ["Needs to see buildup", "One miss enlarges", "Guards the base"],
       env: ["Small acts repeat", "Pace can add up", "Less tied to one result"],
       core: [
         "The one who lays the base can look far, and can also drop the whole foundation after one miss.",
@@ -717,7 +717,7 @@ const PATHS: Record<Locale, Record<DietLifePathNumber, PathCopy>> = {
     },
     33: {
       growth: ["Kindness with a stop", "Don't add from softness", "Stop without blame"],
-      inner: ["Soft-hearted", "Makes room", "Needs a boundary"],
+      inner: ["Tends self first", "Edge can loosen", "Stop needs return"],
       env: ["Gentleness allowed", "Edges respected", "Less pushed by softness"],
       core: [
         "The one who tends gently is soft with themselves. Kindness is not the problem. A missing stop is.",

@@ -11,7 +11,7 @@ export function lifeReportCacheKey(input: {
   pillars: string
   llm: boolean
 }) {
-  return `${input.lifePath}|${input.locale}|${input.timeKnown ? "time" : "frame"}|${input.pillars}|${input.llm ? "llm" : "fallback"}|v2`
+  return `${input.lifePath}|${input.locale}|${input.timeKnown ? "time" : "frame"}|${input.pillars}|${input.llm ? "llm" : "fallback"}|v3`
 }
 
 export function getCachedLifeReport(key: string) {

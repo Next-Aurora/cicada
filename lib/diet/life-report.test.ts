@@ -27,6 +27,9 @@ describe("diet life report", () => {
       expect(eight.tags.growth).not.toEqual(eleven.tags.growth)
       expect(eight.core).not.toEqual(eleven.core)
       expect(eight.env.fit).not.toBe(eleven.env.fit)
+      for (const report of reports) {
+        expect(report.tags.inner).not.toEqual(report.tags.core)
+      }
     }
   })
 })

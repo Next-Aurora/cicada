@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
+import { dietLoginHref } from "@/lib/diet/quick-path"
 
 export function DietErase() {
   const { m } = useI18n()
@@ -13,6 +14,11 @@ export function DietErase() {
   const [confirming, setConfirming] = useState(false)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState("")
+  const [loginHref, setLoginHref] = useState("/login?callbackUrl=/diet")
+
+  useEffect(() => {
+    setLoginHref(dietLoginHref(window.location.hostname))
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -62,7 +68,7 @@ export function DietErase() {
       {loggedIn === false ? (
         <p className="text-sm">
           {copy.eraseLoginHint}{" "}
-          <Link href="/login?callbackUrl=/diet" className="text-primary">
+          <Link href={loginHref} className="text-primary">
             {copy.birthLogin}
           </Link>
         </p>
@@ -70,15 +76,32 @@ export function DietErase() {
       {loggedIn ? (
         confirming ? (
           <div className="flex flex-col gap-2 sm:flex-row">
-            <Button type="button" variant="destructive" className="h-11 flex-1 touch-manipulation rounded-full" disabled={saving} onClick={() => void erase()}>
+            <Button
+              type="button"
+              variant="destructive"
+              className="h-11 flex-1 touch-manipulation rounded-full"
+              disabled={saving}
+              onClick={() => void erase()}
+            >
               {saving ? copy.eraseSaving : copy.eraseConfirm}
             </Button>
-            <Button type="button" variant="outline" className="h-11 flex-1 touch-manipulation rounded-full" disabled={saving} onClick={() => setConfirming(false)}>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 flex-1 touch-manipulation rounded-full"
+              disabled={saving}
+              onClick={() => setConfirming(false)}
+            >
               {copy.eraseCancel}
             </Button>
           </div>
         ) : (
-          <Button type="button" variant="outline" className="h-11 w-full touch-manipulation rounded-full" onClick={() => setConfirming(true)}>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 w-full touch-manipulation rounded-full"
+            onClick={() => setConfirming(true)}
+          >
             {copy.eraseStart}
           </Button>
         )

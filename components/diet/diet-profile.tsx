@@ -6,6 +6,7 @@ import { useEffect, useState } from "react"
 import { DietBirthForm } from "@/components/diet/diet-birth-form"
 import { useI18n } from "@/components/locale-provider"
 import type { DietBirthRecord } from "@/lib/diet/birth-store"
+import { dietLoginHref } from "@/lib/diet/quick-path"
 
 export function DietProfile({
   birth,
@@ -18,6 +19,11 @@ export function DietProfile({
   const copy = m.diet
   const [loginRequired, setLoginRequired] = useState(false)
   const [saved, setSaved] = useState(false)
+  const [loginHref, setLoginHref] = useState("/login?callbackUrl=/diet")
+
+  useEffect(() => {
+    setLoginHref(dietLoginHref(window.location.hostname))
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -45,24 +51,24 @@ export function DietProfile({
       {loginRequired ? (
         <p className="mt-3 text-sm leading-relaxed">
           {copy.birthLoginHint}{" "}
-          <Link href="/login?callbackUrl=/diet" className="text-primary">
+          <Link href={loginHref} className="text-primary">
             {copy.birthLogin}
           </Link>
         </p>
-      ) : (
-        <div className="mt-4">
-          {saved ? <p className="mb-3 text-sm">{copy.birthReady}</p> : null}
-          <DietBirthForm
-            initialLunar={birth?.lunar}
-            initialBirthTime={birth?.birthTime}
-            submitLabel={copy.birthSave}
-            onSaved={(record) => {
-              setSaved(true)
-              onBirth(record)
-            }}
-          />
-        </div>
-      )}
+      ) : saved ? (
+        <p className="mt-3 text-sm">{copy.birthReady}</p>
+      ) : null}
+      <div className="mt-4">
+        <DietBirthForm
+          initialLunar={birth?.lunar}
+          initialBirthTime={birth?.birthTime}
+          submitLabel={copy.birthSave}
+          onSaved={(record) => {
+            setSaved(true)
+            onBirth(record)
+          }}
+        />
+      </div>
     </aside>
   )
 }
