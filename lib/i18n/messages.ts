@@ -127,6 +127,8 @@ export type Messages = {
     buddyJoin: string
     buddyJoining: string
     buddyWait: string
+    buddyInviteTitle: string
+    buddyInviteLead: string
     buddyHostRole: string
     buddyBuddyRole: string
     buddyCheckinTitle: string
@@ -468,6 +470,8 @@ const zh: Messages = {
     buddyJoin: "加入这一局",
     buddyJoining: "正在加入…",
     buddyWait: "已开局。把邀请链接发给搭子，对方加入后会生成合盘签。",
+    buddyInviteTitle: "来揭这一局",
+    buddyInviteLead: "提交月份和心情后，才会揭开合盘签。",
     buddyHostRole: "发起方：",
     buddyBuddyRole: "搭子：",
     buddyCheckinTitle: "这一局吃得怎样",
@@ -804,6 +808,8 @@ const en: Messages = {
     buddyJoin: "Join this table",
     buddyJoining: "Joining…",
     buddyWait: "The table is open. Send the invite link; the shared card appears after a buddy joins.",
+    buddyInviteTitle: "Reveal this table",
+    buddyInviteLead: "The shared card appears after a birth month and mood are submitted.",
     buddyHostRole: "Host: ",
     buddyBuddyRole: "Buddy: ",
     buddyCheckinTitle: "How did this meal go",
@@ -1141,6 +1147,8 @@ const yue: Messages = {
     buddyJoin: "加入呢一局",
     buddyJoining: "加入紧…",
     buddyWait: "已经开局。将邀请链接发畀搭子，对方加入之后会生成合盘签。",
+    buddyInviteTitle: "来揭呢一局",
+    buddyInviteLead: "提交月份同心境之后，先会揭开合盘签。",
     buddyHostRole: "发起方：",
     buddyBuddyRole: "搭子：",
     buddyCheckinTitle: "呢一局食得点",

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import { useEffect, useState } from "react"
 
+import { DietBuddyInvite } from "@/components/diet/diet-buddy-invite"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -173,20 +174,17 @@ export function DietBuddy() {
       {session ? (
         <div className="mt-8 space-y-4">
           {!session.payload ? (
-            <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 shadow-md ring-1">
-              <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
-              <CardHeader className="gap-2">
-                <CardTitle className="text-lg font-medium">
-                  {sceneLabel[session.sceneTag] ?? session.sceneTag}
-                </CardTitle>
-                <CardDescription className="text-sm leading-relaxed">
-                  {copy.buddyHostHint}
-                  {bucketLabel[session.hostBucket] ?? copy.buddyBucketBalance}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {session.status === "open" && session.role !== "host" ? (
-                  <div className="space-y-4">
+            <>
+              <DietBuddyInvite
+                sceneLabel={sceneLabel[session.sceneTag] ?? session.sceneTag}
+                hostHint={`${copy.buddyHostHint}${bucketLabel[session.hostBucket] ?? copy.buddyBucketBalance}`}
+                title={copy.buddyInviteTitle}
+                lead={copy.buddyInviteLead}
+              />
+              {session.status === "open" && session.role !== "host" ? (
+                <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 shadow-md ring-1">
+                  <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+                  <CardContent className="space-y-4">
                     <p className="text-muted-foreground text-sm leading-relaxed">{copy.buddyJoinLead}</p>
                     <div className="space-y-2">
                       <p className="text-muted-foreground text-sm">{copy.buddyMonthLabel}</p>
@@ -226,16 +224,15 @@ export function DietBuddy() {
                     >
                       {joining ? copy.buddyJoining : copy.buddyJoin}
                     </Button>
-                  </div>
-                ) : null}
+                    {message ? <p className="text-muted-foreground text-sm">{message}</p> : null}
+                  </CardContent>
+                </Card>
+              ) : null}
 
-                {session.role === "host" ? (
-                  <p className="text-muted-foreground text-sm leading-relaxed">{copy.buddyWait}</p>
-                ) : null}
-
-                {message ? <p className="text-muted-foreground text-sm">{message}</p> : null}
-              </CardContent>
-            </Card>
+              {session.role === "host" ? (
+                <p className="text-muted-foreground text-center text-sm leading-relaxed">{copy.buddyWait}</p>
+              ) : null}
+            </>
           ) : null}
 
           {session.payload ? (
