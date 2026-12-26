@@ -1,3 +1,35 @@
+# [1.12.0](https://github.com/Next-Aurora/cicada/compare/v1.11.0...v1.12.0) (2026-12-26)
+
+
+### Features
+
+* add destiny diet check-in and quick links ([eb0ea6b](https://github.com/Next-Aurora/cicada/commit/eb0ea6b4efb30b319eff47f24a2ec4b3670c66a9))
+* add destiny diet data erase ([aff955f](https://github.com/Next-Aurora/cicada/commit/aff955fa8f164fc96741d7660f79a7ebda7d8a01))
+* add destiny diet meal buddy sessions ([1f416f3](https://github.com/Next-Aurora/cicada/commit/1f416f370e22d532ce2f55ad530c889c13808d38))
+* add destiny diet public share cards ([bb3fdbf](https://github.com/Next-Aurora/cicada/commit/bb3fdbf5adb904e68fc317522827c6bb620372e7))
+* add destiny diet today readings ([97ae7d9](https://github.com/Next-Aurora/cicada/commit/97ae7d98caaaad99a13a0127ed74206d9089148c))
+* add fit mobile mode ([d02a263](https://github.com/Next-Aurora/cicada/commit/d02a2633a68a265942c44ae65e1c821693700020))
+* add fit module ([3f825ac](https://github.com/Next-Aurora/cicada/commit/3f825ac4d8ddba5db3a4917a85a6e3e2f689eff0))
+* add live tracker ([76155ae](https://github.com/Next-Aurora/cicada/commit/76155ae64d409571bc1c290783a130456a4fdb25))
+* add optional destiny diet birth profiles ([f9d56be](https://github.com/Next-Aurora/cicada/commit/f9d56be12ac5fbd931d72ceca2bcc11486ca1092))
+* adjust page ui & text ([765c837](https://github.com/Next-Aurora/cicada/commit/765c8377f4aba99cdd13c2926ea5e94915de44ab))
+* animate destiny diet card reveal ([ef4875c](https://github.com/Next-Aurora/cicada/commit/ef4875cffc41373b8b8da74f779607738d366cfe))
+* deepen destiny diet LLM rewrites ([33d9535](https://github.com/Next-Aurora/cicada/commit/33d95357194aba950ecc2f28ddc0ede129730553))
+* dress destiny diet cards with solar-term skins ([ac6e49e](https://github.com/Next-Aurora/cicada/commit/ac6e49e583d68d34e5feedf2b224bb5513857119))
+* expand fit catalog and follow-along sessions ([4798b93](https://github.com/Next-Aurora/cicada/commit/4798b93374c11238cd104781daefb53733374973))
+* let guests revise a local birthday and split inner tags ([e3b92ee](https://github.com/Next-Aurora/cicada/commit/e3b92ee735907b3a968a998df24c5a32bb0cb89a))
+* observe destiny diet readings and tighten fallback ([f158afd](https://github.com/Next-Aurora/cicada/commit/f158afd57068bc0f4a964815465200c4fa216509))
+* open a star-map life-number page before today's meal card ([15f66dd](https://github.com/Next-Aurora/cicada/commit/15f66dd39a75d92634ca48f8f911fa7b4724d2fa))
+* present destiny diet as a revealable daily card ([1ff38f0](https://github.com/Next-Aurora/cicada/commit/1ff38f0157bed07153e0fbdd21cef203049f4845))
+* present destiny diet buddy invites as reveal cards ([782cc0b](https://github.com/Next-Aurora/cicada/commit/782cc0b88a8e0c998db60d733ea4443cfea1cc67))
+* require a lunar birthday and reveal the life-number card first ([4987ef5](https://github.com/Next-Aurora/cicada/commit/4987ef5cc5b9f3006ca4cd8a1f43777b9aa276b9))
+* restyle destiny diet buddy reveal and share cards ([f6ab770](https://github.com/Next-Aurora/cicada/commit/f6ab7705ddad868f687565aa1ec7f4fd56ada586))
+* restyle destiny diet reading and expand the revealed card ([e63e096](https://github.com/Next-Aurora/cicada/commit/e63e0969228c032aa248e83aef23e3c6c1f183b1))
+* restyle destiny diet share poster to the dark card ([7ef83bb](https://github.com/Next-Aurora/cicada/commit/7ef83bb4c01d59e95f79a1f815b45e11283859e5))
+* split life-number fallback copy and restyle the birthday gate ([038939c](https://github.com/Next-Aurora/cicada/commit/038939c821838f032e83493b4f04cf6c80b70d22))
+* stamp destiny diet cards after consecutive check-ins ([ee9d8d0](https://github.com/Next-Aurora/cicada/commit/ee9d8d0c664fa6e740beab78537bbe183af697a7))
+* update en message ([879ccef](https://github.com/Next-Aurora/cicada/commit/879ccef24fa3f56a558fd817017eebd5079b5dfa))
+
 # [1.11.0](https://github.com/Next-Aurora/cicada/compare/v1.10.0...v1.11.0) (2026-11-19)
 
 
