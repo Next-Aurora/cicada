@@ -1,8 +1,8 @@
 import { getCachedReading, readingCacheKey, setCachedReading } from "./cache"
 import { dietCheckinMemoryFingerprint } from "./checkin-memory"
 import { checkPreSafety, guardReadingPayload } from "./compliance"
-import { isDietLlmConfigured } from "./flags"
 import { rewriteReadingWithDeepSeek } from "./llm"
+import { isDietLlmRewriteAllowed } from "./observe"
 import { pickFallbackEntry, toReadingPayload } from "./pick"
 import { SAFE_FALLBACK_READING } from "./safe-fallback"
 import { resolveDayStem, resolveDietDate, resolveSolarTerm } from "./time"
@@ -22,7 +22,7 @@ export async function serveTodayReading(input: {
   const date = resolveDietDate()
   const dayStem = resolveDayStem(date)
   const solarTerm = resolveSolarTerm(date)
-  const llmEnabled = isDietLlmConfigured()
+  const llmEnabled = await isDietLlmRewriteAllowed()
   const elementBucket = input.elementBucket ?? "balance"
   const checkinMemory = input.checkinMemory ?? null
   const cacheKey = readingCacheKey(

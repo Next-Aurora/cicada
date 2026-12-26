@@ -19,6 +19,7 @@ import { isDietElementBucket } from "@/lib/diet/elements"
 import { dietFlags } from "@/lib/diet/flags"
 import { dietJson } from "@/lib/diet/http"
 import { rewriteBuddyPayloadWithDeepSeek } from "@/lib/diet/llm"
+import { isDietLlmRewriteAllowed } from "@/lib/diet/observe"
 import { isAllowedDietOrigin } from "@/lib/diet/origin"
 
 export const dynamic = "force-dynamic"
@@ -90,13 +91,15 @@ export async function POST(request: Request, context: { params: Promise<{ code: 
           hostBucket = "balance"
         }
       }
-      const rewritten = await rewriteBuddyPayloadWithDeepSeek({
-        sceneTag,
-        hostBucket,
-        birthMonth,
-        moodTag: body.moodTag,
-        draft: built.payload,
-      })
+      const rewritten = (await isDietLlmRewriteAllowed())
+        ? await rewriteBuddyPayloadWithDeepSeek({
+            sceneTag,
+            hostBucket,
+            birthMonth,
+            moodTag: body.moodTag,
+            draft: built.payload,
+          })
+        : null
       payload = guardBuddyPayload(built.payload, rewritten)
     }
     const joined = await joinDietBuddySession(code, {

@@ -179,6 +179,34 @@ export async function eraseDietData(input: { userToken: string; derivedKey: stri
   })
 }
 
+export async function recordDietServeEvent(input: {
+  userToken: string
+  sceneTag: string
+  source: string
+  elapsedMs: number
+  llmAttempted: boolean
+}) {
+  return requestDietApi("/internal/diet/serve-events", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+}
+
+export async function getDietServeHealth(input: {
+  windowMinutes: number
+  minSamples: number
+  fallbackRatio: number
+  slowMs: number
+}) {
+  const query = new URLSearchParams({
+    windowMinutes: String(input.windowMinutes),
+    minSamples: String(input.minSamples),
+    fallbackRatio: String(input.fallbackRatio),
+    slowMs: String(input.slowMs),
+  })
+  return requestDietApi(`/internal/diet/serve-health?${query.toString()}`)
+}
+
 export async function hitDietRateLimit(input: { bucketKey: string; limit: number; windowSeconds: number }) {
   return requestDietApi("/internal/diet/rate-limit", {
     method: "POST",

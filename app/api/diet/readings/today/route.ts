@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server"
 
+import { resolveDietActor } from "@/lib/diet/auth-bridge"
 import { resolveDietCheckinMemory } from "@/lib/diet/checkin-memory"
-import { dietFlags } from "@/lib/diet/flags"
+import { dietFlags, isDietLlmConfigured } from "@/lib/diet/flags"
+import { isDietLlmRewriteAllowed, recordTodayServeEvent } from "@/lib/diet/observe"
 import { resolveDietElementBucket } from "@/lib/diet/profile"
 import { serveTodayReading } from "@/lib/diet/serve"
 import { isDietSceneTag } from "@/lib/diet/time"
@@ -20,7 +22,12 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as { sceneTag?: unknown; note?: unknown }
   const sceneTag = isDietSceneTag(body.sceneTag) ? body.sceneTag : "daily_anchor"
   const note = typeof body.note === "string" ? body.note.slice(0, 200) : ""
-  const [elementBucket, checkinMemory] = await Promise.all([resolveDietElementBucket(), resolveDietCheckinMemory()])
+  const started = Date.now()
+  const [elementBucket, checkinMemory, llmAttempted] = await Promise.all([
+    resolveDietElementBucket(),
+    resolveDietCheckinMemory(),
+    isDietLlmConfigured() ? isDietLlmRewriteAllowed() : Promise.resolve(false),
+  ])
   const served = await serveTodayReading({ sceneTag, note, elementBucket, checkinMemory })
 
   if (!served.ok) {
@@ -28,6 +35,19 @@ export async function POST(request: Request) {
       { ok: false, code: served.code, message: served.message, retryable: false },
       { status: 200 }
     )
+  }
+
+  try {
+    const actor = await resolveDietActor()
+    await recordTodayServeEvent({
+      userToken: actor.userToken,
+      sceneTag,
+      source: served.result.source,
+      elapsedMs: Date.now() - started,
+      llmAttempted,
+    })
+  } catch {
+    // 出签结果已经生成。
   }
 
   return NextResponse.json({ ok: true, ...served.result })
