@@ -58,6 +58,26 @@ export async function listDietCheckins(userToken: string, date: string) {
   return checkins
 }
 
+export async function getDietProfile(userToken: string) {
+  const query = new URLSearchParams({ userToken })
+  return callDietApi(`/internal/diet/profile?${query.toString()}`)
+}
+
+export async function upsertDietProfile(input: {
+  userToken: string
+  keyVersion: string
+  cipherBlob: string
+  cipherIv: string
+  cipherTag: string
+  elementBucket: string
+  isThreePillars: boolean
+}) {
+  return callDietApi("/internal/diet/profile", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+}
+
 export async function upsertDietCheckin(input: {
   userToken: string
   checkinDate: string

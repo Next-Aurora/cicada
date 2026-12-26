@@ -202,5 +202,90 @@
     ],
     "antiBingeAction": "把剩余食物放远，离开当前房间 2 分钟。",
     "closingNote": "收住从下一分钟开始，仍然算数。"
+  },
+  {
+    "variantId": "fb_daily_wood_01",
+    "sceneTag": "daily_anchor",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "wood",
+    "dayStem": "甲",
+    "cardTitle": "节制 · 舒展一日签",
+    "energySummary": "今天适合把节奏拉开一点，先让身体有伸展和热食，再决定要不要加餐。",
+    "mealGuidance": [
+      "早餐或第一餐先安排温热食物，给肠胃一个开始信号",
+      "正餐保留一份绿叶菜，让这一天有清楚的开场",
+      "想吃甜时先走动几分钟，再决定要不要吃"
+    ],
+    "antiBingeAction": "站起来伸展肩背 1 分钟，再回到座位。",
+    "closingNote": "舒展开之后，食欲通常会回到可商量的程度。"
+  },
+  {
+    "variantId": "fb_tea_fire_01",
+    "sceneTag": "tea",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "fire",
+    "dayStem": "丙",
+    "cardTitle": "节制 · 降温茶歇签",
+    "energySummary": "下午容易燥热或心急，先把温度降下来，再决定要不要喝甜。",
+    "mealGuidance": [
+      "优先选温热或常温茶，少叠加冰饮和糖浆",
+      "若口渴，先喝几口温水，再决定要不要续杯",
+      "点心选小份原味，避免用甜食硬提神"
+    ],
+    "antiBingeAction": "把杯子放下，做 3 次缓慢呼吸。",
+    "closingNote": "先降温，再品尝，味道会更清楚。"
+  },
+  {
+    "variantId": "fb_meal_earth_01",
+    "sceneTag": "meal",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "earth",
+    "dayStem": "戊",
+    "cardTitle": "节制 · 安稳正餐签",
+    "energySummary": "正餐适合把顺序放稳：先热食，再主菜，最后才决定要不要添饭。",
+    "mealGuidance": [
+      "先喝几口热汤，让这一餐有一个安定的开头",
+      "主食按平时分量盛一次，吃完再决定要不要添",
+      "同席时把说话节奏放慢，给咀嚼留出时间"
+    ],
+    "antiBingeAction": "每吃几口就放下筷子，喝一口温水。",
+    "closingNote": "安稳吃完这一餐，后面更不容易被零食带走。"
+  },
+  {
+    "variantId": "fb_rescue_metal_01",
+    "sceneTag": "rescue",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "metal",
+    "dayStem": "辛",
+    "cardTitle": "节制 · 收束临场签",
+    "energySummary": "如果此刻想继续加码，先把边界收清楚，再决定要不要再来一口。",
+    "mealGuidance": [
+      "先把剩余食物放远，离开当前座位",
+      "问自己是饿还是只是想停不下来",
+      "若仍想吃，只留一小份，吃完就结束"
+    ],
+    "antiBingeAction": "设定 3 分钟计时，到点再决定要不要继续。",
+    "closingNote": "边界清楚之后，选择会轻很多。"
+  },
+  {
+    "variantId": "fb_daily_water_01",
+    "sceneTag": "daily_anchor",
+    "cardId": "temperance",
+    "orientation": "upright",
+    "elementSig": "water",
+    "dayStem": "壬",
+    "cardTitle": "节制 · 温润一日签",
+    "energySummary": "今天适合把节奏放柔一点，先补温水，再让正餐慢慢跟上。",
+    "mealGuidance": [
+      "上午先喝一杯温水，观察真实饥饿度",
+      "正餐保留热汤或热茶，减少冰饮叠加",
+      "晚上想加餐时先喝温水，等 10 分钟再决定"
+    ],
+    "antiBingeAction": "倒一杯温水，慢慢喝完再回到原来的事情。",
+    "closingNote": "温润一点，身体更容易给出真实信号。"
   }
 ]

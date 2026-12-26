@@ -13,6 +13,7 @@
 | LLM        | DeepSeek；配了 `DESTINY_DIET_LLM_API_KEY` 就调用，失败回兜底库 |
 | 第一期范围 | 今日食签 + 兜底库 + LLM 改写                                   |
 | 第二期范围 | 今日页打卡 + 快捷链接；邮件催打卡仍不做                       |
+| 第三期范围 | 可选出生信息；不填仍用通用签                                   |
 
 ## 1. 第一期目标
 
@@ -75,6 +76,7 @@ DESTINY_DIET_LLM_MODEL=deepseek-flash
 DESTINY_DIET_LLM_TIMEOUT_MS=8000
 DESTINY_USER_TOKEN_SALT=
 ACTION_TOKEN_SECRET=
+DESTINY_PROFILE_KEY=
 ```
 
 本地可把 `NEXT_PUBLIC_DIET_HOST` 设为 `diet.localhost`，用 `http://diet.localhost:3000` 打开。未设子域名时，仍可用主站 `/diet` 调试。
@@ -98,11 +100,13 @@ ACTION_TOKEN_SECRET=
 
 ### 第三期：可选出生信息
 
-- 说明升级为可跳过表单
+- 说明升级为可跳过表单；登录后才能保存
 - 主站 `user.id` 经 HMAC 得到模块内 `user_token`
-- 命盘写入 `diet_profiles` 加密字段
+- 站点加密后写入 `diet_profiles`，接口只回五行桶和是否已保存
+- 出生日期必填，时辰可选；无时辰按三柱
+- 五行桶按出生当日日干映射到木火土金水
 - 未填的人继续用第一期通用签
-- 抽签键扩到日干 + 五行桶 + 场景
+- 抽签键扩到日干 + 五行桶 + 场景；LLM 只拿五行桶，不拿出生原文
 
 ### 第四期：饭局合盘
 
@@ -152,3 +156,11 @@ ACTION_TOKEN_SECRET=
 - [ ] 打开快捷链接只预览，点选后才写入
 - [ ] 子域名 `/checkin/quick` 能打开同一页
 - [ ] `diet_checkins` 按人、日、时段唯一，重复确认会覆盖
+
+## 8. 第三期验收
+
+- [ ] 未登录仍可抽签打卡，保存出生信息需登录
+- [ ] 表单可跳过；不填继续出通用签
+- [ ] 保存后出签键包含五行桶
+- [ ] 库中看不到出生日期明文
+- [ ] 生产需配置 `DESTINY_PROFILE_KEY`

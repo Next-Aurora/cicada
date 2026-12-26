@@ -7,6 +7,7 @@ interface RewriteContext {
   sceneTag: DietSceneTag
   solarTerm: string
   dayStem: string
+  elementBucket: string
   note: string
   draft: ReadingCompliancePayload
 }
@@ -68,6 +69,7 @@ export async function rewriteReadingWithDeepSeek(context: RewriteContext): Promi
               scene: SCENE_LABEL[context.sceneTag],
               solarTerm: context.solarTerm,
               dayStem: context.dayStem,
+              elementBucket: context.elementBucket,
               note: context.note,
               draft: context.draft,
               example: context.draft,

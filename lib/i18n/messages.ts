@@ -59,6 +59,17 @@ export type Messages = {
     actionLabel: string
     birthTitle: string
     birthBody: string
+    birthLoading: string
+    birthError: string
+    birthLoginHint: string
+    birthLogin: string
+    birthDateLabel: string
+    birthTimeLabel: string
+    birthSave: string
+    birthSkip: string
+    birthSaved: string
+    birthReady: string
+    birthSkipped: string
     disclaimer: string
     checkinTitle: string
     checkinLead: string
@@ -288,7 +299,18 @@ const zh: Messages = {
     dayStem: "日干",
     actionLabel: "3 分钟微动作",
     birthTitle: "怎样更精准",
-    birthBody: "当前食签按日期、节气和场景生成。若以后补全出生信息，可以按个人节奏对齐得更准；现在不填也可以继续使用。",
+    birthBody: "当前食签按日期、节气和场景生成。登录后可补全出生信息，按个人节奏对齐得更准；不填也可以继续使用。出生信息会加密保存。",
+    birthLoading: "正在读取资料…",
+    birthError: "出生信息暂时不可用，请稍后再试。",
+    birthLoginHint: "保存出生信息需要先登录。不登录也可以抽签和打卡。",
+    birthLogin: "去登录",
+    birthDateLabel: "出生日期",
+    birthTimeLabel: "出生时间（可选）",
+    birthSave: "保存并用于出签",
+    birthSkip: "先不填",
+    birthSaved: "已保存。下次抽签会按个人节奏对齐。",
+    birthReady: "已保存出生信息。可修改后再次保存。",
+    birthSkipped: "已跳过。未填写时仍使用通用食签。",
     disclaimer: "仅提供日常饮食灵感与情绪陪伴，不构成医疗、诊断或营养处方建议。",
     checkinTitle: "今日打卡",
     checkinLead: "记下这一时段吃得怎样。未登录也可以打卡，快捷链接只预览、确认后才写入。",
@@ -510,7 +532,18 @@ const en: Messages = {
     actionLabel: "3-minute micro action",
     birthTitle: "How to make it more precise",
     birthBody:
-      "Today's card uses the date, solar term, and scene. Birth details can align it more closely later; you can keep using it without them.",
+      "Today's card uses the date, solar term, and scene. After signing in, you can add birth details for a closer rhythm; you can keep using it without them. Birth details are stored encrypted.",
+    birthLoading: "Loading profile…",
+    birthError: "Birth details are unavailable right now. Please try again.",
+    birthLoginHint: "Sign in to save birth details. You can still draw cards and check in without an account.",
+    birthLogin: "Sign in",
+    birthDateLabel: "Birth date",
+    birthTimeLabel: "Birth time (optional)",
+    birthSave: "Save and use for cards",
+    birthSkip: "Skip for now",
+    birthSaved: "Saved. The next card will follow your own rhythm.",
+    birthReady: "Birth details are saved. You can update them anytime.",
+    birthSkipped: "Skipped. Cards stay on the general rhythm until you add details.",
     disclaimer:
       "For everyday meal inspiration and emotional company only. Not medical, diagnostic, or nutrition advice.",
     checkinTitle: "Today's check-in",
@@ -735,7 +768,18 @@ const yue: Messages = {
     dayStem: "日干",
     actionLabel: "3 分钟微动作",
     birthTitle: "点样更精准",
-    birthBody: "而家食签按日期、节气同场景生成。以后补全出生资料，可以按个人节奏对齐得更准；而家唔填都可以继续用。",
+    birthBody: "而家食签按日期、节气同场景生成。登录之后可以补全出生资料，按个人节奏对齐得更准；唔填都可以继续用。出生资料会加密保存。",
+    birthLoading: "读紧资料…",
+    birthError: "出生资料暂时用唔到，请阵间再试。",
+    birthLoginHint: "保存出生资料要先登录。唔登录都可以抽签同打卡。",
+    birthLogin: "去登录",
+    birthDateLabel: "出生日期",
+    birthTimeLabel: "出生时间（可选）",
+    birthSave: "保存并用嚟出签",
+    birthSkip: "先唔填",
+    birthSaved: "已保存。下次抽签会按个人节奏对齐。",
+    birthReady: "已保存出生资料。可以改完再保存。",
+    birthSkipped: "已跳过。未填时仍用通用食签。",
     disclaimer: "只提供日常饮食灵感同情绪陪伴，唔构成医疗、诊断或营养处方建议。",
     checkinTitle: "今日打卡",
     checkinLead: "记低呢个时段食得点。未登录都可以打卡，快捷链接只预览，确认之后先写入。",

@@ -11,10 +11,26 @@ function hashKey(input: string) {
   return hash >>> 0
 }
 
-export function pickFallbackEntry(date: string, sceneTag: DietSceneTag, dayStem: string): FallbackEntry {
+export function pickFallbackEntry(
+  date: string,
+  sceneTag: DietSceneTag,
+  dayStem: string,
+  elementBucket = "balance"
+): FallbackEntry {
   const pool = listFallbackByScene(sceneTag)
-  const stemmed = pool.filter((entry) => entry.dayStem === dayStem)
-  const candidates = stemmed.length > 0 ? stemmed : pool
+  const genericPool = pool.filter((entry) => entry.elementSig === "balance")
+  const basePool = genericPool.length > 0 ? genericPool : pool
+  const bucketed = elementBucket !== "balance" ? pool.filter((entry) => entry.elementSig === elementBucket) : []
+  const stemmedBucket = bucketed.filter((entry) => entry.dayStem === dayStem)
+  const stemmed = basePool.filter((entry) => entry.dayStem === dayStem)
+  const candidates =
+    stemmedBucket.length > 0
+      ? stemmedBucket
+      : bucketed.length > 0
+        ? bucketed
+        : stemmed.length > 0
+          ? stemmed
+          : basePool
   if (candidates.length === 0) {
     return {
       variantId: "fb_safe_default",
@@ -26,7 +42,9 @@ export function pickFallbackEntry(date: string, sceneTag: DietSceneTag, dayStem:
       ...SAFE_FALLBACK_READING,
     }
   }
-  const index = hashKey(`${date}:${sceneTag}:${dayStem}`) % candidates.length
+  const hashInput =
+    elementBucket === "balance" ? `${date}:${sceneTag}:${dayStem}` : `${date}:${sceneTag}:${dayStem}:${elementBucket}`
+  const index = hashKey(hashInput) % candidates.length
   return (
     candidates[index] ??
     candidates[0] ?? {

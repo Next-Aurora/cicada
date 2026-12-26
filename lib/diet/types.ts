@@ -15,6 +15,9 @@ export interface DietCheckinRecord {
   updatedAt?: string
 }
 
+export const DIET_ELEMENT_BUCKETS = ["wood", "fire", "earth", "metal", "water", "balance"] as const
+export type DietElementBucket = (typeof DIET_ELEMENT_BUCKETS)[number]
+
 export type DietSceneTag = (typeof DIET_SCENES)[number]
 
 export type DietOrientation = "upright" | "reversed"

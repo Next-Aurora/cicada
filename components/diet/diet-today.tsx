@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 
 import { DietCheckin } from "@/components/diet/diet-checkin"
+import { DietProfile } from "@/components/diet/diet-profile"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -164,10 +165,7 @@ export function DietToday() {
 
       <DietCheckin />
 
-      <aside className="border-border/70 bg-muted/40 mt-8 rounded-2xl border px-4 py-4">
-        <p className="text-sm font-medium">{copy.birthTitle}</p>
-        <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{copy.birthBody}</p>
-      </aside>
+      <DietProfile />
 
       <p className={cn("text-muted-foreground mt-6 text-center text-xs leading-relaxed")}>{copy.disclaimer}</p>
     </main>

@@ -5,11 +5,12 @@ import { rewriteReadingWithDeepSeek } from "./llm"
 import { pickFallbackEntry, toReadingPayload } from "./pick"
 import { SAFE_FALLBACK_READING } from "./safe-fallback"
 import { resolveDayStem, resolveDietDate, resolveSolarTerm } from "./time"
-import type { DietSceneTag, DietTodayReading } from "./types"
+import type { DietElementBucket, DietSceneTag, DietTodayReading } from "./types"
 
 export async function serveTodayReading(input: {
   sceneTag: DietSceneTag
   note: string
+  elementBucket?: DietElementBucket
 }): Promise<{ ok: true; result: DietTodayReading } | { ok: false; code: "SAFETY_INTERVENTION"; message: string }> {
   const preCheck = checkPreSafety(input.note)
   if (!preCheck.safe) {
@@ -20,11 +21,12 @@ export async function serveTodayReading(input: {
   const dayStem = resolveDayStem(date)
   const solarTerm = resolveSolarTerm(date)
   const llmEnabled = isDietLlmConfigured()
-  const cacheKey = readingCacheKey(date, input.sceneTag, input.note, llmEnabled)
+  const elementBucket = input.elementBucket ?? "balance"
+  const cacheKey = readingCacheKey(date, input.sceneTag, input.note, llmEnabled, elementBucket)
   const cached = getCachedReading(cacheKey)
   if (cached) return { ok: true, result: cached }
 
-  const fallback = pickFallbackEntry(date, input.sceneTag, dayStem)
+  const fallback = pickFallbackEntry(date, input.sceneTag, dayStem, elementBucket)
   const draft = toReadingPayload(fallback)
   let reading = draft
   let source: DietTodayReading["source"] = "fallback"
@@ -35,6 +37,7 @@ export async function serveTodayReading(input: {
       sceneTag: input.sceneTag,
       solarTerm,
       dayStem,
+      elementBucket,
       note: input.note,
       draft,
     })
