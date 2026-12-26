@@ -69,9 +69,45 @@ html[data-diet-life="true"] [data-slot="button"].border-border {
   color: #d9d2e8;
 }
 
+html[data-diet-life="true"] .site-header .bg-muted\/50 {
+  background: rgba(194, 164, 109, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(194, 164, 109, 0.28);
+}
+
+html[data-diet-life="true"] .site-header a[href="/login"],
+html[data-diet-life="true"] .site-header a[href="/register"] {
+  color: #d9d2e8;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-diet-life="true"] .site-header a[href="/register"] {
+  border: 1px solid rgba(194, 164, 109, 0.4);
+  color: #e0c48f;
+}
+
+html[data-diet-life="true"] .site-header a[href="/login"]:hover,
+html[data-diet-life="true"] .site-header a[href="/register"]:hover {
+  background: rgba(194, 164, 109, 0.12);
+  color: #e0c48f;
+}
+
 .diet-life-home {
   max-width: 680px;
   padding: 8px 14px 32px;
+}
+
+.diet-life-home .diet-life-gate-hero h1 {
+  margin: 0 0 8px;
+  color: #e0c48f;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.diet-life-home .diet-life-gate-hero .diet-life-motto {
+  max-width: 28rem;
+  margin: 0 auto;
 }
 
 .diet-life-home .diet-life-gate,

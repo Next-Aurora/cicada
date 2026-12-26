@@ -1,5 +1,7 @@
 "use client"
 
+import "./diet-life-report.css"
+
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
@@ -75,17 +77,14 @@ export function DietLifeHome() {
   return (
     <main className="diet-life-home mx-auto flex w-full flex-1 flex-col">
       {birth.kind === "ready" && report.kind === "ready" ? null : (
-        <header className="animate-[fade-up_0.7s_ease-out_both] text-center">
-          <p className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold tracking-wide">
-            <span aria-hidden className="bg-primary size-1.5 rounded-full" />
-            {copy.eyebrow}
-          </p>
-          <h1 className="font-heading text-foreground/80 mt-6 text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
-            {copy.headline}
-          </h1>
-          <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
-            {copy.lead}
-          </p>
+        <header className="diet-life-idcard diet-life-gate-hero animate-[fade-up_0.7s_ease-out_both]">
+          <p className="diet-life-kicker">{copy.lifeKicker}</p>
+          <div className="diet-life-mark" aria-hidden>
+            ☉
+          </div>
+          <h1>{copy.headline}</h1>
+          <div className="diet-life-divider" />
+          <p className="diet-life-motto">{copy.lead}</p>
         </header>
       )}
 
