@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next"
+import { headers } from "next/headers"
 
 import { LocaleProvider } from "@/components/locale-provider"
 import { SiteChrome } from "@/components/site-chrome"
 import { ThemeProvider } from "@/components/theme-provider"
 import { getIdleTimeoutMs } from "@/lib/auth-idle"
+import { DIET_SKIN_HEADER } from "@/lib/diet/skin"
 import { getLocale } from "@/lib/i18n/get-locale"
 import { htmlLang } from "@/lib/i18n/locale"
 import { messages } from "@/lib/i18n/messages"
@@ -33,9 +35,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale()
   const idleTimeoutMs = getIdleTimeoutMs()
+  const dietSkin = (await headers()).get(DIET_SKIN_HEADER) === "1"
 
   return (
-    <html lang={htmlLang(locale)} suppressHydrationWarning className={cn("font-sans antialiased")}>
+    <html
+      lang={htmlLang(locale)}
+      suppressHydrationWarning
+      data-diet-skin={dietSkin ? "true" : undefined}
+      className={cn("font-sans antialiased")}
+    >
       <body>
         <ThemeProvider>
           <LocaleProvider locale={locale}>

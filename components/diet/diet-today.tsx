@@ -6,10 +6,10 @@ import { DietBuddyCreate } from "@/components/diet/diet-buddy-create"
 import { DietCheckin } from "@/components/diet/diet-checkin"
 import { DietErase } from "@/components/diet/diet-erase"
 import { DietProfile } from "@/components/diet/diet-profile"
-import { DietShareCreate } from "@/components/diet/diet-share-create"
+import { DietReadingResult } from "@/components/diet/diet-reading-result"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { isDietSceneTag, resolveDayStem, resolveDietDate, resolveSolarTerm } from "@/lib/diet/time"
 import { DIET_SCENES, type DietSceneTag, type DietTodayReading } from "@/lib/diet/types"
@@ -122,37 +122,7 @@ export function DietToday() {
       </header>
 
       {view.kind === "ready" ? (
-        <article className="mt-8">
-          <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 py-6 shadow-md ring-1">
-            <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
-            <CardHeader className="items-center gap-3 text-center">
-              <p className="text-muted-foreground text-xs tracking-wide">
-                {view.result.date} · {view.result.solarTerm} · {copy.dayStem}
-                {view.result.dayStem} · {sceneLabel[view.result.sceneTag]}
-              </p>
-              <CardTitle className="text-foreground text-2xl font-semibold">{view.result.reading.cardTitle}</CardTitle>
-              <CardDescription className="text-foreground/80 max-w-md text-sm leading-relaxed italic sm:text-base">
-                {view.result.reading.energySummary}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <ol className="grid gap-3">
-                {view.result.reading.mealGuidance.map((line, index) => (
-                  <li key={line} className="bg-muted/60 flex gap-3 rounded-xl px-4 py-3 text-sm leading-relaxed">
-                    <span className="text-primary font-semibold">0{index + 1}</span>
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="border-primary/20 rounded-xl border px-4 py-3">
-                <p className="text-muted-foreground text-xs">{copy.actionLabel}</p>
-                <p className="mt-1 text-sm leading-relaxed">{view.result.reading.antiBingeAction}</p>
-              </div>
-              <p className="text-center text-sm leading-relaxed">{view.result.reading.closingNote}</p>
-              <DietShareCreate reading={view.result} />
-            </CardContent>
-          </Card>
-        </article>
+        <DietReadingResult result={view.result} sceneLabel={sceneLabel[view.result.sceneTag]} copy={copy} />
       ) : (
         <section className="mt-8">
           <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1">
@@ -163,7 +133,7 @@ export function DietToday() {
                 {today.dayStem}
               </p>
               <CardTitle className="text-foreground text-2xl font-semibold">{copy.pendingTitle}</CardTitle>
-              <CardDescription className="max-w-sm text-sm leading-relaxed sm:text-base">
+              <CardDescription className="text-foreground/85 max-w-sm text-sm leading-relaxed sm:text-base">
                 {copy.pendingLead}
               </CardDescription>
             </CardHeader>

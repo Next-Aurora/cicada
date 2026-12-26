@@ -2,12 +2,14 @@
 
 import Image from "next/image"
 import { usePathname } from "next/navigation"
+import { useEffect } from "react"
 
 import { IdleSessionGuard } from "@/components/idle-session-guard"
-import { LocaleSwitch } from "@/components/locale-switch"
 import { useI18n } from "@/components/locale-provider"
+import { LocaleSwitch } from "@/components/locale-switch"
 import { PageAtmosphere } from "@/components/page-atmosphere"
 import { SiteHeader } from "@/components/site-header"
+import { isDietSkinPath } from "@/lib/diet/skin"
 import { cn } from "@/lib/utils"
 
 type SiteChromeProps = {
@@ -20,6 +22,15 @@ export function SiteChrome({ children, idleTimeoutMs }: SiteChromeProps) {
   const { m } = useI18n()
   const hideSiteHeader = pathname.startsWith("/g/")
   const isFit = pathname === "/fit" || pathname.startsWith("/fit/")
+
+  useEffect(() => {
+    const hostname = window.location.hostname
+    if (isDietSkinPath(pathname, hostname)) {
+      document.documentElement.dataset.dietSkin = "true"
+      return
+    }
+    delete document.documentElement.dataset.dietSkin
+  }, [pathname])
 
   return (
     <div className={cn("flex min-h-dvh flex-col", isFit && "pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0")}>

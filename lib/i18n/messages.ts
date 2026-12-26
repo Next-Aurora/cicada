@@ -47,6 +47,13 @@ export type Messages = {
     pendingTitle: string
     pendingLead: string
     moreTitle: string
+    tagsTitle: string
+    tagsRhythm: string
+    tagsFit: string
+    tagsWatch: string
+    giftTitle: string
+    watchTitle: string
+    finaleLabel: string
     sceneDaily: string
     sceneTea: string
     sceneMeal: string
@@ -348,6 +355,13 @@ const zh: Messages = {
     pendingTitle: "今日食签",
     pendingLead: "揭开后，你会看到今天这一餐怎么走。",
     moreTitle: "今日还可",
+    tagsTitle: "今日标签",
+    tagsRhythm: "今日节奏",
+    tagsFit: "适合",
+    tagsWatch: "留意",
+    giftTitle: "今日可做",
+    watchTitle: "今日留意",
+    finaleLabel: "一句收尾",
     sceneDaily: "今日节奏",
     sceneTea: "午茶",
     sceneMeal: "正餐",
@@ -641,6 +655,13 @@ const en: Messages = {
     pendingTitle: "Today's card",
     pendingLead: "Reveal it to see how this meal can go.",
     moreTitle: "Also today",
+    tagsTitle: "Today's tags",
+    tagsRhythm: "Rhythm",
+    tagsFit: "Fits today",
+    tagsWatch: "Watch for",
+    giftTitle: "What to do",
+    watchTitle: "A gentle pause",
+    finaleLabel: "One line to keep",
     sceneDaily: "Daily rhythm",
     sceneTea: "Afternoon tea",
     sceneMeal: "Main meal",
@@ -943,6 +964,13 @@ const yue: Messages = {
     pendingTitle: "今日食签",
     pendingLead: "揭开之后，你会睇到今日呢餐点行。",
     moreTitle: "今日仲可以",
+    tagsTitle: "今日标签",
+    tagsRhythm: "今日节奏",
+    tagsFit: "适合",
+    tagsWatch: "留意",
+    giftTitle: "今日可做",
+    watchTitle: "今日留意",
+    finaleLabel: "一句收尾",
     sceneDaily: "今日节奏",
     sceneTea: "午茶",
     sceneMeal: "正餐",

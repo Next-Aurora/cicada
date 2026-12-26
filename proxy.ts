@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 
+import { DIET_SKIN_HEADER, isDietSkinPath } from "@/lib/diet/skin"
+
 function hostnameOf(hostHeader: string | null) {
   return hostHeader?.split(":")[0]?.trim().toLowerCase() ?? ""
 }
@@ -41,6 +43,25 @@ function isPassthroughPath(pathname: string) {
   )
 }
 
+function requestHeadersWithSkin(request: NextRequest) {
+  const headers = new Headers(request.headers)
+  const hostname = hostnameOf(request.headers.get("host"))
+  if (isDietSkinPath(request.nextUrl.pathname, hostname)) {
+    headers.set(DIET_SKIN_HEADER, "1")
+  } else {
+    headers.delete(DIET_SKIN_HEADER)
+  }
+  return headers
+}
+
+function nextWithSkin(request: NextRequest) {
+  return NextResponse.next({ request: { headers: requestHeadersWithSkin(request) } })
+}
+
+function rewriteWithSkin(request: NextRequest, url: URL) {
+  return NextResponse.rewrite(url, { request: { headers: requestHeadersWithSkin(request) } })
+}
+
 export function proxy(request: NextRequest) {
   const hostname = hostnameOf(request.headers.get("host"))
   const { pathname } = request.nextUrl
@@ -53,34 +74,34 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(target, 308)
   }
 
-  if (!dietHost) return NextResponse.next()
+  if (!dietHost) return nextWithSkin(request)
 
   if (isPassthroughPath(pathname) || pathname === "/diet" || pathname.startsWith("/diet/")) {
-    return NextResponse.next()
+    return nextWithSkin(request)
   }
 
   if (pathname === "/") {
     const url = request.nextUrl.clone()
     url.pathname = "/diet"
-    return NextResponse.rewrite(url)
+    return rewriteWithSkin(request, url)
   }
 
   if (pathname === "/checkin/quick" || pathname.startsWith("/checkin/")) {
     const url = request.nextUrl.clone()
     url.pathname = `/diet${pathname}`
-    return NextResponse.rewrite(url)
+    return rewriteWithSkin(request, url)
   }
 
   if (pathname === "/buddy" || pathname.startsWith("/buddy/")) {
     const url = request.nextUrl.clone()
     url.pathname = `/diet${pathname}`
-    return NextResponse.rewrite(url)
+    return rewriteWithSkin(request, url)
   }
 
   if (pathname === "/s" || pathname.startsWith("/s/")) {
     const url = request.nextUrl.clone()
     url.pathname = `/diet${pathname}`
-    return NextResponse.rewrite(url)
+    return rewriteWithSkin(request, url)
   }
 
   return NextResponse.redirect(new URL(pathname + request.nextUrl.search, mainOrigin()))
