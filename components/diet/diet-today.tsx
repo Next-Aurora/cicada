@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 import { DietBuddyCreate } from "@/components/diet/diet-buddy-create"
 import { DietCheckin } from "@/components/diet/diet-checkin"
@@ -11,8 +11,11 @@ import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { isDietSceneTag, resolveDayStem, resolveDietDate, resolveSolarTerm } from "@/lib/diet/time"
 import { DIET_SCENES, type DietSceneTag, type DietTodayReading } from "@/lib/diet/types"
 import { cn } from "@/lib/utils"
+
+const READING_STORE_KEY = "diet-today-reading"
 
 type ViewState =
   | { kind: "idle" }
@@ -21,9 +24,26 @@ type ViewState =
   | { kind: "error"; message: string }
   | { kind: "ready"; result: DietTodayReading }
 
+function isTodayReading(value: unknown, date: string): value is DietTodayReading {
+  if (!value || typeof value !== "object") return false
+  const reading = value as DietTodayReading
+  return (
+    reading.date === date &&
+    isDietSceneTag(reading.sceneTag) &&
+    typeof reading.solarTerm === "string" &&
+    typeof reading.dayStem === "string" &&
+    typeof reading.reading?.cardTitle === "string" &&
+    Array.isArray(reading.reading.mealGuidance)
+  )
+}
+
 export function DietToday() {
   const { m } = useI18n()
   const copy = m.diet
+  const today = useMemo(() => {
+    const date = resolveDietDate()
+    return { date, solarTerm: resolveSolarTerm(date), dayStem: resolveDayStem(date) }
+  }, [])
   const [sceneTag, setSceneTag] = useState<DietSceneTag>("daily_anchor")
   const [note, setNote] = useState("")
   const [view, setView] = useState<ViewState>({ kind: "idle" })
@@ -38,8 +58,21 @@ export function DietToday() {
     [copy]
   )
 
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(READING_STORE_KEY)
+      if (!raw) return
+      const parsed: unknown = JSON.parse(raw)
+      if (!isTodayReading(parsed, today.date)) return
+      setSceneTag(parsed.sceneTag)
+      setView({ kind: "ready", result: parsed })
+    } catch {
+      sessionStorage.removeItem(READING_STORE_KEY)
+    }
+  }, [today.date])
+
   async function draw() {
-    setView({ kind: "loading" })
+    setView((current) => (current.kind === "ready" ? current : { kind: "loading" }))
     try {
       const response = await fetch("/api/diet/readings/today", {
         method: "POST",
@@ -59,18 +92,17 @@ export function DietToday() {
         return
       }
 
-      setView({
-        kind: "ready",
-        result: {
-          date: payload.date,
-          sceneTag: payload.sceneTag,
-          solarTerm: payload.solarTerm,
-          dayStem: payload.dayStem,
-          source: payload.source,
-          variantId: payload.variantId,
-          reading: payload.reading,
-        },
-      })
+      const result: DietTodayReading = {
+        date: payload.date,
+        sceneTag: payload.sceneTag,
+        solarTerm: payload.solarTerm,
+        dayStem: payload.dayStem,
+        source: payload.source,
+        variantId: payload.variantId,
+        reading: payload.reading,
+      }
+      setView({ kind: "ready", result })
+      sessionStorage.setItem(READING_STORE_KEY, JSON.stringify(result))
     } catch {
       setView({ kind: "error", message: copy.error })
     }
@@ -89,7 +121,57 @@ export function DietToday() {
         <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base">{copy.lead}</p>
       </header>
 
-      <section className="mt-8 space-y-4">
+      {view.kind === "ready" ? (
+        <article className="mt-8">
+          <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 py-6 shadow-md ring-1">
+            <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+            <CardHeader className="items-center gap-3 text-center">
+              <p className="text-muted-foreground text-xs tracking-wide">
+                {view.result.date} · {view.result.solarTerm} · {copy.dayStem}
+                {view.result.dayStem} · {sceneLabel[view.result.sceneTag]}
+              </p>
+              <CardTitle className="text-foreground text-2xl font-semibold">{view.result.reading.cardTitle}</CardTitle>
+              <CardDescription className="text-foreground/80 max-w-md text-sm leading-relaxed italic sm:text-base">
+                {view.result.reading.energySummary}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <ol className="grid gap-3">
+                {view.result.reading.mealGuidance.map((line, index) => (
+                  <li key={line} className="bg-muted/60 flex gap-3 rounded-xl px-4 py-3 text-sm leading-relaxed">
+                    <span className="text-primary font-semibold">0{index + 1}</span>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="border-primary/20 rounded-xl border px-4 py-3">
+                <p className="text-muted-foreground text-xs">{copy.actionLabel}</p>
+                <p className="mt-1 text-sm leading-relaxed">{view.result.reading.antiBingeAction}</p>
+              </div>
+              <p className="text-center text-sm leading-relaxed">{view.result.reading.closingNote}</p>
+              <DietShareCreate reading={view.result} />
+            </CardContent>
+          </Card>
+        </article>
+      ) : (
+        <section className="mt-8">
+          <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1">
+            <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+            <CardHeader className="items-center gap-3">
+              <p className="text-muted-foreground text-xs tracking-wide">
+                {today.date} · {today.solarTerm} · {copy.dayStem}
+                {today.dayStem}
+              </p>
+              <CardTitle className="text-foreground text-2xl font-semibold">{copy.pendingTitle}</CardTitle>
+              <CardDescription className="max-w-sm text-sm leading-relaxed sm:text-base">
+                {copy.pendingLead}
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </section>
+      )}
+
+      <section className="mt-6 space-y-4">
         <div className="flex flex-wrap justify-center gap-2">
           {DIET_SCENES.map((scene) => (
             <Button
@@ -133,47 +215,13 @@ export function DietToday() {
         <p className="bg-destructive/10 text-destructive mt-8 rounded-xl px-4 py-3 text-sm">{view.message}</p>
       ) : null}
 
-      {view.kind === "ready" ? (
-        <article className="mt-8 space-y-4">
-          <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 shadow-md ring-1">
-            <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
-            <CardHeader className="gap-3">
-              <p className="text-muted-foreground text-xs tracking-wide">
-                {view.result.date} · {view.result.solarTerm} · {copy.dayStem}
-                {view.result.dayStem} · {sceneLabel[view.result.sceneTag]}
-              </p>
-              <CardTitle className="text-foreground text-xl font-semibold">{view.result.reading.cardTitle}</CardTitle>
-              <CardDescription className="text-sm leading-relaxed sm:text-base">
-                {view.result.reading.energySummary}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <ol className="space-y-3">
-                {view.result.reading.mealGuidance.map((line, index) => (
-                  <li key={line} className="flex gap-3 text-sm leading-relaxed">
-                    <span className="text-primary font-semibold">0{index + 1}</span>
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="bg-muted/60 rounded-xl px-4 py-3">
-                <p className="text-muted-foreground text-xs">{copy.actionLabel}</p>
-                <p className="mt-1 text-sm leading-relaxed">{view.result.reading.antiBingeAction}</p>
-              </div>
-              <p className="text-muted-foreground text-sm leading-relaxed">{view.result.reading.closingNote}</p>
-              <DietShareCreate reading={view.result} />
-            </CardContent>
-          </Card>
-        </article>
-      ) : null}
-
-      <DietCheckin />
-
-      <DietBuddyCreate />
-
-      <DietProfile />
-
-      <DietErase />
+      <section className="mt-10">
+        <p className="text-muted-foreground text-center text-xs tracking-wide">{copy.moreTitle}</p>
+        <DietCheckin />
+        <DietBuddyCreate />
+        <DietProfile />
+        <DietErase />
+      </section>
 
       <p className={cn("text-muted-foreground mt-6 text-center text-xs leading-relaxed")}>{copy.disclaimer}</p>
     </main>
