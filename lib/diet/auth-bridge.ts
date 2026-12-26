@@ -4,6 +4,8 @@ import crypto from "node:crypto"
 import { auth } from "@/lib/auth"
 import { sharedCookieDomain } from "@/lib/cookie-domain"
 
+import { getDietActorToken, isDietStoreConfigured } from "./api"
+
 export const DIET_GUEST_COOKIE = "diet_guest"
 
 export interface DietActor {
@@ -37,9 +39,10 @@ export function createGuestId() {
 export async function resolveDietActor(): Promise<DietActor> {
   const session = await auth.api.getSession({ headers: await headers() })
   if (session?.user?.id) {
+    const derivedKey = deriveUserToken(session.user.id)
     return {
       kind: "user",
-      userToken: deriveUserToken(session.user.id),
+      userToken: await resolveMappedUserToken(derivedKey),
       timeZone: "Asia/Hong_Kong",
     }
   }
@@ -61,6 +64,16 @@ export async function resolveDietActor(): Promise<DietActor> {
     timeZone: "Asia/Hong_Kong",
     guestCookieToSet: guestId,
   }
+}
+
+async function resolveMappedUserToken(derivedKey: string) {
+  if (!isDietStoreConfigured()) return derivedKey
+  const mapped = await getDietActorToken(derivedKey)
+  if (mapped.status === 404) return derivedKey
+  if (!mapped.ok) {
+    throw new Error("DIET_ACTOR_LOOKUP_FAILED")
+  }
+  return typeof mapped.payload.userToken === "string" && mapped.payload.userToken ? mapped.payload.userToken : derivedKey
 }
 
 export function dietGuestCookieOptions() {

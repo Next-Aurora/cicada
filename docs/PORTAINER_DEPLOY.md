@@ -95,7 +95,7 @@ mysql -h127.0.0.1 -u用户 -p 库名 < Persistence/Migrations/InitialAuthSchema.
 # 已经由 Prisma 建过表的库：不要执行上一份，改为
 mysql -h127.0.0.1 -u用户 -p 库名 < Persistence/Migrations/baseline-existing.sql
 
-# 命途减肥打卡表、可选命盘表、饭局合盘表和公开分享表。API 启动时也会自动迁移；也可只用 MySQL 客户端执行
+# 命途减肥打卡表、可选命盘表、饭局合盘表、公开分享表和删号映射。API 启动时也会自动迁移；也可只用 MySQL 客户端执行
 mysql -h127.0.0.1 -u用户 -p 库名 < Persistence/Migrations/InitDietSchema.sql
 ```
 

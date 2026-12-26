@@ -55,6 +55,12 @@ export function hashDietBuddyVisitor(code: string, visitorId: string) {
   return crypto.createHmac("sha256", secret).update(`${code}:${visitorId}`).digest("hex")
 }
 
+export function hashDietBuddyVisitorKey(visitorId: string) {
+  const secret = claimSecret()
+  if (!secret) throw new Error("DESTINY_USER_TOKEN_SALT is required")
+  return crypto.createHmac("sha256", secret).update(`visitor:${visitorId}`).digest("hex")
+}
+
 export function dietBuddyCookieOptions() {
   return {
     httpOnly: true,

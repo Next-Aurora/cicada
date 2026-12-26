@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { buildDietBuddyPayload, isDietBuddyCode, signDietBuddyClaim, verifyDietBuddyClaim } from "./buddy"
+import { buildDietBuddyPayload, hashDietBuddyVisitorKey, isDietBuddyCode, signDietBuddyClaim, verifyDietBuddyClaim } from "./buddy"
 
 describe("diet buddy helpers", () => {
   it("accepts invite codes from the safe alphabet", () => {
@@ -22,5 +22,10 @@ describe("diet buddy helpers", () => {
     expect(cookie).toBeTruthy()
     expect(verifyDietBuddyClaim(cookie ?? "", sessionId)).toBe(true)
     expect(verifyDietBuddyClaim(cookie ?? "", "22222222-2222-2222-2222-222222222222")).toBe(false)
+  })
+
+  it("hashes a visitor key independently of invite codes", () => {
+    expect(hashDietBuddyVisitorKey("u_abc")).toBe(hashDietBuddyVisitorKey("u_abc"))
+    expect(hashDietBuddyVisitorKey("u_abc")).not.toBe(hashDietBuddyVisitorKey("u_def"))
   })
 })

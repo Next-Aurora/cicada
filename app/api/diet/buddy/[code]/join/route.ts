@@ -7,6 +7,7 @@ import {
   dietBuddyCookieName,
   dietBuddyCookieOptions,
   hashDietBuddyVisitor,
+  hashDietBuddyVisitorKey,
   isDietBuddyMood,
   isDietBuddyScene,
   normalizeDietBuddyCode,
@@ -73,6 +74,7 @@ export async function POST(request: Request, context: { params: Promise<{ code: 
       birthMonth,
       moodTag: body.moodTag,
       visitorHash: hashDietBuddyVisitor(code, actor.userToken),
+      visitorKey: hashDietBuddyVisitorKey(actor.userToken),
       resultSeed: built.seed,
       payload: JSON.stringify(built.payload),
     })

@@ -146,6 +146,15 @@ export type Messages = {
     shareLead: string
     shareMissing: string
     shareExpired: string
+    eraseTitle: string
+    eraseLead: string
+    eraseLoginHint: string
+    eraseStart: string
+    eraseConfirm: string
+    eraseCancel: string
+    eraseSaving: string
+    eraseDone: string
+    eraseError: string
   }
   guides: {
     title: string
@@ -435,6 +444,15 @@ const zh: Messages = {
     shareLead: "这张卡片只保留当日节奏，不含登录身份、出生信息或打卡记录。",
     shareMissing: "这张分享签不存在。",
     shareExpired: "这张分享签已过期。",
+    eraseTitle: "删除命途减肥数据",
+    eraseLead: "登录后可删除命盘、打卡和合盘记录。主站账号会保留，删除后无法恢复。",
+    eraseLoginHint: "删除数据需要先登录。",
+    eraseStart: "删除这些数据",
+    eraseConfirm: "确认删除，且无法恢复",
+    eraseCancel: "先不删",
+    eraseSaving: "正在删除…",
+    eraseDone: "命盘、打卡和合盘记录已删除。主站账号仍保留。",
+    eraseError: "删除暂时不可用，请稍后再试。",
   },
   guides: {
     title: "旅行攻略",
@@ -717,6 +735,15 @@ const en: Messages = {
     shareLead: "This card keeps only the day's rhythm. It does not include login identity, birth details, or check-ins.",
     shareMissing: "This shared card was not found.",
     shareExpired: "This shared card has expired.",
+    eraseTitle: "Delete Destiny Diet data",
+    eraseLead: "Sign in to delete birth details, check-ins, and shared meals. The main account stays, and deleted data cannot be restored.",
+    eraseLoginHint: "Sign in before deleting this data.",
+    eraseStart: "Delete this data",
+    eraseConfirm: "Delete permanently",
+    eraseCancel: "Keep the data",
+    eraseSaving: "Deleting…",
+    eraseDone: "Birth details, check-ins, and shared meals are deleted. The main account stays.",
+    eraseError: "Delete is unavailable right now. Please try again.",
   },
   guides: {
     title: "Travel guides",
@@ -1000,6 +1027,15 @@ const yue: Messages = {
     shareLead: "呢张卡片只留当日节奏，唔含登录身份、出生资料或者打卡记录。",
     shareMissing: "搵唔到呢张分享签。",
     shareExpired: "呢张分享签已经过期。",
+    eraseTitle: "删除命途减肥资料",
+    eraseLead: "登录之后可以删除命盘、打卡同合盘记录。主站账号会留低，删咗就恢复唔到。",
+    eraseLoginHint: "删除资料需要先登录。",
+    eraseStart: "删除呢啲资料",
+    eraseConfirm: "确认删除，而且恢复唔到",
+    eraseCancel: "先唔删",
+    eraseSaving: "删紧…",
+    eraseDone: "命盘、打卡同合盘记录已经删除。主站账号仍然保留。",
+    eraseError: "删除暂时用唔到，请阵间再试。",
   },
   guides: {
     title: "旅行攻略",

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 
 import { DietBuddyCreate } from "@/components/diet/diet-buddy-create"
 import { DietCheckin } from "@/components/diet/diet-checkin"
+import { DietErase } from "@/components/diet/diet-erase"
 import { DietProfile } from "@/components/diet/diet-profile"
 import { DietShareCreate } from "@/components/diet/diet-share-create"
 import { useI18n } from "@/components/locale-provider"
@@ -171,6 +172,8 @@ export function DietToday() {
       <DietBuddyCreate />
 
       <DietProfile />
+
+      <DietErase />
 
       <p className={cn("text-muted-foreground mt-6 text-center text-xs leading-relaxed")}>{copy.disclaimer}</p>
     </main>

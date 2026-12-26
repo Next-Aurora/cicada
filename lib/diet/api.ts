@@ -101,7 +101,7 @@ export async function getDietBuddySession(code: string) {
 
 export async function joinDietBuddySession(
   code: string,
-  input: { birthMonth: number; moodTag: string; visitorHash: string; resultSeed: string; payload: string }
+  input: { birthMonth: number; moodTag: string; visitorHash: string; visitorKey: string; resultSeed: string; payload: string }
 ) {
   return requestDietApi(`/internal/diet/buddy/sessions/${encodeURIComponent(code)}/join`, {
     method: "POST",
@@ -130,6 +130,17 @@ export async function createDietShareCard(input: {
 
 export async function getDietShareCard(shareId: string) {
   return requestDietApi(`/internal/diet/share-cards/${encodeURIComponent(shareId)}`)
+}
+
+export async function getDietActorToken(derivedKey: string) {
+  return requestDietApi(`/internal/diet/actors/${encodeURIComponent(derivedKey)}`)
+}
+
+export async function eraseDietData(input: { userToken: string; derivedKey: string; visitorKey: string }) {
+  return requestDietApi("/internal/diet/privacy/erase", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
 }
 
 export async function hitDietRateLimit(input: { bucketKey: string; limit: number; windowSeconds: number }) {
