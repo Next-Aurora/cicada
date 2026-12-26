@@ -77,6 +77,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(url)
   }
 
+  if (pathname === "/s" || pathname.startsWith("/s/")) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/diet${pathname}`
+    return NextResponse.rewrite(url)
+  }
+
   return NextResponse.redirect(new URL(pathname + request.nextUrl.search, mainOrigin()))
 }
 

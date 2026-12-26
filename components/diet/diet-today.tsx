@@ -5,6 +5,7 @@ import { useMemo, useState } from "react"
 import { DietBuddyCreate } from "@/components/diet/diet-buddy-create"
 import { DietCheckin } from "@/components/diet/diet-checkin"
 import { DietProfile } from "@/components/diet/diet-profile"
+import { DietShareCreate } from "@/components/diet/diet-share-create"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -159,6 +160,7 @@ export function DietToday() {
                 <p className="mt-1 text-sm leading-relaxed">{view.result.reading.antiBingeAction}</p>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed">{view.result.reading.closingNote}</p>
+              <DietShareCreate reading={view.result} />
             </CardContent>
           </Card>
         </article>

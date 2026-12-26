@@ -136,6 +136,16 @@ export type Messages = {
     quickInvalid: string
     quickSaved: string
     backToday: string
+    shareCreate: string
+    shareCreating: string
+    shareCreated: string
+    shareError: string
+    shareOpen: string
+    shareEyebrow: string
+    shareHeadline: string
+    shareLead: string
+    shareMissing: string
+    shareExpired: string
   }
   guides: {
     title: string
@@ -415,6 +425,16 @@ const zh: Messages = {
     quickInvalid: "打卡链接无效或已过期。",
     quickSaved: "已记下：",
     backToday: "回到今日食签",
+    shareCreate: "分享这张签",
+    shareCreating: "正在生成短链…",
+    shareCreated: "公开短链已生成。卡片不含身份信息。",
+    shareError: "分享暂时不可用，请稍后再试。",
+    shareOpen: "打开这张分享签",
+    shareEyebrow: "公开 · 食签",
+    shareHeadline: "一张可以转给别人的食签",
+    shareLead: "这张卡片只保留当日节奏，不含登录身份、出生信息或打卡记录。",
+    shareMissing: "这张分享签不存在。",
+    shareExpired: "这张分享签已过期。",
   },
   guides: {
     title: "旅行攻略",
@@ -687,6 +707,16 @@ const en: Messages = {
     quickInvalid: "This check-in link is invalid or expired.",
     quickSaved: "Saved: ",
     backToday: "Back to today's card",
+    shareCreate: "Share this card",
+    shareCreating: "Creating a short link…",
+    shareCreated: "The public link is ready. It does not include identity details.",
+    shareError: "Sharing is unavailable right now. Please try again.",
+    shareOpen: "Open this shared card",
+    shareEyebrow: "Public · card",
+    shareHeadline: "A card you can pass along",
+    shareLead: "This card keeps only the day's rhythm. It does not include login identity, birth details, or check-ins.",
+    shareMissing: "This shared card was not found.",
+    shareExpired: "This shared card has expired.",
   },
   guides: {
     title: "Travel guides",
@@ -960,6 +990,16 @@ const yue: Messages = {
     quickInvalid: "打卡链接无效或者已经过期。",
     quickSaved: "已记低：",
     backToday: "返去今日食签",
+    shareCreate: "分享呢张签",
+    shareCreating: "整紧短链…",
+    shareCreated: "公开短链已经整好。卡片唔含身份资料。",
+    shareError: "分享暂时用唔到，请阵间再试。",
+    shareOpen: "打开呢张分享签",
+    shareEyebrow: "公开 · 食签",
+    shareHeadline: "一张可以转畀人嘅食签",
+    shareLead: "呢张卡片只留当日节奏，唔含登录身份、出生资料或者打卡记录。",
+    shareMissing: "搵唔到呢张分享签。",
+    shareExpired: "呢张分享签已经过期。",
   },
   guides: {
     title: "旅行攻略",

@@ -116,6 +116,29 @@ export async function checkinDietBuddySession(code: string, input: { role: "host
   })
 }
 
+export async function createDietShareCard(input: {
+  sceneTag: string
+  dateText: string
+  solarTerm: string
+  payload: string
+}) {
+  return requestDietApi("/internal/diet/share-cards", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+}
+
+export async function getDietShareCard(shareId: string) {
+  return requestDietApi(`/internal/diet/share-cards/${encodeURIComponent(shareId)}`)
+}
+
+export async function hitDietRateLimit(input: { bucketKey: string; limit: number; windowSeconds: number }) {
+  return requestDietApi("/internal/diet/rate-limit", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+}
+
 export async function upsertDietCheckin(input: {
   userToken: string
   checkinDate: string

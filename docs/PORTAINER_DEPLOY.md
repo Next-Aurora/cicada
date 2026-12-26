@@ -73,6 +73,7 @@ GitHub 托管 Runner 只能访问公网。Portainer 若仅内网可达，需公�
 | `ACTION_TOKEN_SECRET` | 快捷打卡链接签名，生产必填 |
 | `DESTINY_PROFILE_KEY` | 出生信息加密，生产必填 |
 | `DESTINY_DIET_BUDDY_ENABLED` | 饭局合盘开关，默认开启 |
+| `DESTINY_DIET_OG_FONT` | 可选，OG 海报中文字体路径 |
 | `WEB_PORT` | 默认 `127.0.0.1:3000`，配合 Nginx 反代 |
 | 其余 | GitHub / 微信等可选，见 `.env.example` |
 
@@ -94,7 +95,7 @@ mysql -h127.0.0.1 -u用户 -p 库名 < Persistence/Migrations/InitialAuthSchema.
 # 已经由 Prisma 建过表的库：不要执行上一份，改为
 mysql -h127.0.0.1 -u用户 -p 库名 < Persistence/Migrations/baseline-existing.sql
 
-# 命途减肥打卡表、可选命盘表和饭局合盘表。API 启动时也会自动迁移；也可只用 MySQL 客户端执行
+# 命途减肥打卡表、可选命盘表、饭局合盘表和公开分享表。API 启动时也会自动迁移；也可只用 MySQL 客户端执行
 mysql -h127.0.0.1 -u用户 -p 库名 < Persistence/Migrations/InitDietSchema.sql
 ```
 

@@ -115,7 +115,7 @@ mysql -h 127.0.0.1 -u cicada -p cicada < Persistence/Migrations/InitialAuthSchem
 
 图形客户端先选中 `cicada` 库，再用「执行脚本」（DBeaver 是 Alt+X）。全文选中后当成一条语句执行时，会在第二条 `CREATE TABLE` 上报 1064。DataGrip 在数据源 Advanced 里打开 `allowMultiQueries=true`，重新连接后再执行整份。
 
-命途减肥打卡表、可选命盘表和饭局合盘表在 `Persistence/Migrations/InitDietSchema.sql`。API 启动时也会按 `DietDbContext` 自动迁移；不能连 .NET 时用 MySQL 客户端执行这份脚本即可。
+命途减肥打卡表、可选命盘表、饭局合盘表和公开分享表在 `Persistence/Migrations/InitDietSchema.sql`。API 启动时也会按 `DietDbContext` 自动迁移；不能连 .NET 时用 MySQL 客户端执行这份脚本即可。
 
 已经由 Prisma 建过表的库，只执行 `baseline-existing.sql`，用来登记迁移记录。
 
@@ -131,7 +131,7 @@ mysql -h 127.0.0.1 -u cicada -p cicada < Persistence/Migrations/baseline-existin
 |------|------|
 | `app/` | Next App Router 站点壳 |
 | `app/fit/` | 健身训练模块（`/fit`）：1,324 条动作目录、模板、日程、实时训练、跟练、记录 |
-| `app/diet/` | 命途减肥（`/diet`，公开入口 `diet.cicadar.cn`）：今日食签、打卡、快捷链接、可选出生信息与饭局合盘 |
+| `app/diet/` | 命途减肥（`/diet`，公开入口 `diet.cicadar.cn`）：今日食签、打卡、快捷链接、可选出生信息、饭局合盘与公开分享 |
 | `components/fit/` | 训练模块组件（含 `live-trainer.tsx` 训练台、`follow-player.tsx` 跟练播放器、`exercise-demo.tsx` 示范出口） |
 | `lib/fit/` | 动作类型、目录访问、跟练课程、本地存储、姿态评估器 |
 | `data/fit/` | 动作数据快照与许可说明（exercises-dataset，MIT；不含 Gym visual 媒体） |
