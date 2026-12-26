@@ -18,6 +18,22 @@ export interface DietCheckinRecord {
 export const DIET_ELEMENT_BUCKETS = ["wood", "fire", "earth", "metal", "water", "balance"] as const
 export type DietElementBucket = (typeof DIET_ELEMENT_BUCKETS)[number]
 
+export const DIET_BUDDY_SCENES = ["hotpot", "milk_tea", "bbq", "light_meal"] as const
+export const DIET_BUDDY_MOODS = ["after_work", "hungry", "social", "calm"] as const
+export type DietBuddyScene = (typeof DIET_BUDDY_SCENES)[number]
+export type DietBuddyMood = (typeof DIET_BUDDY_MOODS)[number]
+
+export interface DietBuddyPayload {
+  sessionTitle: string
+  roles: {
+    host: { label: string; duty: string }
+    buddy: { label: string; duty: string }
+  }
+  sharedPact: string
+  wagerHint: string
+  closingNote: string
+}
+
 export type DietSceneTag = (typeof DIET_SCENES)[number]
 
 export type DietOrientation = "upright" | "reversed"

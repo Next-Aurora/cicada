@@ -5,6 +5,7 @@ function readTimeoutMs() {
 
 export const dietFlags = {
   moduleEnabled: process.env.DESTINY_DIET_ENABLED !== "false",
+  buddyEnabled: process.env.DESTINY_DIET_BUDDY_ENABLED !== "false",
   llmTimeoutMs: readTimeoutMs(),
   maxRewriteAttempts: 1,
 } as const

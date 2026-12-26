@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 
+import { DietBuddyCreate } from "@/components/diet/diet-buddy-create"
 import { DietCheckin } from "@/components/diet/diet-checkin"
 import { DietProfile } from "@/components/diet/diet-profile"
 import { useI18n } from "@/components/locale-provider"
@@ -164,6 +165,8 @@ export function DietToday() {
       ) : null}
 
       <DietCheckin />
+
+      <DietBuddyCreate />
 
       <DietProfile />
 

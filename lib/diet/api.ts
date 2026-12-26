@@ -13,7 +13,7 @@ export function isDietStoreConfigured() {
   return Boolean(apiBase() && internalToken())
 }
 
-async function callDietApi(path: string, init?: RequestInit) {
+async function requestDietApi(path: string, init?: RequestInit) {
   const base = apiBase()
   const token = internalToken()
   if (!base || !token) {
@@ -29,11 +29,16 @@ async function callDietApi(path: string, init?: RequestInit) {
     cache: "no-store",
   })
   const payload = (await response.json().catch(() => ({}))) as Record<string, unknown>
-  if (!response.ok) {
-    const message = typeof payload.message === "string" ? payload.message : "打卡服务暂时不可用。"
+  return { status: response.status, ok: response.ok, payload }
+}
+
+async function callDietApi(path: string, init?: RequestInit) {
+  const result = await requestDietApi(path, init)
+  if (!result.ok) {
+    const message = typeof result.payload.message === "string" ? result.payload.message : "打卡服务暂时不可用。"
     throw new Error(message)
   }
-  return payload
+  return result.payload
 }
 
 export async function listDietCheckins(userToken: string, date: string) {
@@ -73,6 +78,39 @@ export async function upsertDietProfile(input: {
   isThreePillars: boolean
 }) {
   return callDietApi("/internal/diet/profile", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+}
+
+export async function createDietBuddySession(input: {
+  hostUserToken: string
+  sceneTag: string
+  hostSnapshot: string
+  createdDate: string
+}) {
+  return requestDietApi("/internal/diet/buddy/sessions", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+}
+
+export async function getDietBuddySession(code: string) {
+  return requestDietApi(`/internal/diet/buddy/sessions/${encodeURIComponent(code)}`)
+}
+
+export async function joinDietBuddySession(
+  code: string,
+  input: { birthMonth: number; moodTag: string; visitorHash: string; resultSeed: string; payload: string }
+) {
+  return requestDietApi(`/internal/diet/buddy/sessions/${encodeURIComponent(code)}/join`, {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+}
+
+export async function checkinDietBuddySession(code: string, input: { role: "host" | "buddy"; action: string }) {
+  return requestDietApi(`/internal/diet/buddy/sessions/${encodeURIComponent(code)}/checkin`, {
     method: "POST",
     body: JSON.stringify(input),
   })

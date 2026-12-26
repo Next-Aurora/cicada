@@ -90,6 +90,44 @@ export type Messages = {
     copyLink: string
     copied: string
     copyFailed: string
+    buddyTitle: string
+    buddyLead: string
+    buddyCreate: string
+    buddyCreating: string
+    buddyCreated: string
+    buddyRemaining: string
+    buddyOpen: string
+    buddyError: string
+    buddyEyebrow: string
+    buddyHeadline: string
+    buddyPageLead: string
+    buddyLoading: string
+    buddyHostHint: string
+    buddyJoinLead: string
+    buddyMonthLabel: string
+    buddyMonthSuffix: string
+    buddyJoin: string
+    buddyJoining: string
+    buddyWait: string
+    buddyHostRole: string
+    buddyBuddyRole: string
+    buddyCheckinTitle: string
+    buddyCheckinCurrent: string
+    buddyCheckinSaved: string
+    buddySceneHotpot: string
+    buddySceneMilkTea: string
+    buddySceneBbq: string
+    buddySceneLightMeal: string
+    buddyMoodAfterWork: string
+    buddyMoodHungry: string
+    buddyMoodSocial: string
+    buddyMoodCalm: string
+    buddyBucketWood: string
+    buddyBucketFire: string
+    buddyBucketEarth: string
+    buddyBucketMetal: string
+    buddyBucketWater: string
+    buddyBucketBalance: string
     quickEyebrow: string
     quickHeadline: string
     quickLead: string
@@ -331,6 +369,44 @@ const zh: Messages = {
     copyLink: "复制",
     copied: "已复制",
     copyFailed: "复制失败，请手动选中链接。",
+    buddyTitle: "饭局合盘",
+    buddyLead: "登录后可开一局。把链接发给搭子，对方不用注册也能加入。打开链接只预览，提交后才成局。",
+    buddyCreate: "开一局饭局",
+    buddyCreating: "正在开局…",
+    buddyCreated: "邀请链接已生成。",
+    buddyRemaining: "今日还可开局：",
+    buddyOpen: "打开这一局",
+    buddyError: "合盘暂时不可用，请稍后再试。",
+    buddyEyebrow: "饭局 · 合盘",
+    buddyHeadline: "一起把这一餐走稳",
+    buddyPageLead: "打开链接只会看到预览。搭子提交月份和心情后，才会生成合盘签。",
+    buddyLoading: "正在读取合盘…",
+    buddyHostHint: "发起方节奏：",
+    buddyJoinLead: "选出生月份和此刻心情即可加入，不用注册，也不会保存出生日期。",
+    buddyMonthLabel: "出生月份",
+    buddyMonthSuffix: "月",
+    buddyJoin: "加入这一局",
+    buddyJoining: "正在加入…",
+    buddyWait: "已开局。把邀请链接发给搭子，对方加入后会生成合盘签。",
+    buddyHostRole: "发起方：",
+    buddyBuddyRole: "搭子：",
+    buddyCheckinTitle: "这一局吃得怎样",
+    buddyCheckinCurrent: "你已记下：",
+    buddyCheckinSaved: "已记下这一局。",
+    buddySceneHotpot: "火锅",
+    buddySceneMilkTea: "奶茶",
+    buddySceneBbq: "烧烤",
+    buddySceneLightMeal: "轻食",
+    buddyMoodAfterWork: "刚下班",
+    buddyMoodHungry: "有点饿",
+    buddyMoodSocial: "想热闹",
+    buddyMoodCalm: "想慢慢吃",
+    buddyBucketWood: "木系",
+    buddyBucketFire: "火系",
+    buddyBucketEarth: "土系",
+    buddyBucketMetal: "金系",
+    buddyBucketWater: "水系",
+    buddyBucketBalance: "通用节奏",
     quickEyebrow: "快捷 · 打卡",
     quickHeadline: "确认这一时段",
     quickLead: "打开链接只会看到预览。点选结果后才会记下。",
@@ -565,6 +641,44 @@ const en: Messages = {
     copyLink: "Copy",
     copied: "Copied",
     copyFailed: "Copy failed. Please select the link yourself.",
+    buddyTitle: "Shared meal card",
+    buddyLead: "Sign in to open a table. Send the link to a buddy; they can join without an account. Opening the link only previews until they submit.",
+    buddyCreate: "Open a shared meal",
+    buddyCreating: "Opening…",
+    buddyCreated: "Invite link is ready.",
+    buddyRemaining: "Tables left today: ",
+    buddyOpen: "Open this table",
+    buddyError: "Shared meal cards are unavailable right now. Please try again.",
+    buddyEyebrow: "Meal · together",
+    buddyHeadline: "Keep this meal steady together",
+    buddyPageLead: "Opening the link only shows a preview. The shared card appears after a buddy submits a birth month and mood.",
+    buddyLoading: "Loading this table…",
+    buddyHostHint: "Host rhythm: ",
+    buddyJoinLead: "Pick a birth month and current mood to join. No account is needed, and no birth date is stored.",
+    buddyMonthLabel: "Birth month",
+    buddyMonthSuffix: "",
+    buddyJoin: "Join this table",
+    buddyJoining: "Joining…",
+    buddyWait: "The table is open. Send the invite link; the shared card appears after a buddy joins.",
+    buddyHostRole: "Host: ",
+    buddyBuddyRole: "Buddy: ",
+    buddyCheckinTitle: "How did this meal go",
+    buddyCheckinCurrent: "You logged: ",
+    buddyCheckinSaved: "Saved for this table.",
+    buddySceneHotpot: "Hotpot",
+    buddySceneMilkTea: "Milk tea",
+    buddySceneBbq: "Barbecue",
+    buddySceneLightMeal: "Light meal",
+    buddyMoodAfterWork: "Just off work",
+    buddyMoodHungry: "A bit hungry",
+    buddyMoodSocial: "Here to linger",
+    buddyMoodCalm: "Want to eat slowly",
+    buddyBucketWood: "Wood",
+    buddyBucketFire: "Fire",
+    buddyBucketEarth: "Earth",
+    buddyBucketMetal: "Metal",
+    buddyBucketWater: "Water",
+    buddyBucketBalance: "General rhythm",
     quickEyebrow: "Quick · check-in",
     quickHeadline: "Confirm this window",
     quickLead: "Opening the link only shows a preview. The check-in is saved after you choose a result.",
@@ -800,6 +914,44 @@ const yue: Messages = {
     copyLink: "复制",
     copied: "已复制",
     copyFailed: "复制失败，请自己拣选链接。",
+    buddyTitle: "饭局合盘",
+    buddyLead: "登录之后可以开一局。将链接发畀搭子，对方唔使注册都可以加入。打开链接只预览，提交之后先成局。",
+    buddyCreate: "开一局饭局",
+    buddyCreating: "开紧局…",
+    buddyCreated: "邀请链接已经整好。",
+    buddyRemaining: "今日仲可以开局：",
+    buddyOpen: "打开呢一局",
+    buddyError: "合盘暂时用唔到，请阵间再试。",
+    buddyEyebrow: "饭局 · 合盘",
+    buddyHeadline: "一齐将呢餐行稳",
+    buddyPageLead: "打开链接只会睇到预览。搭子提交月份同心境之后，先会生成合盘签。",
+    buddyLoading: "读紧合盘…",
+    buddyHostHint: "发起方节奏：",
+    buddyJoinLead: "拣出生月份同而家心境就可以加入，唔使注册，亦唔会保存出生日期。",
+    buddyMonthLabel: "出生月份",
+    buddyMonthSuffix: "月",
+    buddyJoin: "加入呢一局",
+    buddyJoining: "加入紧…",
+    buddyWait: "已经开局。将邀请链接发畀搭子，对方加入之后会生成合盘签。",
+    buddyHostRole: "发起方：",
+    buddyBuddyRole: "搭子：",
+    buddyCheckinTitle: "呢一局食得点",
+    buddyCheckinCurrent: "你已记低：",
+    buddyCheckinSaved: "已经记低呢一局。",
+    buddySceneHotpot: "火锅",
+    buddySceneMilkTea: "奶茶",
+    buddySceneBbq: "烧烤",
+    buddySceneLightMeal: "轻食",
+    buddyMoodAfterWork: "啱收工",
+    buddyMoodHungry: "有啲饿",
+    buddyMoodSocial: "想热闹",
+    buddyMoodCalm: "想慢慢食",
+    buddyBucketWood: "木系",
+    buddyBucketFire: "火系",
+    buddyBucketEarth: "土系",
+    buddyBucketMetal: "金系",
+    buddyBucketWater: "水系",
+    buddyBucketBalance: "通用节奏",
     quickEyebrow: "快捷 · 打卡",
     quickHeadline: "确认呢个时段",
     quickLead: "打开链接只会睇到预览。拣完结果先会记低。",
