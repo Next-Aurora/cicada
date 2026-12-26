@@ -3,7 +3,9 @@ import { ImageResponse } from "next/og"
 import { getDietShareCard, hitDietRateLimit, isDietStoreConfigured } from "@/lib/diet/api"
 import { dietFlags } from "@/lib/diet/flags"
 import { loadDietOgFont } from "@/lib/diet/og-font"
+import { dietReadingTags } from "@/lib/diet/reading-tags"
 import { clientIp, hashDietRateKey, normalizeDietShareId, parseSharePayload } from "@/lib/diet/share"
+import { isDietSceneTag } from "@/lib/diet/time"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -57,39 +59,97 @@ export async function GET(request: Request) {
     const solarTerm = typeof card.payload.solarTerm === "string" ? card.payload.solarTerm : ""
     const sceneLabel =
       sceneTag === "tea" ? "午茶" : sceneTag === "meal" ? "正餐" : sceneTag === "rescue" ? "救场" : "今日节奏"
+    const tags = dietReadingTags({
+      date: dateText,
+      sceneTag: isDietSceneTag(sceneTag) ? sceneTag : "daily_anchor",
+      solarTerm,
+      dayStem: "",
+      source: "fallback",
+      variantId: "",
+      reading,
+    })
+    const pills = [...tags.rhythm, ...tags.fit].slice(0, 4)
+    const meta = [dateText, solarTerm, sceneLabel].filter(Boolean).join(" · ")
 
     return new ImageResponse(
-      (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          padding: "36px 44px",
+          background: "#14110e",
+          color: "#f3eadc",
+          fontFamily: "DietOg",
+        }}
+      >
         <div
           style={{
-            width: "100%",
-            height: "100%",
             display: "flex",
             flexDirection: "column",
-            justifyContent: "space-between",
-            padding: "56px 64px",
-            background: "#f4fbfb",
-            color: "#134e4a",
-            fontFamily: "DietOg",
+            flex: 1,
+            background: "#1d1914",
+            borderRadius: 28,
+            border: "1px solid rgba(212, 180, 131, 0.32)",
+            overflow: "hidden",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: 22, color: "#0f766e" }}>命途减肥</span>
-              <span style={{ fontSize: 20, color: "#5b7c7a", marginTop: 8 }}>
-                {dateText} · {solarTerm} · {sceneLabel}
+          <div
+            style={{
+              display: "flex",
+              height: 8,
+              width: "100%",
+              background: "linear-gradient(90deg, #d4b483, #38bdf8)",
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              flex: 1,
+              justifyContent: "space-between",
+              padding: "36px 48px 32px",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: 22, color: "#d4b483" }}>命途减肥</span>
+              <span style={{ fontSize: 20, color: "#b7aa96" }}>cicadar</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+              <span style={{ fontSize: 22, color: "#b7aa96" }}>{meta}</span>
+              <span style={{ fontSize: 52, fontWeight: 700, marginTop: 16, lineHeight: 1.2 }}>{reading.cardTitle}</span>
+              <span style={{ fontSize: 26, lineHeight: 1.45, color: "#f3eadc", marginTop: 18, maxWidth: 920 }}>
+                {reading.energySummary}
+              </span>
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, marginTop: 24 }}>
+                {pills.map((tag) => (
+                  <span
+                    key={tag}
+                    style={{
+                      display: "flex",
+                      border: "1px solid rgba(212, 180, 131, 0.45)",
+                      background: "rgba(212, 180, 131, 0.12)",
+                      color: "#d4b483",
+                      borderRadius: 999,
+                      padding: "8px 16px",
+                      fontSize: 20,
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+              <span style={{ fontSize: 24, color: "#f3eadc" }}>{reading.closingNote}</span>
+              <span style={{ fontSize: 16, color: "#b7aa96" }}>
+                仅提供日常饮食灵感与情绪陪伴，不构成医疗、诊断或营养处方建议。
               </span>
             </div>
-            <span style={{ fontSize: 20, color: "#0f766e" }}>cicadar</span>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            <span style={{ fontSize: 48, fontWeight: 700 }}>{reading.cardTitle}</span>
-            <span style={{ fontSize: 28, lineHeight: 1.45, color: "#3f5f5d" }}>{reading.energySummary}</span>
-            <span style={{ fontSize: 24, color: "#134e4a" }}>{reading.mealGuidance[0]}</span>
-          </div>
-          <span style={{ fontSize: 18, color: "#5b7c7a" }}>仅提供日常饮食灵感与情绪陪伴，不构成医疗、诊断或营养处方建议。</span>
         </div>
-      ),
+      </div>,
       {
         width: WIDTH,
         height: HEIGHT,
