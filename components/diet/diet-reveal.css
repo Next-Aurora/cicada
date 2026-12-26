@@ -13,7 +13,7 @@
 
 .diet-reveal-card {
   position: relative;
-  min-height: 13.5rem;
+  min-height: 16.5rem;
   transform-style: preserve-3d;
   animation: diet-card-flip 1s ease-in-out both;
 }

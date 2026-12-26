@@ -1,0 +1,38 @@
+.diet-solar-card {
+  position: relative;
+}
+
+.diet-solar-motif {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.95;
+}
+
+.diet-solar-spring .diet-solar-motif {
+  background:
+    radial-gradient(circle at 12% 88%, rgba(168, 196, 122, 0.32), transparent 32%),
+    radial-gradient(circle at 88% 18%, rgba(212, 180, 131, 0.24), transparent 28%);
+}
+
+.diet-solar-summer .diet-solar-motif {
+  background:
+    radial-gradient(circle at 86% 82%, rgba(232, 168, 92, 0.32), transparent 34%),
+    radial-gradient(circle at 14% 16%, rgba(212, 180, 131, 0.22), transparent 26%);
+}
+
+.diet-solar-autumn .diet-solar-motif {
+  background:
+    radial-gradient(circle at 16% 20%, rgba(196, 132, 74, 0.32), transparent 32%),
+    radial-gradient(circle at 84% 86%, rgba(212, 180, 131, 0.22), transparent 28%);
+}
+
+.diet-solar-winter .diet-solar-motif {
+  background:
+    radial-gradient(circle at 18% 16%, rgba(186, 210, 224, 0.28), transparent 30%),
+    radial-gradient(circle at 82% 84%, rgba(212, 180, 131, 0.28), transparent 32%);
+}
+
+.diet-solar-line {
+  max-width: 22rem;
+}

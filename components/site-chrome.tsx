@@ -10,6 +10,8 @@ import { LocaleSwitch } from "@/components/locale-switch"
 import { PageAtmosphere } from "@/components/page-atmosphere"
 import { SiteHeader } from "@/components/site-header"
 import { isDietSkinPath } from "@/lib/diet/skin"
+import { dietSolarSeason } from "@/lib/diet/solar-skin"
+import { resolveDietDate, resolveSolarTerm } from "@/lib/diet/time"
 import { cn } from "@/lib/utils"
 
 type SiteChromeProps = {
@@ -27,9 +29,11 @@ export function SiteChrome({ children, idleTimeoutMs }: SiteChromeProps) {
     const hostname = window.location.hostname
     if (isDietSkinPath(pathname, hostname)) {
       document.documentElement.dataset.dietSkin = "true"
+      document.documentElement.dataset.dietSeason = dietSolarSeason(resolveSolarTerm(resolveDietDate()))
       return
     }
     delete document.documentElement.dataset.dietSkin
+    delete document.documentElement.dataset.dietSeason
   }, [pathname])
 
   return (

@@ -1,6 +1,7 @@
 "use client"
 
 import { DietShareCreate } from "@/components/diet/diet-share-create"
+import { dietSolarCardClass, DietSolarLine, DietSolarMotif } from "@/components/diet/diet-solar-mark"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { dietReadingTags } from "@/lib/diet/reading-tags"
 import type { DietTodayReading } from "@/lib/diet/types"
@@ -54,14 +55,18 @@ export function DietReadingResult({
 
   return (
     <article className="mt-8 space-y-4">
-      <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1">
+      <Card
+        className={`bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1 ${dietSolarCardClass(result.solarTerm)}`}
+      >
         <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
-        <CardHeader className="items-center gap-3">
+        <DietSolarMotif />
+        <CardHeader className="relative items-center gap-3">
           <p className="text-muted-foreground text-xs tracking-wide">{meta}</p>
           <CardTitle className="text-foreground text-2xl font-semibold">{result.reading.cardTitle}</CardTitle>
           <CardDescription className="text-foreground max-w-md text-sm leading-relaxed sm:text-base">
             {result.reading.energySummary}
           </CardDescription>
+          <DietSolarLine term={result.solarTerm} />
         </CardHeader>
       </Card>
 

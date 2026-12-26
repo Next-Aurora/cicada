@@ -6,6 +6,8 @@ import { SiteChrome } from "@/components/site-chrome"
 import { ThemeProvider } from "@/components/theme-provider"
 import { getIdleTimeoutMs } from "@/lib/auth-idle"
 import { DIET_SKIN_HEADER } from "@/lib/diet/skin"
+import { dietSolarSeason } from "@/lib/diet/solar-skin"
+import { resolveDietDate, resolveSolarTerm } from "@/lib/diet/time"
 import { getLocale } from "@/lib/i18n/get-locale"
 import { htmlLang } from "@/lib/i18n/locale"
 import { messages } from "@/lib/i18n/messages"
@@ -36,12 +38,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale()
   const idleTimeoutMs = getIdleTimeoutMs()
   const dietSkin = (await headers()).get(DIET_SKIN_HEADER) === "1"
+  const dietSeason = dietSkin ? dietSolarSeason(resolveSolarTerm(resolveDietDate())) : undefined
 
   return (
     <html
       lang={htmlLang(locale)}
       suppressHydrationWarning
       data-diet-skin={dietSkin ? "true" : undefined}
+      data-diet-season={dietSeason}
       className={cn("font-sans antialiased")}
     >
       <body>

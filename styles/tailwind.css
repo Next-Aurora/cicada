@@ -210,6 +210,30 @@ html.dark[data-diet-skin="true"] {
       radial-gradient(ellipse 70% 50% at 100% 80%, rgba(120, 78, 42, 0.22), transparent 50%), var(--background);
   }
 
+  html[data-diet-skin="true"][data-diet-season="spring"] .bg-atmosphere {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(168, 196, 122, 0.16), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 100% 80%, rgba(120, 98, 52, 0.18), transparent 50%), var(--background);
+  }
+
+  html[data-diet-skin="true"][data-diet-season="summer"] .bg-atmosphere {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(232, 168, 92, 0.18), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 100% 80%, rgba(140, 78, 36, 0.2), transparent 50%), var(--background);
+  }
+
+  html[data-diet-skin="true"][data-diet-season="autumn"] .bg-atmosphere {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(196, 132, 74, 0.18), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 100% 80%, rgba(110, 68, 38, 0.22), transparent 50%), var(--background);
+  }
+
+  html[data-diet-skin="true"][data-diet-season="winter"] .bg-atmosphere {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(186, 210, 224, 0.12), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 100% 80%, rgba(120, 78, 42, 0.22), transparent 50%), var(--background);
+  }
+
   html[data-diet-skin="true"] .diet-sky-blob {
     display: none;
   }

@@ -1,6 +1,35 @@
 const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const
 
-const SOLAR_TERMS: Array<{ month: number; day: number; name: string }> = [
+export const SOLAR_TERM_NAMES = [
+  "小寒",
+  "大寒",
+  "立春",
+  "雨水",
+  "惊蛰",
+  "春分",
+  "清明",
+  "谷雨",
+  "立夏",
+  "小满",
+  "芒种",
+  "夏至",
+  "小暑",
+  "大暑",
+  "立秋",
+  "处暑",
+  "白露",
+  "秋分",
+  "寒露",
+  "霜降",
+  "立冬",
+  "小雪",
+  "大雪",
+  "冬至",
+] as const
+
+export type DietSolarTerm = (typeof SOLAR_TERM_NAMES)[number]
+
+const SOLAR_TERMS: Array<{ month: number; day: number; name: DietSolarTerm }> = [
   { month: 1, day: 5, name: "小寒" },
   { month: 1, day: 20, name: "大寒" },
   { month: 2, day: 4, name: "立春" },
@@ -49,9 +78,13 @@ export function resolveDayStem(dateText: string) {
   return STEMS[index] ?? "甲"
 }
 
-export function resolveSolarTerm(dateText: string) {
+export function isDietSolarTerm(value: unknown): value is DietSolarTerm {
+  return typeof value === "string" && (SOLAR_TERM_NAMES as readonly string[]).includes(value)
+}
+
+export function resolveSolarTerm(dateText: string): DietSolarTerm {
   const [, month = 1, day = 1] = dateText.split("-").map(Number)
-  let current = SOLAR_TERMS[SOLAR_TERMS.length - 1]?.name ?? "冬至"
+  let current: DietSolarTerm = SOLAR_TERMS[SOLAR_TERMS.length - 1]?.name ?? "冬至"
   for (const term of SOLAR_TERMS) {
     if (month > term.month || (month === term.month && day >= term.day)) {
       current = term.name
@@ -81,7 +114,10 @@ export function resolveHongKongHour(date: Date = new Date(), timeZone = "Asia/Ho
   return Number(hour)
 }
 
-export function resolveWindowSlot(date: Date = new Date(), timeZone = "Asia/Hong_Kong"): import("./types").DietWindowSlot {
+export function resolveWindowSlot(
+  date: Date = new Date(),
+  timeZone = "Asia/Hong_Kong"
+): import("./types").DietWindowSlot {
   const hour = resolveHongKongHour(date, timeZone)
   if (hour >= 5 && hour < 14) return "lunch"
   if (hour >= 14 && hour < 17) return "tea"

@@ -5,7 +5,8 @@ import { dietFlags } from "@/lib/diet/flags"
 import { loadDietOgFont } from "@/lib/diet/og-font"
 import { dietReadingTags } from "@/lib/diet/reading-tags"
 import { clientIp, hashDietRateKey, normalizeDietShareId, parseSharePayload } from "@/lib/diet/share"
-import { isDietSceneTag } from "@/lib/diet/time"
+import { isDietSceneTag, isDietSolarTerm } from "@/lib/diet/time"
+import { messages } from "@/lib/i18n/messages"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -70,6 +71,7 @@ export async function GET(request: Request) {
     })
     const pills = [...tags.rhythm, ...tags.fit].slice(0, 4)
     const meta = [dateText, solarTerm, sceneLabel].filter(Boolean).join(" · ")
+    const solarLine = isDietSolarTerm(solarTerm) ? messages.zh.diet.solarLines[solarTerm] : ""
 
     return new ImageResponse(
       <div
@@ -118,6 +120,7 @@ export async function GET(request: Request) {
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
               <span style={{ fontSize: 22, color: "#b7aa96" }}>{meta}</span>
+              {solarLine ? <span style={{ fontSize: 20, color: "#b7aa96", marginTop: 10 }}>{solarLine}</span> : null}
               <span style={{ fontSize: 52, fontWeight: 700, marginTop: 16, lineHeight: 1.2 }}>{reading.cardTitle}</span>
               <span style={{ fontSize: 26, lineHeight: 1.45, color: "#f3eadc", marginTop: 18, maxWidth: 920 }}>
                 {reading.energySummary}

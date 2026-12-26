@@ -8,6 +8,7 @@ import { DietErase } from "@/components/diet/diet-erase"
 import { DietProfile } from "@/components/diet/diet-profile"
 import { DietReadingResult } from "@/components/diet/diet-reading-result"
 import { DietRevealCard } from "@/components/diet/diet-reveal"
+import { dietSolarCardClass, DietSolarLine, DietSolarMotif } from "@/components/diet/diet-solar-mark"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -158,11 +159,13 @@ export function DietToday() {
           <Card
             className={cn(
               "bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1",
+              dietSolarCardClass(today.solarTerm),
               view.kind === "loading" && "animate-pulse"
             )}
           >
             <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
-            <CardHeader className="items-center gap-3">
+            <DietSolarMotif />
+            <CardHeader className="relative items-center gap-3">
               <p className="text-muted-foreground text-xs tracking-wide">
                 {today.date} · {today.solarTerm} · {copy.dayStem}
                 {today.dayStem}
@@ -171,6 +174,7 @@ export function DietToday() {
               <CardDescription className="text-foreground/85 max-w-sm text-sm leading-relaxed sm:text-base">
                 {copy.pendingLead}
               </CardDescription>
+              <DietSolarLine term={today.solarTerm} />
             </CardHeader>
           </Card>
         </section>
