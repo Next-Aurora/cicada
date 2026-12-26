@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest"
 
-import { buildDietBuddyPayload, hashDietBuddyVisitorKey, isDietBuddyCode, signDietBuddyClaim, verifyDietBuddyClaim } from "./buddy"
+import {
+  buildDietBuddyPayload,
+  hashDietBuddyVisitorKey,
+  isDietBuddyCode,
+  parseDietBuddyPayload,
+  signDietBuddyClaim,
+  verifyDietBuddyClaim,
+} from "./buddy"
 
 describe("diet buddy helpers", () => {
   it("accepts invite codes from the safe alphabet", () => {
@@ -27,5 +34,11 @@ describe("diet buddy helpers", () => {
   it("hashes a visitor key independently of invite codes", () => {
     expect(hashDietBuddyVisitorKey("u_abc")).toBe(hashDietBuddyVisitorKey("u_abc"))
     expect(hashDietBuddyVisitorKey("u_abc")).not.toBe(hashDietBuddyVisitorKey("u_def"))
+  })
+
+  it("parses a stored buddy payload", () => {
+    const built = buildDietBuddyPayload("11111111-1111-1111-1111-111111111111", "hotpot")
+    expect(parseDietBuddyPayload(JSON.stringify(built.payload))?.sessionTitle).toBe(built.payload.sessionTitle)
+    expect(parseDietBuddyPayload("{")).toBeNull()
   })
 })

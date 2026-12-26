@@ -1,5 +1,11 @@
 import { isDietCheckinAction, isDietWindowSlot } from "./time"
-import type { DietCheckinAction, DietCheckinRecord, DietCheckinSource, DietWindowSlot } from "./types"
+import type {
+  DietCheckinAction,
+  DietCheckinRecord,
+  DietCheckinSource,
+  DietRecentCheckinRecord,
+  DietWindowSlot,
+} from "./types"
 
 function apiBase() {
   return process.env.CICADA_API_URL?.trim().replace(/\/$/, "") ?? ""
@@ -63,6 +69,29 @@ export async function listDietCheckins(userToken: string, date: string) {
   return checkins
 }
 
+export async function listDietRecentCheckins(userToken: string, endDate: string, days = 7) {
+  const query = new URLSearchParams({ userToken, endDate, days: String(days) })
+  const payload = await callDietApi(`/internal/diet/checkins/recent?${query.toString()}`)
+  const rows = Array.isArray(payload.checkins) ? payload.checkins : []
+  const checkins: DietRecentCheckinRecord[] = []
+  for (const row of rows) {
+    if (!row || typeof row !== "object") continue
+    const item = row as Record<string, unknown>
+    const date = typeof item.date === "string" ? item.date : typeof item.Date === "string" ? item.Date : ""
+    const windowSlot = item.windowSlot ?? item.WindowSlot
+    const action = item.action ?? item.Action
+    const source = item.source ?? item.Source
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !isDietWindowSlot(windowSlot) || !isDietCheckinAction(action)) continue
+    checkins.push({
+      date,
+      windowSlot,
+      action,
+      source: source === "quick_link" || source === "buddy_receipt" || source === "web_card" ? source : "web_card",
+    })
+  }
+  return checkins
+}
+
 export async function getDietProfile(userToken: string) {
   const query = new URLSearchParams({ userToken })
   return callDietApi(`/internal/diet/profile?${query.toString()}`)
@@ -101,7 +130,14 @@ export async function getDietBuddySession(code: string) {
 
 export async function joinDietBuddySession(
   code: string,
-  input: { birthMonth: number; moodTag: string; visitorHash: string; visitorKey: string; resultSeed: string; payload: string }
+  input: {
+    birthMonth: number
+    moodTag: string
+    visitorHash: string
+    visitorKey: string
+    resultSeed: string
+    payload: string
+  }
 ) {
   return requestDietApi(`/internal/diet/buddy/sessions/${encodeURIComponent(code)}/join`, {
     method: "POST",

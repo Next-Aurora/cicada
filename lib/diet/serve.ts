@@ -1,16 +1,18 @@
 import { getCachedReading, readingCacheKey, setCachedReading } from "./cache"
+import { dietCheckinMemoryFingerprint } from "./checkin-memory"
 import { checkPreSafety, guardReadingPayload } from "./compliance"
 import { isDietLlmConfigured } from "./flags"
 import { rewriteReadingWithDeepSeek } from "./llm"
 import { pickFallbackEntry, toReadingPayload } from "./pick"
 import { SAFE_FALLBACK_READING } from "./safe-fallback"
 import { resolveDayStem, resolveDietDate, resolveSolarTerm } from "./time"
-import type { DietElementBucket, DietSceneTag, DietTodayReading } from "./types"
+import type { DietCheckinMemory, DietElementBucket, DietSceneTag, DietTodayReading } from "./types"
 
 export async function serveTodayReading(input: {
   sceneTag: DietSceneTag
   note: string
   elementBucket?: DietElementBucket
+  checkinMemory?: DietCheckinMemory | null
 }): Promise<{ ok: true; result: DietTodayReading } | { ok: false; code: "SAFETY_INTERVENTION"; message: string }> {
   const preCheck = checkPreSafety(input.note)
   if (!preCheck.safe) {
@@ -22,7 +24,15 @@ export async function serveTodayReading(input: {
   const solarTerm = resolveSolarTerm(date)
   const llmEnabled = isDietLlmConfigured()
   const elementBucket = input.elementBucket ?? "balance"
-  const cacheKey = readingCacheKey(date, input.sceneTag, input.note, llmEnabled, elementBucket)
+  const checkinMemory = input.checkinMemory ?? null
+  const cacheKey = readingCacheKey(
+    date,
+    input.sceneTag,
+    input.note,
+    llmEnabled,
+    elementBucket,
+    dietCheckinMemoryFingerprint(checkinMemory)
+  )
   const cached = getCachedReading(cacheKey)
   if (cached) return { ok: true, result: cached }
 
@@ -40,6 +50,7 @@ export async function serveTodayReading(input: {
       elementBucket,
       note: input.note,
       draft,
+      checkinMemory,
     })
     if (rewritten) {
       const guarded = guardReadingPayload(rewritten)

@@ -1,4 +1,4 @@
-import type { ReadingCompliancePayload } from "./types"
+import type { DietBuddyPayload, ReadingCompliancePayload } from "./types"
 
 export type ComplianceSeverity = "none" | "soften" | "block"
 export type ComplianceReason =
@@ -156,6 +156,75 @@ export function guardReadingPayload(draft: ReadingCompliancePayload): GuardedRew
     return { ok: true, reading: current, needsFallback: false, attemptsUsed: 1, lastScan }
   }
   return { ok: false, reading: null, needsFallback: true, attemptsUsed: 1, lastScan }
+}
+
+export function isDietBuddyPayload(value: unknown): value is DietBuddyPayload {
+  if (!value || typeof value !== "object") return false
+  const payload = value as Record<string, unknown>
+  const roles = payload.roles
+  if (!roles || typeof roles !== "object") return false
+  const host = (roles as Record<string, unknown>).host
+  const buddy = (roles as Record<string, unknown>).buddy
+  const roleOk = (role: unknown) => {
+    if (!role || typeof role !== "object") return false
+    const item = role as Record<string, unknown>
+    return (
+      typeof item.label === "string" &&
+      item.label.trim().length > 0 &&
+      typeof item.duty === "string" &&
+      item.duty.trim().length > 0
+    )
+  }
+  return (
+    typeof payload.sessionTitle === "string" &&
+    payload.sessionTitle.trim().length > 0 &&
+    roleOk(host) &&
+    roleOk(buddy) &&
+    typeof payload.sharedPact === "string" &&
+    payload.sharedPact.trim().length > 0 &&
+    typeof payload.wagerHint === "string" &&
+    payload.wagerHint.trim().length > 0 &&
+    typeof payload.closingNote === "string" &&
+    payload.closingNote.trim().length > 0
+  )
+}
+
+export function scanBuddyPayload(payload: DietBuddyPayload): ComplianceScanResult {
+  return scanComplianceText(
+    [
+      payload.sessionTitle,
+      payload.roles.host.label,
+      payload.roles.host.duty,
+      payload.roles.buddy.label,
+      payload.roles.buddy.duty,
+      payload.sharedPact,
+      payload.wagerHint,
+      payload.closingNote,
+    ].join("\n")
+  )
+}
+
+export function guardBuddyPayload(draft: DietBuddyPayload, rewritten: DietBuddyPayload | null): DietBuddyPayload {
+  if (!rewritten) return draft
+  let current = rewritten
+  let lastScan = scanBuddyPayload(current)
+  if (lastScan.severity === "none") return current
+  if (lastScan.severity === "block") return draft
+
+  const fix = (value: string) =>
+    DETERMINISTIC_SOFT_REPLACEMENTS.reduce((acc, [pattern, replacement]) => acc.replace(pattern, replacement), value)
+  current = {
+    sessionTitle: fix(current.sessionTitle),
+    roles: {
+      host: { label: fix(current.roles.host.label), duty: fix(current.roles.host.duty) },
+      buddy: { label: fix(current.roles.buddy.label), duty: fix(current.roles.buddy.duty) },
+    },
+    sharedPact: fix(current.sharedPact),
+    wagerHint: fix(current.wagerHint),
+    closingNote: fix(current.closingNote),
+  }
+  lastScan = scanBuddyPayload(current)
+  return lastScan.severity === "none" ? current : draft
 }
 
 export function isReadingCompliancePayload(value: unknown): value is ReadingCompliancePayload {

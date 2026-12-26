@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { checkPreSafety, guardReadingPayload, scanReadingPayload } from "./compliance"
+import { buildDietBuddyPayload } from "./buddy"
+import { checkPreSafety, guardBuddyPayload, guardReadingPayload, scanReadingPayload } from "./compliance"
 import { SAFE_FALLBACK_READING } from "./safe-fallback"
 
 describe("diet compliance", () => {
@@ -26,5 +27,11 @@ describe("diet compliance", () => {
     })
     expect(guarded.ok).toBe(true)
     expect(guarded.reading?.energySummary).toContain("节奏可能略有波动")
+  })
+
+  it("falls back to the buddy draft when rewritten copy is blocked", () => {
+    const draft = buildDietBuddyPayload("11111111-1111-1111-1111-111111111111", "hotpot").payload
+    const guarded = guardBuddyPayload(draft, { ...draft, closingNote: "今晚保证瘦 3 斤" })
+    expect(guarded.closingNote).toBe(draft.closingNote)
   })
 })

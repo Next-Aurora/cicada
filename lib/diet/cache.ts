@@ -4,8 +4,15 @@ const store: Map<string, DietTodayReading> =
   (globalThis as { __dietReadingCache?: Map<string, DietTodayReading> }).__dietReadingCache ?? new Map()
 ;(globalThis as { __dietReadingCache?: Map<string, DietTodayReading> }).__dietReadingCache = store
 
-export function readingCacheKey(date: string, sceneTag: string, note: string, llm: boolean, elementBucket = "balance") {
-  return `${date}|${sceneTag}|${note.trim()}|${llm ? "llm" : "fallback"}|${elementBucket}`
+export function readingCacheKey(
+  date: string,
+  sceneTag: string,
+  note: string,
+  llm: boolean,
+  elementBucket = "balance",
+  memoryFingerprint = ""
+) {
+  return `${date}|${sceneTag}|${note.trim()}|${llm ? "llm" : "fallback"}|${elementBucket}|${memoryFingerprint}`
 }
 
 export function getCachedReading(key: string) {

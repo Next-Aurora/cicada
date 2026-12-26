@@ -2,7 +2,7 @@ import { cookies } from "next/headers"
 
 import { getDietBuddySession } from "./api"
 import { type DietActor, resolveDietActor } from "./auth-bridge"
-import { dietBuddyCookieName, verifyDietBuddyClaim } from "./buddy"
+import { dietBuddyCookieName, parseDietBuddyPayload, verifyDietBuddyClaim } from "./buddy"
 import { isDietElementBucket } from "./elements"
 import type { DietBuddyPayload } from "./types"
 
@@ -20,14 +20,7 @@ export interface DietBuddyPublicSession {
 }
 
 function parsePayload(value: unknown): DietBuddyPayload | null {
-  if (typeof value !== "string" || !value) return null
-  try {
-    const parsed = JSON.parse(value) as DietBuddyPayload
-    if (!parsed || typeof parsed.sessionTitle !== "string") return null
-    return parsed
-  } catch {
-    return null
-  }
+  return parseDietBuddyPayload(value)
 }
 
 function hostBucketFromSnapshot(snapshot: unknown) {
@@ -40,7 +33,9 @@ function hostBucketFromSnapshot(snapshot: unknown) {
   }
 }
 
-export async function loadDietBuddyPublicSession(code: string): Promise<
+export async function loadDietBuddyPublicSession(
+  code: string
+): Promise<
   | { ok: true; actor: DietActor; session: DietBuddyPublicSession }
   | { ok: false; status: number; message: string; actor?: DietActor }
 > {

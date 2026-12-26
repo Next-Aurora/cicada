@@ -1,13 +1,21 @@
 import crypto from "node:crypto"
 
-import { DIET_BUDDY_MOODS, DIET_BUDDY_SCENES, type DietBuddyMood, type DietBuddyPayload, type DietBuddyScene } from "./types"
+import {
+  DIET_BUDDY_MOODS,
+  DIET_BUDDY_SCENES,
+  type DietBuddyMood,
+  type DietBuddyPayload,
+  type DietBuddyScene,
+} from "./types"
 
 const CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
 
 export const DIET_BUDDY_COOKIE_PREFIX = "diet_buddy_"
 
 function claimSecret() {
-  return process.env.DESTINY_USER_TOKEN_SALT?.trim() || (process.env.NODE_ENV === "production" ? "" : "dev_user_token_salt")
+  return (
+    process.env.DESTINY_USER_TOKEN_SALT?.trim() || (process.env.NODE_ENV === "production" ? "" : "dev_user_token_salt")
+  )
 }
 
 export function isDietBuddyScene(value: unknown): value is DietBuddyScene {
@@ -19,7 +27,14 @@ export function isDietBuddyMood(value: unknown): value is DietBuddyMood {
 }
 
 export function isDietBuddyCode(value: unknown): value is string {
-  return typeof value === "string" && value.length === 8 && value.toUpperCase().split("").every((ch) => CODE_ALPHABET.includes(ch))
+  return (
+    typeof value === "string" &&
+    value.length === 8 &&
+    value
+      .toUpperCase()
+      .split("")
+      .every((ch) => CODE_ALPHABET.includes(ch))
+  )
 }
 
 export function normalizeDietBuddyCode(value: string) {
@@ -71,7 +86,10 @@ export function dietBuddyCookieOptions() {
   }
 }
 
-export function buildDietBuddyPayload(sessionId: string, sceneTag: DietBuddyScene): { seed: string; payload: DietBuddyPayload } {
+export function buildDietBuddyPayload(
+  sessionId: string,
+  sceneTag: DietBuddyScene
+): { seed: string; payload: DietBuddyPayload } {
   const seed = crypto.createHash("sha256").update(`${sessionId}:${sceneTag}`).digest("hex")
   const flip = Number.parseInt(seed.slice(0, 2), 16) % 2 === 0
   const sceneCopy: Record<DietBuddyScene, { title: string; pact: string; wager: string }> = {
@@ -114,6 +132,20 @@ export function buildDietBuddyPayload(sessionId: string, sceneTag: DietBuddyScen
       closingNote: "今晚不卷热量，只卷互相不硬撑。",
     },
   }
+}
+
+export function parseDietBuddyPayload(value: unknown): DietBuddyPayload | null {
+  if (typeof value === "string" && value) {
+    try {
+      return parseDietBuddyPayload(JSON.parse(value) as unknown)
+    } catch {
+      return null
+    }
+  }
+  if (!value || typeof value !== "object") return null
+  const payload = value as DietBuddyPayload
+  if (typeof payload.sessionTitle !== "string" || !payload.roles?.host || !payload.roles?.buddy) return null
+  return payload
 }
 
 export function dietBuddyPath(code: string, onDietHost: boolean) {

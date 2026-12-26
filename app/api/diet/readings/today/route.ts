@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 
+import { resolveDietCheckinMemory } from "@/lib/diet/checkin-memory"
 import { dietFlags } from "@/lib/diet/flags"
 import { resolveDietElementBucket } from "@/lib/diet/profile"
 import { serveTodayReading } from "@/lib/diet/serve"
@@ -19,7 +20,8 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as { sceneTag?: unknown; note?: unknown }
   const sceneTag = isDietSceneTag(body.sceneTag) ? body.sceneTag : "daily_anchor"
   const note = typeof body.note === "string" ? body.note.slice(0, 200) : ""
-  const served = await serveTodayReading({ sceneTag, note, elementBucket: await resolveDietElementBucket() })
+  const [elementBucket, checkinMemory] = await Promise.all([resolveDietElementBucket(), resolveDietCheckinMemory()])
+  const served = await serveTodayReading({ sceneTag, note, elementBucket, checkinMemory })
 
   if (!served.ok) {
     return NextResponse.json(

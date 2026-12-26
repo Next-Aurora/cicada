@@ -15,6 +15,17 @@ export interface DietCheckinRecord {
   updatedAt?: string
 }
 
+export interface DietRecentCheckinRecord extends DietCheckinRecord {
+  date: string
+}
+
+export interface DietCheckinMemory {
+  windowDays: number
+  total: number
+  streakDays: number
+  actions: Record<DietCheckinAction, number>
+}
+
 export const DIET_ELEMENT_BUCKETS = ["wood", "fire", "earth", "metal", "water", "balance"] as const
 export type DietElementBucket = (typeof DIET_ELEMENT_BUCKETS)[number]
 

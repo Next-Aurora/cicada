@@ -11,10 +11,14 @@ import {
   isDietBuddyMood,
   isDietBuddyScene,
   normalizeDietBuddyCode,
+  parseDietBuddyPayload,
   signDietBuddyClaim,
 } from "@/lib/diet/buddy"
+import { guardBuddyPayload } from "@/lib/diet/compliance"
+import { isDietElementBucket } from "@/lib/diet/elements"
 import { dietFlags } from "@/lib/diet/flags"
 import { dietJson } from "@/lib/diet/http"
+import { rewriteBuddyPayloadWithDeepSeek } from "@/lib/diet/llm"
 import { isAllowedDietOrigin } from "@/lib/diet/origin"
 
 export const dynamic = "force-dynamic"
@@ -54,7 +58,10 @@ export async function POST(request: Request, context: { params: Promise<{ code: 
     const current = await getDietBuddySession(code)
     if (!current.ok) {
       return dietJson(
-        { ok: false, message: typeof current.payload.message === "string" ? current.payload.message : "这局合盘签不存在。" },
+        {
+          ok: false,
+          message: typeof current.payload.message === "string" ? current.payload.message : "这局合盘签不存在。",
+        },
         actor,
         { status: current.status }
       )
@@ -70,13 +77,35 @@ export async function POST(request: Request, context: { params: Promise<{ code: 
     }
 
     const built = buildDietBuddyPayload(sessionId, sceneTag)
+    const alreadyMatched =
+      current.payload.status === "matched" || current.payload.status === "completed" || Boolean(current.payload.payload)
+    let payload = built.payload
+    if (!alreadyMatched) {
+      let hostBucket = "balance"
+      if (typeof current.payload.hostSnapshot === "string") {
+        try {
+          const snapshot = JSON.parse(current.payload.hostSnapshot) as { elementBucket?: unknown }
+          if (isDietElementBucket(snapshot.elementBucket)) hostBucket = snapshot.elementBucket
+        } catch {
+          hostBucket = "balance"
+        }
+      }
+      const rewritten = await rewriteBuddyPayloadWithDeepSeek({
+        sceneTag,
+        hostBucket,
+        birthMonth,
+        moodTag: body.moodTag,
+        draft: built.payload,
+      })
+      payload = guardBuddyPayload(built.payload, rewritten)
+    }
     const joined = await joinDietBuddySession(code, {
       birthMonth,
       moodTag: body.moodTag,
       visitorHash: hashDietBuddyVisitor(code, actor.userToken),
       visitorKey: hashDietBuddyVisitorKey(actor.userToken),
       resultSeed: built.seed,
-      payload: JSON.stringify(built.payload),
+      payload: JSON.stringify(payload),
     })
     if (!joined.ok) {
       return dietJson(
@@ -92,7 +121,7 @@ export async function POST(request: Request, context: { params: Promise<{ code: 
         ok: true,
         idempotent: joined.payload.idempotent === true,
         status: joined.payload.status,
-        payload: built.payload,
+        payload: parseDietBuddyPayload(joined.payload.payload) ?? payload,
       },
       actor
     )
@@ -101,6 +130,8 @@ export async function POST(request: Request, context: { params: Promise<{ code: 
     }
     return response
   } catch (error) {
-    return dietJson({ ok: false, message: error instanceof Error ? error.message : "加入失败。" }, actor, { status: 503 })
+    return dietJson({ ok: false, message: error instanceof Error ? error.message : "加入失败。" }, actor, {
+      status: 503,
+    })
   }
 }
