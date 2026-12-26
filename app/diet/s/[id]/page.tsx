@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { DietReadingResult } from "@/components/diet/diet-reading-result"
 import { getDietShareCard, isDietStoreConfigured } from "@/lib/diet/api"
 import { dietPublicOrigin, mainSiteOrigin } from "@/lib/diet/host"
 import { normalizeDietShareId, parseSharePayload } from "@/lib/diet/share"
+import { isDietSceneTag } from "@/lib/diet/time"
 import { getLocale } from "@/lib/i18n/get-locale"
 import { messages } from "@/lib/i18n/messages"
 
@@ -59,14 +61,12 @@ export default async function DietSharePage({ params }: Props) {
   }
 
   let error = copy.shareMissing
-  let card:
-    | {
-        sceneTag: string
-        dateText: string
-        solarTerm: string
-        reading: NonNullable<ReturnType<typeof parseSharePayload>>
-      }
-    | null = null
+  let card: {
+    sceneTag: string
+    dateText: string
+    solarTerm: string
+    reading: NonNullable<ReturnType<typeof parseSharePayload>>
+  } | null = null
 
   if (shareId && isDietStoreConfigured()) {
     try {
@@ -99,40 +99,33 @@ export default async function DietSharePage({ params }: Props) {
         <h1 className="font-heading text-foreground/80 mt-6 text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
           {copy.shareHeadline}
         </h1>
-        <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base">{copy.shareLead}</p>
+        <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
+          {copy.shareLead}
+        </p>
       </header>
 
       {card ? (
-        <article className="bg-card ring-primary/20 relative mt-8 overflow-hidden rounded-xl border-0 shadow-md ring-1">
-          <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
-          <div className="space-y-4 px-6 py-6">
-            <p className="text-muted-foreground text-xs tracking-wide">
-              {card.dateText} · {card.solarTerm} · {sceneLabel[card.sceneTag] ?? card.sceneTag}
-            </p>
-            <h2 className="text-foreground text-xl font-semibold">{card.reading.cardTitle}</h2>
-            <p className="text-muted-foreground text-sm leading-relaxed sm:text-base">{card.reading.energySummary}</p>
-            <ol className="space-y-3">
-              {card.reading.mealGuidance.map((line, index) => (
-                <li key={line} className="flex gap-3 text-sm leading-relaxed">
-                  <span className="text-primary font-semibold">0{index + 1}</span>
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="bg-muted/60 rounded-xl px-4 py-3">
-              <p className="text-muted-foreground text-xs">{copy.actionLabel}</p>
-              <p className="mt-1 text-sm leading-relaxed">{card.reading.antiBingeAction}</p>
-            </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">{card.reading.closingNote}</p>
-          </div>
-        </article>
+        <DietReadingResult
+          result={{
+            date: card.dateText,
+            sceneTag: isDietSceneTag(card.sceneTag) ? card.sceneTag : "daily_anchor",
+            solarTerm: card.solarTerm,
+            dayStem: "",
+            source: "fallback",
+            variantId: "",
+            reading: card.reading,
+          }}
+          sceneLabel={sceneLabel[card.sceneTag] ?? card.sceneTag}
+          copy={copy}
+          showShare={false}
+        />
       ) : (
         <p className="bg-destructive/10 text-destructive mt-8 rounded-xl px-4 py-3 text-sm">{error}</p>
       )}
 
       <p className="mt-8 text-center">
         <Link href="/diet" className="text-primary text-sm">
-          {copy.backToday}
+          {card ? copy.shareDrawOwn : copy.backToday}
         </Link>
       </p>
       <p className="text-muted-foreground mt-6 text-center text-xs leading-relaxed">{copy.disclaimer}</p>

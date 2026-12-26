@@ -40,22 +40,24 @@ export function DietReadingResult({
   result,
   sceneLabel,
   copy,
+  showShare = true,
 }: {
   result: DietTodayReading
   sceneLabel: string
   copy: DietCopy
+  showShare?: boolean
 }) {
   const tags = dietReadingTags(result)
+  const meta = [result.date, result.solarTerm, result.dayStem ? `${copy.dayStem}${result.dayStem}` : "", sceneLabel]
+    .filter(Boolean)
+    .join(" · ")
 
   return (
     <article className="mt-8 space-y-4">
       <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1">
         <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
         <CardHeader className="items-center gap-3">
-          <p className="text-muted-foreground text-xs tracking-wide">
-            {result.date} · {result.solarTerm} · {copy.dayStem}
-            {result.dayStem} · {sceneLabel}
-          </p>
+          <p className="text-muted-foreground text-xs tracking-wide">{meta}</p>
           <CardTitle className="text-foreground text-2xl font-semibold">{result.reading.cardTitle}</CardTitle>
           <CardDescription className="text-foreground max-w-md text-sm leading-relaxed sm:text-base">
             {result.reading.energySummary}
@@ -110,9 +112,11 @@ export function DietReadingResult({
             {result.reading.closingNote}
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <DietShareCreate reading={result} />
-        </CardContent>
+        {showShare ? (
+          <CardContent>
+            <DietShareCreate reading={result} />
+          </CardContent>
+        ) : null}
       </Card>
     </article>
   )

@@ -7,7 +7,13 @@ import { useEffect, useState } from "react"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { DIET_BUDDY_MOODS, DIET_CHECKIN_ACTIONS, type DietBuddyMood, type DietBuddyPayload, type DietCheckinAction } from "@/lib/diet/types"
+import {
+  DIET_BUDDY_MOODS,
+  DIET_CHECKIN_ACTIONS,
+  type DietBuddyMood,
+  type DietBuddyPayload,
+  type DietCheckinAction,
+} from "@/lib/diet/types"
 
 type SessionView = {
   sceneTag: string
@@ -143,7 +149,8 @@ export function DietBuddy() {
     }
   }
 
-  const myCheckin = session?.role === "host" ? session.hostCheckin : session?.role === "buddy" ? session.buddyCheckin : null
+  const myCheckin =
+    session?.role === "host" ? session.hostCheckin : session?.role === "buddy" ? session.buddyCheckin : null
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-6 py-8 sm:px-8">
@@ -155,7 +162,9 @@ export function DietBuddy() {
         <h1 className="font-heading text-foreground/80 mt-6 text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
           {copy.buddyHeadline}
         </h1>
-        <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base">{copy.buddyPageLead}</p>
+        <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
+          {copy.buddyPageLead}
+        </p>
       </header>
 
       {loading ? <p className="text-muted-foreground mt-8 text-center text-sm">{copy.buddyLoading}</p> : null}
@@ -163,105 +172,162 @@ export function DietBuddy() {
 
       {session ? (
         <div className="mt-8 space-y-4">
-          <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 shadow-md ring-1">
-            <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
-            <CardHeader className="gap-2">
-              <CardTitle className="text-lg font-medium">{sceneLabel[session.sceneTag] ?? session.sceneTag}</CardTitle>
-              <CardDescription className="text-sm leading-relaxed">
-                {copy.buddyHostHint}
-                {bucketLabel[session.hostBucket] ?? copy.buddyBucketBalance}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {!session.payload && session.status === "open" && session.role !== "host" ? (
-                <div className="space-y-4">
-                  <p className="text-muted-foreground text-sm leading-relaxed">{copy.buddyJoinLead}</p>
-                  <div className="space-y-2">
-                    <p className="text-muted-foreground text-sm">{copy.buddyMonthLabel}</p>
+          {!session.payload ? (
+            <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 shadow-md ring-1">
+              <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+              <CardHeader className="gap-2">
+                <CardTitle className="text-lg font-medium">
+                  {sceneLabel[session.sceneTag] ?? session.sceneTag}
+                </CardTitle>
+                <CardDescription className="text-sm leading-relaxed">
+                  {copy.buddyHostHint}
+                  {bucketLabel[session.hostBucket] ?? copy.buddyBucketBalance}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {session.status === "open" && session.role !== "host" ? (
+                  <div className="space-y-4">
+                    <p className="text-muted-foreground text-sm leading-relaxed">{copy.buddyJoinLead}</p>
+                    <div className="space-y-2">
+                      <p className="text-muted-foreground text-sm">{copy.buddyMonthLabel}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {Array.from({ length: 12 }, (_, index) => index + 1).map((month) => (
+                          <Button
+                            key={month}
+                            type="button"
+                            variant={birthMonth === month ? "default" : "outline"}
+                            className="h-11 touch-manipulation rounded-full px-3"
+                            onClick={() => setBirthMonth(month)}
+                          >
+                            {month}
+                            {copy.buddyMonthSuffix}
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
                     <div className="flex flex-wrap gap-2">
-                      {Array.from({ length: 12 }, (_, index) => index + 1).map((month) => (
+                      {DIET_BUDDY_MOODS.map((mood) => (
                         <Button
-                          key={month}
+                          key={mood}
                           type="button"
-                          variant={birthMonth === month ? "default" : "outline"}
-                          className="h-11 touch-manipulation rounded-full px-3"
-                          onClick={() => setBirthMonth(month)}
+                          variant={moodTag === mood ? "default" : "outline"}
+                          className="h-11 touch-manipulation rounded-full px-4"
+                          onClick={() => setMoodTag(mood)}
                         >
-                          {month}
-                          {copy.buddyMonthSuffix}
+                          {moodLabel[mood]}
                         </Button>
                       ))}
                     </div>
+                    <Button
+                      type="button"
+                      className="h-11 w-full touch-manipulation rounded-full"
+                      disabled={joining}
+                      onClick={() => void join()}
+                    >
+                      {joining ? copy.buddyJoining : copy.buddyJoin}
+                    </Button>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {DIET_BUDDY_MOODS.map((mood) => (
-                      <Button
-                        key={mood}
-                        type="button"
-                        variant={moodTag === mood ? "default" : "outline"}
-                        className="h-11 touch-manipulation rounded-full px-4"
-                        onClick={() => setMoodTag(mood)}
-                      >
-                        {moodLabel[mood]}
-                      </Button>
-                    ))}
-                  </div>
-                  <Button type="button" className="h-11 w-full touch-manipulation rounded-full" disabled={joining} onClick={() => void join()}>
-                    {joining ? copy.buddyJoining : copy.buddyJoin}
-                  </Button>
-                </div>
-              ) : null}
+                ) : null}
 
-              {!session.payload && session.role === "host" ? (
-                <p className="text-muted-foreground text-sm leading-relaxed">{copy.buddyWait}</p>
-              ) : null}
+                {session.role === "host" ? (
+                  <p className="text-muted-foreground text-sm leading-relaxed">{copy.buddyWait}</p>
+                ) : null}
 
-              {session.payload ? (
-                <div className="space-y-3">
-                  <p className="text-foreground text-xl font-semibold">{session.payload.sessionTitle}</p>
-                  <p className="text-sm leading-relaxed">
-                    {copy.buddyHostRole}
-                    {session.payload.roles.host.label} · {session.payload.roles.host.duty}
+                {message ? <p className="text-muted-foreground text-sm">{message}</p> : null}
+              </CardContent>
+            </Card>
+          ) : null}
+
+          {session.payload ? (
+            <article className="space-y-4">
+              <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1">
+                <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+                <CardHeader className="items-center gap-3">
+                  <p className="text-muted-foreground text-xs tracking-wide">
+                    {sceneLabel[session.sceneTag] ?? session.sceneTag} · {copy.buddyHostHint}
+                    {bucketLabel[session.hostBucket] ?? copy.buddyBucketBalance}
                   </p>
-                  <p className="text-sm leading-relaxed">
-                    {copy.buddyBuddyRole}
-                    {session.payload.roles.buddy.label} · {session.payload.roles.buddy.duty}
-                  </p>
-                  <p className="text-sm leading-relaxed">{session.payload.sharedPact}</p>
+                  <CardTitle className="text-foreground text-2xl font-semibold">
+                    {session.payload.sessionTitle}
+                  </CardTitle>
+                </CardHeader>
+              </Card>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Card className="bg-card ring-primary/20 border-0 shadow-md ring-1">
+                  <CardHeader className="gap-2">
+                    <p className="text-primary text-xs tracking-wide">{copy.buddyHostRole.replace(/[：:]\s*$/, "")}</p>
+                    <CardTitle className="text-lg font-medium">{session.payload.roles.host.label}</CardTitle>
+                    <CardDescription className="text-sm leading-relaxed">
+                      {session.payload.roles.host.duty}
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
+                <Card className="bg-card ring-primary/20 border-0 shadow-md ring-1">
+                  <CardHeader className="gap-2">
+                    <p className="text-primary text-xs tracking-wide">{copy.buddyBuddyRole.replace(/[：:]\s*$/, "")}</p>
+                    <CardTitle className="text-lg font-medium">{session.payload.roles.buddy.label}</CardTitle>
+                    <CardDescription className="text-sm leading-relaxed">
+                      {session.payload.roles.buddy.duty}
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
+              </div>
+
+              <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 shadow-md ring-1">
+                <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+                <CardHeader className="gap-2">
+                  <CardTitle className="text-lg font-medium">{copy.buddyPactTitle}</CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">{session.payload.sharedPact}</CardDescription>
+                </CardHeader>
+                <CardContent>
                   <p className="text-muted-foreground text-sm leading-relaxed">{session.payload.wagerHint}</p>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{session.payload.closingNote}</p>
-                </div>
-              ) : null}
+                </CardContent>
+              </Card>
 
-              {session.canCheckin ? (
-                <div className="space-y-3">
-                  <p className="text-sm font-medium">{copy.buddyCheckinTitle}</p>
-                  {myCheckin ? (
-                    <p className="text-muted-foreground text-sm">
-                      {copy.buddyCheckinCurrent}
-                      {actionLabel[myCheckin as DietCheckinAction] ?? myCheckin}
-                    </p>
-                  ) : null}
-                  <div className="grid grid-cols-2 gap-2">
-                    {DIET_CHECKIN_ACTIONS.map((action) => (
-                      <Button
-                        key={action}
-                        type="button"
-                        variant={myCheckin === action ? "default" : "outline"}
-                        className="h-11 touch-manipulation rounded-full"
-                        disabled={saving}
-                        onClick={() => void checkin(action)}
-                      >
-                        {actionLabel[action]}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
+              <Card className="bg-card ring-primary/25 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1">
+                <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+                <CardHeader className="items-center gap-3">
+                  <p className="text-primary text-xs tracking-wide">{copy.finaleLabel}</p>
+                  <CardTitle className="text-foreground max-w-md text-xl leading-relaxed font-medium">
+                    {session.payload.closingNote}
+                  </CardTitle>
+                </CardHeader>
+              </Card>
+            </article>
+          ) : null}
 
-              {message ? <p className="text-muted-foreground text-sm">{message}</p> : null}
-            </CardContent>
-          </Card>
+          {session.canCheckin ? (
+            <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 shadow-md ring-1">
+              <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+              <CardHeader>
+                <CardTitle className="text-lg font-medium">{copy.buddyCheckinTitle}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {myCheckin ? (
+                  <p className="text-muted-foreground text-sm">
+                    {copy.buddyCheckinCurrent}
+                    {actionLabel[myCheckin as DietCheckinAction] ?? myCheckin}
+                  </p>
+                ) : null}
+                <div className="grid grid-cols-2 gap-2">
+                  {DIET_CHECKIN_ACTIONS.map((action) => (
+                    <Button
+                      key={action}
+                      type="button"
+                      variant={myCheckin === action ? "default" : "outline"}
+                      className="h-11 touch-manipulation rounded-full"
+                      disabled={saving}
+                      onClick={() => void checkin(action)}
+                    >
+                      {actionLabel[action]}
+                    </Button>
+                  ))}
+                </div>
+                {message ? <p className="text-muted-foreground text-sm">{message}</p> : null}
+              </CardContent>
+            </Card>
+          ) : null}
         </div>
       ) : null}
 

@@ -54,6 +54,8 @@ export type Messages = {
     giftTitle: string
     watchTitle: string
     finaleLabel: string
+    buddyPactTitle: string
+    shareDrawOwn: string
     sceneDaily: string
     sceneTea: string
     sceneMeal: string
@@ -362,6 +364,8 @@ const zh: Messages = {
     giftTitle: "今日可做",
     watchTitle: "今日留意",
     finaleLabel: "一句收尾",
+    buddyPactTitle: "共同约定",
+    shareDrawOwn: "揭开我的今日食签",
     sceneDaily: "今日节奏",
     sceneTea: "午茶",
     sceneMeal: "正餐",
@@ -662,6 +666,8 @@ const en: Messages = {
     giftTitle: "What to do",
     watchTitle: "A gentle pause",
     finaleLabel: "One line to keep",
+    buddyPactTitle: "Shared pact",
+    shareDrawOwn: "Reveal my card for today",
     sceneDaily: "Daily rhythm",
     sceneTea: "Afternoon tea",
     sceneMeal: "Main meal",
@@ -971,6 +977,8 @@ const yue: Messages = {
     giftTitle: "今日可做",
     watchTitle: "今日留意",
     finaleLabel: "一句收尾",
+    buddyPactTitle: "共同约定",
+    shareDrawOwn: "揭开我嘅今日食签",
     sceneDaily: "今日节奏",
     sceneTea: "午茶",
     sceneMeal: "正餐",
