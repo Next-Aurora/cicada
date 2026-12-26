@@ -63,3 +63,15 @@ export async function resolveDietCheckinMemory(): Promise<DietCheckinMemory | nu
     return null
   }
 }
+
+export async function resolveDietCheckinStreakDays(): Promise<number> {
+  try {
+    if (!isDietStoreConfigured()) return 0
+    const actor = await resolveDietActor()
+    const endDate = resolveDietDate(new Date(), actor.timeZone)
+    const rows = await listDietRecentCheckins(actor.userToken, endDate, 7)
+    return summarizeDietCheckinMemory(rows, endDate, 7)?.streakDays ?? 0
+  } catch {
+    return 0
+  }
+}

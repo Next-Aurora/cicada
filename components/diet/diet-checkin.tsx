@@ -16,7 +16,7 @@ import {
 
 type LoadState = "loading" | "ready" | "error"
 
-export function DietCheckin() {
+export function DietCheckin({ onStreakDays }: { onStreakDays?: (streakDays: number) => void }) {
   const { m } = useI18n()
   const copy = m.diet
   const [load, setLoad] = useState<LoadState>("loading")
@@ -57,6 +57,7 @@ export function DietCheckin() {
           ok?: boolean
           currentSlot?: DietWindowSlot
           checkins?: DietCheckinRecord[]
+          streakDays?: number
           message?: string
         }
         if (cancelled) return
@@ -67,6 +68,7 @@ export function DietCheckin() {
         }
         if (payload.currentSlot) setSlot(payload.currentSlot)
         setCheckins(payload.checkins ?? [])
+        onStreakDays?.(typeof payload.streakDays === "number" ? payload.streakDays : 0)
         setLoad("ready")
       } catch {
         if (!cancelled) {
@@ -79,7 +81,7 @@ export function DietCheckin() {
     return () => {
       cancelled = true
     }
-  }, [copy.checkinError])
+  }, [copy.checkinError, onStreakDays])
 
   async function save(action: DietCheckinAction) {
     setSaving(true)
@@ -101,6 +103,13 @@ export function DietCheckin() {
         return next
       })
       setMessage(copy.checkinSaved)
+      try {
+        const refresh = await fetch("/api/diet/checkin")
+        const latest = (await refresh.json()) as { ok?: boolean; streakDays?: number }
+        if (latest.ok) onStreakDays?.(typeof latest.streakDays === "number" ? latest.streakDays : 0)
+      } catch {
+        // Keep the saved check-in even if the streak refresh fails.
+      }
     } catch {
       setMessage(copy.checkinError)
     } finally {

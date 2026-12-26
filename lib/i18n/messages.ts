@@ -93,6 +93,9 @@ export type Messages = {
     checkinSaved: string
     checkinCurrent: string
     checkinEmpty: string
+    sealToday: string
+    sealThree: string
+    sealSeven: string
     slotLunch: string
     slotTea: string
     slotEvening: string
@@ -431,6 +434,9 @@ const zh: Messages = {
     checkinSaved: "已记下这一时段。",
     checkinCurrent: "本时段已记：",
     checkinEmpty: "这个时段还没有打卡。",
+    sealToday: "今日走稳",
+    sealThree: "三日走稳",
+    sealSeven: "七日走稳",
     slotLunch: "午餐",
     slotTea: "午茶",
     slotEvening: "晚间",
@@ -762,6 +768,9 @@ const en: Messages = {
     checkinSaved: "Saved for this window.",
     checkinCurrent: "This window: ",
     checkinEmpty: "No check-in for this window yet.",
+    sealToday: "Steady",
+    sealThree: "3 days",
+    sealSeven: "7 days",
     slotLunch: "Lunch",
     slotTea: "Tea",
     slotEvening: "Evening",
@@ -1098,6 +1107,9 @@ const yue: Messages = {
     checkinSaved: "已经记低呢个时段。",
     checkinCurrent: "呢个时段已记：",
     checkinEmpty: "呢个时段仲未打卡。",
+    sealToday: "今日走穩",
+    sealThree: "三日走穩",
+    sealSeven: "七日走穩",
     slotLunch: "午餐",
     slotTea: "午茶",
     slotEvening: "晚间",

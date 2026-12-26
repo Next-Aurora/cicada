@@ -1,5 +1,6 @@
 "use client"
 
+import { DietCheckinSeal, dietCheckinSealPadClass } from "@/components/diet/diet-checkin-seal"
 import { DietShareCreate } from "@/components/diet/diet-share-create"
 import { dietSolarCardClass, DietSolarLine, DietSolarMotif } from "@/components/diet/diet-solar-mark"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -42,11 +43,13 @@ export function DietReadingResult({
   sceneLabel,
   copy,
   showShare = true,
+  streakDays = 0,
 }: {
   result: DietTodayReading
   sceneLabel: string
   copy: DietCopy
   showShare?: boolean
+  streakDays?: number
 }) {
   const tags = dietReadingTags(result)
   const meta = [result.date, result.solarTerm, result.dayStem ? `${copy.dayStem}${result.dayStem}` : "", sceneLabel]
@@ -60,7 +63,8 @@ export function DietReadingResult({
       >
         <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
         <DietSolarMotif />
-        <CardHeader className="relative items-center gap-3">
+        <DietCheckinSeal streakDays={streakDays} />
+        <CardHeader className={`relative items-center gap-3 ${dietCheckinSealPadClass(streakDays)}`}>
           <p className="text-muted-foreground text-xs tracking-wide">{meta}</p>
           <CardTitle className="text-foreground text-2xl font-semibold">{result.reading.cardTitle}</CardTitle>
           <CardDescription className="text-foreground max-w-md text-sm leading-relaxed sm:text-base">

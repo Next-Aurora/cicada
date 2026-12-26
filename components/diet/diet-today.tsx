@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 
 import { DietBuddyCreate } from "@/components/diet/diet-buddy-create"
 import { DietCheckin } from "@/components/diet/diet-checkin"
+import { DietCheckinSeal, dietCheckinSealPadClass } from "@/components/diet/diet-checkin-seal"
 import { DietErase } from "@/components/diet/diet-erase"
 import { DietProfile } from "@/components/diet/diet-profile"
 import { DietReadingResult } from "@/components/diet/diet-reading-result"
@@ -54,6 +55,7 @@ export function DietToday() {
   const [sceneTag, setSceneTag] = useState<DietSceneTag>("daily_anchor")
   const [note, setNote] = useState("")
   const [view, setView] = useState<ViewState>({ kind: "idle" })
+  const [streakDays, setStreakDays] = useState(0)
 
   const sceneLabel = useMemo(
     () => ({
@@ -146,12 +148,18 @@ export function DietToday() {
       </header>
 
       {view.kind === "ready" ? (
-        <DietReadingResult result={view.result} sceneLabel={sceneLabel[view.result.sceneTag]} copy={copy} />
+        <DietReadingResult
+          result={view.result}
+          sceneLabel={sceneLabel[view.result.sceneTag]}
+          copy={copy}
+          streakDays={streakDays}
+        />
       ) : view.kind === "revealing" ? (
         <DietRevealCard
           result={view.result}
           sceneLabel={sceneLabel[view.result.sceneTag]}
           copy={copy}
+          streakDays={streakDays}
           onSkip={skipReveal}
         />
       ) : (
@@ -165,7 +173,8 @@ export function DietToday() {
           >
             <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
             <DietSolarMotif />
-            <CardHeader className="relative items-center gap-3">
+            <DietCheckinSeal streakDays={streakDays} />
+            <CardHeader className={`relative items-center gap-3 ${dietCheckinSealPadClass(streakDays)}`}>
               <p className="text-muted-foreground text-xs tracking-wide">
                 {today.date} · {today.solarTerm} · {copy.dayStem}
                 {today.dayStem}
@@ -231,7 +240,7 @@ export function DietToday() {
 
       <section className="mt-10">
         <p className="text-muted-foreground text-center text-xs tracking-wide">{copy.moreTitle}</p>
-        <DietCheckin />
+        <DietCheckin onStreakDays={setStreakDays} />
         <DietBuddyCreate />
         <DietProfile />
         <DietErase />
