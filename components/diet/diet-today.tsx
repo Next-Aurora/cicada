@@ -2,18 +2,22 @@
 
 import { useEffect, useMemo, useState } from "react"
 
+import { DietBirthForm } from "@/components/diet/diet-birth-form"
 import { DietBuddyCreate } from "@/components/diet/diet-buddy-create"
 import { DietCheckin } from "@/components/diet/diet-checkin"
 import { DietCheckinSeal, dietCheckinSealPadClass } from "@/components/diet/diet-checkin-seal"
 import { DietErase } from "@/components/diet/diet-erase"
+import { DietLifeCard } from "@/components/diet/diet-life-card"
 import { DietProfile } from "@/components/diet/diet-profile"
 import { DietReadingResult } from "@/components/diet/diet-reading-result"
 import { DietRevealCard } from "@/components/diet/diet-reveal"
 import { dietSolarCardClass, DietSolarLine, DietSolarMotif } from "@/components/diet/diet-solar-mark"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { type DietBirthRecord, readDietBirthStore, writeDietBirthStore } from "@/lib/diet/birth-store"
+import { isDietLifePathNumber } from "@/lib/diet/life-path"
 import { isDietSceneTag, resolveDayStem, resolveDietDate, resolveSolarTerm } from "@/lib/diet/time"
 import { DIET_SCENES, type DietSceneTag, type DietTodayReading } from "@/lib/diet/types"
 import { cn } from "@/lib/utils"
@@ -27,6 +31,8 @@ type ViewState =
   | { kind: "care"; message: string }
   | { kind: "error"; message: string }
   | { kind: "ready"; result: DietTodayReading }
+
+type BirthState = { kind: "loading" } | { kind: "missing" } | { kind: "ready"; record: DietBirthRecord }
 
 function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -52,6 +58,7 @@ export function DietToday() {
     const date = resolveDietDate()
     return { date, solarTerm: resolveSolarTerm(date), dayStem: resolveDayStem(date) }
   }, [])
+  const [birth, setBirth] = useState<BirthState>({ kind: "loading" })
   const [sceneTag, setSceneTag] = useState<DietSceneTag>("daily_anchor")
   const [note, setNote] = useState("")
   const [view, setView] = useState<ViewState>({ kind: "idle" })
@@ -68,6 +75,52 @@ export function DietToday() {
   )
 
   useEffect(() => {
+    let cancelled = false
+    async function loadBirth() {
+      try {
+        const response = await fetch("/api/diet/profile")
+        const payload = (await response.json()) as {
+          ok?: boolean
+          saved?: boolean
+          birthDate?: string
+          birthTime?: string
+          lunar?: DietBirthRecord["lunar"]
+          lunarLabel?: string
+          lifePath?: number
+        }
+        if (cancelled) return
+        if (
+          payload.ok &&
+          payload.saved &&
+          payload.birthDate &&
+          payload.lunar &&
+          isDietLifePathNumber(payload.lifePath)
+        ) {
+          const record: DietBirthRecord = {
+            solarDate: payload.birthDate,
+            lunar: payload.lunar,
+            lunarLabel: payload.lunarLabel ?? "",
+            birthTime: payload.birthTime ?? "",
+            lifePath: payload.lifePath,
+          }
+          writeDietBirthStore(record)
+          setBirth({ kind: "ready", record })
+          return
+        }
+      } catch {
+        // Fall through to the local birthday if the account profile cannot be read.
+      }
+      const local = readDietBirthStore()
+      if (!cancelled) setBirth(local ? { kind: "ready", record: local } : { kind: "missing" })
+    }
+    void loadBirth()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    if (birth.kind !== "ready") return
     try {
       const raw = sessionStorage.getItem(READING_STORE_KEY)
       if (!raw) return
@@ -78,7 +131,7 @@ export function DietToday() {
     } catch {
       sessionStorage.removeItem(READING_STORE_KEY)
     }
-  }, [today.date])
+  }, [birth.kind, today.date])
 
   useEffect(() => {
     if (view.kind !== "revealing") return
@@ -98,12 +151,13 @@ export function DietToday() {
   }
 
   async function draw() {
+    if (birth.kind !== "ready") return
     setView({ kind: "loading" })
     try {
       const response = await fetch("/api/diet/readings/today", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sceneTag, note }),
+        body: JSON.stringify({ sceneTag, note, birthDate: birth.record.solarDate }),
       })
       const payload = (await response.json()) as
         | ({ ok: true } & DietTodayReading)
@@ -147,104 +201,130 @@ export function DietToday() {
         <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed sm:text-base">{copy.lead}</p>
       </header>
 
-      {view.kind === "ready" ? (
-        <DietReadingResult
-          result={view.result}
-          sceneLabel={sceneLabel[view.result.sceneTag]}
-          copy={copy}
-          streakDays={streakDays}
-        />
-      ) : view.kind === "revealing" ? (
-        <DietRevealCard
-          result={view.result}
-          sceneLabel={sceneLabel[view.result.sceneTag]}
-          copy={copy}
-          streakDays={streakDays}
-          onSkip={skipReveal}
-        />
-      ) : (
-        <section className="mt-8">
-          <Card
-            className={cn(
-              "bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1",
-              dietSolarCardClass(today.solarTerm),
-              view.kind === "loading" && "animate-pulse"
-            )}
-          >
-            <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
-            <DietSolarMotif />
-            <DietCheckinSeal streakDays={streakDays} />
-            <CardHeader className={`relative items-center gap-3 ${dietCheckinSealPadClass(streakDays)}`}>
-              <p className="text-muted-foreground text-xs tracking-wide">
-                {today.date} · {today.solarTerm} · {copy.dayStem}
-                {today.dayStem}
-              </p>
-              <CardTitle className="text-foreground text-2xl font-semibold">{copy.pendingTitle}</CardTitle>
-              <CardDescription className="text-foreground/85 max-w-sm text-sm leading-relaxed sm:text-base">
-                {copy.pendingLead}
-              </CardDescription>
-              <DietSolarLine term={today.solarTerm} />
-            </CardHeader>
-          </Card>
-        </section>
-      )}
+      {birth.kind === "loading" ? (
+        <p className="text-muted-foreground mt-8 text-center text-sm">{copy.birthLoading}</p>
+      ) : null}
 
-      <section className="mt-6 space-y-4">
-        <div className="flex flex-wrap justify-center gap-2">
-          {DIET_SCENES.map((scene) => (
-            <Button
-              key={scene}
-              type="button"
-              variant={sceneTag === scene ? "default" : "outline"}
-              className="h-11 touch-manipulation rounded-full px-4"
-              onClick={() => setSceneTag(scene)}
-            >
-              {sceneLabel[scene]}
-            </Button>
-          ))}
-        </div>
-
-        <label className="block space-y-2">
-          <span className="text-muted-foreground text-sm">{copy.noteLabel}</span>
-          <Input
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-            maxLength={200}
-            placeholder={copy.notePlaceholder}
-            className="h-11 rounded-xl"
-          />
-        </label>
-
-        <Button
-          type="button"
-          className="h-11 w-full touch-manipulation rounded-full"
-          disabled={view.kind === "loading" || view.kind === "revealing"}
-          onClick={() => void draw()}
-        >
-          {view.kind === "loading" || view.kind === "revealing" ? copy.drawing : copy.draw}
-        </Button>
-      </section>
-
-      {view.kind === "care" ? (
-        <Card className="bg-card ring-primary/20 mt-8 border-0 shadow-md ring-1">
-          <CardHeader>
-            <CardTitle className="text-lg font-medium">{copy.careTitle}</CardTitle>
-            <CardDescription className="text-sm leading-relaxed">{view.message}</CardDescription>
+      {birth.kind === "missing" ? (
+        <Card className="bg-card ring-primary/20 relative mt-8 overflow-hidden border-0 shadow-md ring-1">
+          <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+          <CardHeader className="gap-2">
+            <CardTitle className="text-lg font-medium">{copy.birthTitle}</CardTitle>
+            <CardDescription className="text-sm leading-relaxed">{copy.birthBody}</CardDescription>
           </CardHeader>
+          <CardContent>
+            <DietBirthForm submitLabel={copy.birthSubmit} onSaved={(record) => setBirth({ kind: "ready", record })} />
+          </CardContent>
         </Card>
       ) : null}
 
-      {view.kind === "error" ? (
-        <p className="bg-destructive/10 text-destructive mt-8 rounded-xl px-4 py-3 text-sm">{view.message}</p>
-      ) : null}
+      {birth.kind === "ready" ? (
+        <>
+          <DietLifeCard birth={birth.record} />
 
-      <section className="mt-10">
-        <p className="text-muted-foreground text-center text-xs tracking-wide">{copy.moreTitle}</p>
-        <DietCheckin onStreakDays={setStreakDays} />
-        <DietBuddyCreate />
-        <DietProfile />
-        <DietErase />
-      </section>
+          <section className="mt-10">
+            <p className="text-muted-foreground text-center text-xs tracking-wide">{copy.mealDeepTitle}</p>
+            {view.kind === "ready" ? (
+              <DietReadingResult
+                result={view.result}
+                sceneLabel={sceneLabel[view.result.sceneTag]}
+                copy={copy}
+                streakDays={streakDays}
+              />
+            ) : view.kind === "revealing" ? (
+              <DietRevealCard
+                result={view.result}
+                sceneLabel={sceneLabel[view.result.sceneTag]}
+                copy={copy}
+                streakDays={streakDays}
+                onSkip={skipReveal}
+              />
+            ) : (
+              <section className="mt-8">
+                <Card
+                  className={cn(
+                    "bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1",
+                    dietSolarCardClass(today.solarTerm),
+                    view.kind === "loading" && "animate-pulse"
+                  )}
+                >
+                  <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
+                  <DietSolarMotif />
+                  <DietCheckinSeal streakDays={streakDays} />
+                  <CardHeader className={`relative items-center gap-3 ${dietCheckinSealPadClass(streakDays)}`}>
+                    <p className="text-muted-foreground text-xs tracking-wide">
+                      {today.date} · {today.solarTerm} · {copy.dayStem}
+                      {today.dayStem}
+                    </p>
+                    <CardTitle className="text-foreground text-2xl font-semibold">{copy.pendingTitle}</CardTitle>
+                    <CardDescription className="text-foreground/85 max-w-sm text-sm leading-relaxed sm:text-base">
+                      {copy.pendingLead}
+                    </CardDescription>
+                    <DietSolarLine term={today.solarTerm} />
+                  </CardHeader>
+                </Card>
+              </section>
+            )}
+
+            <section className="mt-6 space-y-4">
+              <div className="flex flex-wrap justify-center gap-2">
+                {DIET_SCENES.map((scene) => (
+                  <Button
+                    key={scene}
+                    type="button"
+                    variant={sceneTag === scene ? "default" : "outline"}
+                    className="h-11 touch-manipulation rounded-full px-4"
+                    onClick={() => setSceneTag(scene)}
+                  >
+                    {sceneLabel[scene]}
+                  </Button>
+                ))}
+              </div>
+
+              <label className="block space-y-2">
+                <span className="text-muted-foreground text-sm">{copy.noteLabel}</span>
+                <Input
+                  value={note}
+                  onChange={(event) => setNote(event.target.value)}
+                  maxLength={200}
+                  placeholder={copy.notePlaceholder}
+                  className="h-11 rounded-xl"
+                />
+              </label>
+
+              <Button
+                type="button"
+                className="h-11 w-full touch-manipulation rounded-full"
+                disabled={view.kind === "loading" || view.kind === "revealing"}
+                onClick={() => void draw()}
+              >
+                {view.kind === "loading" || view.kind === "revealing" ? copy.drawing : copy.draw}
+              </Button>
+            </section>
+
+            {view.kind === "care" ? (
+              <Card className="bg-card ring-primary/20 mt-8 border-0 shadow-md ring-1">
+                <CardHeader>
+                  <CardTitle className="text-lg font-medium">{copy.careTitle}</CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">{view.message}</CardDescription>
+                </CardHeader>
+              </Card>
+            ) : null}
+
+            {view.kind === "error" ? (
+              <p className="bg-destructive/10 text-destructive mt-8 rounded-xl px-4 py-3 text-sm">{view.message}</p>
+            ) : null}
+          </section>
+
+          <section className="mt-10">
+            <p className="text-muted-foreground text-center text-xs tracking-wide">{copy.moreTitle}</p>
+            <DietCheckin onStreakDays={setStreakDays} />
+            <DietBuddyCreate />
+            <DietProfile birth={birth.record} onBirth={(record) => setBirth({ kind: "ready", record })} />
+            <DietErase />
+          </section>
+        </>
+      ) : null}
 
       <p className={cn("text-muted-foreground mt-6 text-center text-xs leading-relaxed")}>{copy.disclaimer}</p>
     </main>

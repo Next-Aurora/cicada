@@ -2,9 +2,10 @@ import { NextResponse } from "next/server"
 
 import { resolveDietActor } from "@/lib/diet/auth-bridge"
 import { resolveDietCheckinMemory } from "@/lib/diet/checkin-memory"
+import { isBirthDate } from "@/lib/diet/elements"
 import { dietFlags, isDietLlmConfigured } from "@/lib/diet/flags"
 import { isDietLlmRewriteAllowed, recordTodayServeEvent } from "@/lib/diet/observe"
-import { resolveDietElementBucket } from "@/lib/diet/profile"
+import { resolveDietElementBucket, resolveDietSavedBirthDate } from "@/lib/diet/profile"
 import { serveTodayReading } from "@/lib/diet/serve"
 import { isDietSceneTag } from "@/lib/diet/time"
 
@@ -19,12 +20,17 @@ export async function POST(request: Request) {
     )
   }
 
-  const body = (await request.json().catch(() => ({}))) as { sceneTag?: unknown; note?: unknown }
+  const body = (await request.json().catch(() => ({}))) as { sceneTag?: unknown; note?: unknown; birthDate?: unknown }
   const sceneTag = isDietSceneTag(body.sceneTag) ? body.sceneTag : "daily_anchor"
   const note = typeof body.note === "string" ? body.note.slice(0, 200) : ""
+  const savedBirthDate = await resolveDietSavedBirthDate()
+  const birthDate = savedBirthDate ?? (isBirthDate(body.birthDate) ? body.birthDate : null)
+  if (!birthDate) {
+    return NextResponse.json({ ok: false, message: "请先填写农历生日。" }, { status: 400 })
+  }
   const started = Date.now()
   const [elementBucket, checkinMemory, llmAttempted] = await Promise.all([
-    resolveDietElementBucket(),
+    resolveDietElementBucket(birthDate),
     resolveDietCheckinMemory(),
     isDietLlmConfigured() ? isDietLlmRewriteAllowed() : Promise.resolve(false),
   ])

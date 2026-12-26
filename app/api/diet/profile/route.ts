@@ -4,6 +4,8 @@ import { getDietProfile, isDietStoreConfigured, upsertDietProfile } from "@/lib/
 import { resolveDietActor } from "@/lib/diet/auth-bridge"
 import { elementBucketFromBirthDate, isBirthDate, isBirthTime } from "@/lib/diet/elements"
 import { dietFlags } from "@/lib/diet/flags"
+import { lifePathFromSolarDate } from "@/lib/diet/life-path"
+import { resolveDietBirthFromLunar, resolveDietBirthFromSolar } from "@/lib/diet/lunar"
 import { isAllowedDietOrigin } from "@/lib/diet/origin"
 import { canUseDietProfileCrypto, decryptDietProfile, encryptDietProfile } from "@/lib/diet/profile-crypto"
 
@@ -12,7 +14,10 @@ export const runtime = "nodejs"
 
 export async function GET() {
   if (!dietFlags.moduleEnabled) {
-    return NextResponse.json({ ok: false, code: "MODULE_DISABLED", message: "当前模块维护中，请稍后再试。" }, { status: 503 })
+    return NextResponse.json(
+      { ok: false, code: "MODULE_DISABLED", message: "当前模块维护中，请稍后再试。" },
+      { status: 503 }
+    )
   }
 
   let actor
@@ -35,13 +40,16 @@ export async function GET() {
       return NextResponse.json({ ok: true, saved: false, loginRequired: false, elementBucket: "balance" })
     }
     const plain =
-      typeof payload.cipherBlob === "string" && typeof payload.cipherIv === "string" && typeof payload.cipherTag === "string"
+      typeof payload.cipherBlob === "string" &&
+      typeof payload.cipherIv === "string" &&
+      typeof payload.cipherTag === "string"
         ? decryptDietProfile({
             cipherBlob: payload.cipherBlob,
             cipherIv: payload.cipherIv,
             cipherTag: payload.cipherTag,
           })
         : null
+    const resolved = plain?.birthDate ? resolveDietBirthFromSolar(plain.birthDate) : null
     return NextResponse.json({
       ok: true,
       saved: true,
@@ -50,6 +58,9 @@ export async function GET() {
       isThreePillars: payload.isThreePillars !== false,
       birthDate: plain?.birthDate ?? "",
       birthTime: plain?.birthTime ?? "",
+      lunar: resolved?.lunar ?? null,
+      lunarLabel: resolved?.lunarLabel ?? "",
+      lifePath: resolved ? lifePathFromSolarDate(resolved.solarDate) : null,
     })
   } catch (error) {
     return NextResponse.json(
@@ -61,7 +72,10 @@ export async function GET() {
 
 export async function POST(request: Request) {
   if (!dietFlags.moduleEnabled) {
-    return NextResponse.json({ ok: false, code: "MODULE_DISABLED", message: "当前模块维护中，请稍后再试。" }, { status: 503 })
+    return NextResponse.json(
+      { ok: false, code: "MODULE_DISABLED", message: "当前模块维护中，请稍后再试。" },
+      { status: 503 }
+    )
   }
   if (!isAllowedDietOrigin(request)) {
     return NextResponse.json({ ok: false, message: "请求来源无效。" }, { status: 403 })
@@ -80,9 +94,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, message: "命盘服务未配置。" }, { status: 503 })
   }
 
-  const body = (await request.json().catch(() => ({}))) as { birthDate?: unknown; birthTime?: unknown }
-  if (!isBirthDate(body.birthDate)) {
-    return NextResponse.json({ ok: false, message: "请填写有效的出生日期。" }, { status: 400 })
+  const body = (await request.json().catch(() => ({}))) as {
+    birthDate?: unknown
+    birthTime?: unknown
+    lunarYear?: unknown
+    lunarMonth?: unknown
+    lunarDay?: unknown
+    lunarLeap?: unknown
+  }
+  const resolved =
+    typeof body.birthDate === "string" && isBirthDate(body.birthDate)
+      ? resolveDietBirthFromSolar(body.birthDate)
+      : resolveDietBirthFromLunar({
+          year: Number(body.lunarYear),
+          month: Number(body.lunarMonth),
+          day: Number(body.lunarDay),
+          leap: body.lunarLeap === true,
+        })
+  if (!resolved) {
+    return NextResponse.json({ ok: false, message: "请填写有效的农历生日。" }, { status: 400 })
   }
   const birthTime = typeof body.birthTime === "string" ? body.birthTime.trim() : ""
   if (birthTime && !isBirthTime(birthTime)) {
@@ -91,7 +121,7 @@ export async function POST(request: Request) {
 
   try {
     const encrypted = encryptDietProfile({
-      birthDate: body.birthDate,
+      birthDate: resolved.solarDate,
       birthTime: birthTime || undefined,
       timeZone: actor.timeZone,
     })
@@ -101,7 +131,7 @@ export async function POST(request: Request) {
       cipherBlob: encrypted.cipherBlob,
       cipherIv: encrypted.cipherIv,
       cipherTag: encrypted.cipherTag,
-      elementBucket: elementBucketFromBirthDate(body.birthDate),
+      elementBucket: elementBucketFromBirthDate(resolved.solarDate),
       isThreePillars: !birthTime,
     })
     return NextResponse.json({
@@ -109,6 +139,10 @@ export async function POST(request: Request) {
       saved: true,
       elementBucket: saved.elementBucket,
       isThreePillars: saved.isThreePillars,
+      birthDate: resolved.solarDate,
+      lunar: resolved.lunar,
+      lunarLabel: resolved.lunarLabel,
+      lifePath: lifePathFromSolarDate(resolved.solarDate),
     })
   } catch (error) {
     return NextResponse.json(

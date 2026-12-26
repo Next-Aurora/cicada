@@ -47,6 +47,12 @@ export type Messages = {
     lead: string
     pendingTitle: string
     pendingLead: string
+    mealDeepTitle: string
+    lifeNumberLabel: string
+    lifeTagsTitle: string
+    lifeCoreLabel: string
+    lifeGiftTitle: string
+    lifeWatchTitle: string
     moreTitle: string
     tagsTitle: string
     tagsRhythm: string
@@ -78,13 +84,15 @@ export type Messages = {
     birthError: string
     birthLoginHint: string
     birthLogin: string
-    birthDateLabel: string
+    birthLunarYear: string
+    birthLunarMonth: string
+    birthLunarDay: string
+    birthLunarLeap: string
     birthTimeLabel: string
+    birthSubmit: string
+    birthSaving: string
     birthSave: string
-    birthSkip: string
-    birthSaved: string
     birthReady: string
-    birthSkipped: string
     disclaimer: string
     checkinTitle: string
     checkinLead: string
@@ -353,17 +361,23 @@ const zh: Messages = {
     fitDesc: "深蹲自动计数、平板支撑计时，视频不上传",
     fitMark: "健",
     dietTitle: "命途减肥",
-    dietDesc: "今日食签与饮食节奏陪伴，不收集出生信息也能用",
+    dietDesc: "先看生命数字，再细化今日饮食节奏。需要农历生日。",
     dietMark: "签",
   },
   diet: {
     title: "命途减肥",
-    description: "今日食签与饮食节奏陪伴。",
-    eyebrow: "今日 · 食签",
-    headline: "今日有一张食签等你揭开",
-    lead: "这一签只谈这一餐的节奏。未填写出生信息也可以揭开。",
+    description: "先看生命数字，再细化今日饮食节奏。",
+    eyebrow: "生命 · 数字",
+    headline: "先看见自己的生命数字",
+    lead: "填写农历生日后揭开。今日食签会按这个节奏继续细化。",
     pendingTitle: "今日食签",
     pendingLead: "揭开后，你会看到今天这一餐怎么走。",
+    mealDeepTitle: "今日食签",
+    lifeNumberLabel: "生命数字",
+    lifeTagsTitle: "标签速览",
+    lifeCoreLabel: "核心节奏",
+    lifeGiftTitle: "可以这样走",
+    lifeWatchTitle: "留意",
     moreTitle: "今日还可",
     tagsTitle: "今日标签",
     tagsRhythm: "今日节奏",
@@ -414,20 +428,21 @@ const zh: Messages = {
     error: "暂时没抽出签，请稍后再试。",
     dayStem: "日干",
     actionLabel: "3 分钟微动作",
-    birthTitle: "怎样更精准",
-    birthBody:
-      "当前食签按日期、节气和场景生成。登录后可补全出生信息，按个人节奏对齐得更准；不填也可以继续使用。出生信息会加密保存。",
+    birthTitle: "农历生日",
+    birthBody: "农历生日是一切的起点。时辰可选。未登录也可以先在本机揭开生命数字；登录后会加密保存。",
     birthLoading: "正在读取资料…",
     birthError: "出生信息暂时不可用，请稍后再试。",
-    birthLoginHint: "保存出生信息需要先登录。不登录也可以抽签和打卡。",
+    birthLoginHint: "登录后可把农历生日加密保存到账号。",
     birthLogin: "去登录",
-    birthDateLabel: "出生日期",
+    birthLunarYear: "农历年",
+    birthLunarMonth: "农历月",
+    birthLunarDay: "农历日",
+    birthLunarLeap: "闰月",
     birthTimeLabel: "出生时间（可选）",
-    birthSave: "保存并用于出签",
-    birthSkip: "先不填",
-    birthSaved: "已保存。下次抽签会按个人节奏对齐。",
+    birthSubmit: "揭开生命数字",
+    birthSaving: "正在揭开…",
+    birthSave: "保存农历生日",
     birthReady: "已保存出生信息。可修改后再次保存。",
-    birthSkipped: "已跳过。未填写时仍使用通用食签。",
     disclaimer: "仅提供日常饮食灵感与情绪陪伴，不构成医疗、诊断或营养处方建议。",
     checkinTitle: "今日打卡",
     checkinLead: "记下这一时段吃得怎样。未登录也可以打卡，快捷链接只预览、确认后才写入。",
@@ -684,7 +699,7 @@ const en: Messages = {
     fitDesc: "Auto-count squats, time your planks, video stays on your device",
     fitMark: "F",
     dietTitle: "Destiny Diet",
-    dietDesc: "A daily meal card for a steadier eating rhythm. Birth details are optional.",
+    dietDesc: "See your life number first, then refine today's eating rhythm. A lunar birthday is required.",
     dietMark: "D",
     toolsTitle: "Tools",
     toolsDesc: "A few handy things",
@@ -692,12 +707,18 @@ const en: Messages = {
   },
   diet: {
     title: "Destiny Diet",
-    description: "A daily meal card for a steadier eating rhythm.",
-    eyebrow: "Today · meal card",
-    headline: "Today's card is waiting",
-    lead: "This card is only about this meal's rhythm. You can reveal it without birth details.",
+    description: "Life number first, then today's eating rhythm.",
+    eyebrow: "Life · number",
+    headline: "See your life number first",
+    lead: "Enter a lunar birthday to reveal it. Today's meal card then follows that rhythm.",
     pendingTitle: "Today's card",
     pendingLead: "Reveal it to see how this meal can go.",
+    mealDeepTitle: "Today's meal card",
+    lifeNumberLabel: "Life number",
+    lifeTagsTitle: "Tags",
+    lifeCoreLabel: "Core rhythm",
+    lifeGiftTitle: "What helps",
+    lifeWatchTitle: "Watch for",
     moreTitle: "Also today",
     tagsTitle: "Today's tags",
     tagsRhythm: "Rhythm",
@@ -748,20 +769,22 @@ const en: Messages = {
     error: "The card could not be drawn. Please try again.",
     dayStem: "Day stem ",
     actionLabel: "3-minute micro action",
-    birthTitle: "How to make it more precise",
+    birthTitle: "Lunar birthday",
     birthBody:
-      "Today's card uses the date, solar term, and scene. After signing in, you can add birth details for a closer rhythm; you can keep using it without them. Birth details are stored encrypted.",
+      "A lunar birthday is the starting point. Birth time is optional. You can reveal the life number on this device without signing in; signing in stores it encrypted.",
     birthLoading: "Loading profile…",
     birthError: "Birth details are unavailable right now. Please try again.",
-    birthLoginHint: "Sign in to save birth details. You can still draw cards and check in without an account.",
+    birthLoginHint: "Sign in to save the lunar birthday to your account.",
     birthLogin: "Sign in",
-    birthDateLabel: "Birth date",
+    birthLunarYear: "Lunar year",
+    birthLunarMonth: "Lunar month",
+    birthLunarDay: "Lunar day",
+    birthLunarLeap: "Leap month",
     birthTimeLabel: "Birth time (optional)",
-    birthSave: "Save and use for cards",
-    birthSkip: "Skip for now",
-    birthSaved: "Saved. The next card will follow your own rhythm.",
+    birthSubmit: "Reveal life number",
+    birthSaving: "Revealing…",
+    birthSave: "Save lunar birthday",
     birthReady: "Birth details are saved. You can update them anytime.",
-    birthSkipped: "Skipped. Cards stay on the general rhythm until you add details.",
     disclaimer:
       "For everyday meal inspiration and emotional company only. Not medical, diagnostic, or nutrition advice.",
     checkinTitle: "Today's check-in",
@@ -1027,7 +1050,7 @@ const yue: Messages = {
     fitDesc: "深蹲自动计数、平板支撑计时，视频唔上传",
     fitMark: "健",
     dietTitle: "命途减肥",
-    dietDesc: "今日食签同饮食节奏陪伴，唔填出生资料都用得",
+    dietDesc: "先睇生命数字，再细化今日饮食节奏。需要农历生日。",
     dietMark: "签",
     toolsTitle: "小工具",
     toolsDesc: "一啲顺手嘅功能",
@@ -1035,12 +1058,18 @@ const yue: Messages = {
   },
   diet: {
     title: "命途减肥",
-    description: "今日食签同饮食节奏陪伴。",
-    eyebrow: "今日 · 食签",
-    headline: "今日有张食签等你揭开",
-    lead: "呢支签只谈呢餐嘅节奏。未填出生资料都可以揭开。",
+    description: "先睇生命数字，再细化今日饮食节奏。",
+    eyebrow: "生命 · 数字",
+    headline: "先睇见自己嘅生命数字",
+    lead: "填农历生日之后揭开。今日食签会按呢个节奏继续细化。",
     pendingTitle: "今日食签",
     pendingLead: "揭开之后，你会睇到今日呢餐点行。",
+    mealDeepTitle: "今日食签",
+    lifeNumberLabel: "生命数字",
+    lifeTagsTitle: "标签速览",
+    lifeCoreLabel: "核心节奏",
+    lifeGiftTitle: "可以咁行",
+    lifeWatchTitle: "留意",
     moreTitle: "今日仲可以",
     tagsTitle: "今日标签",
     tagsRhythm: "今日节奏",
@@ -1091,20 +1120,21 @@ const yue: Messages = {
     error: "暂时未抽出签，请阵间再试。",
     dayStem: "日干",
     actionLabel: "3 分钟微动作",
-    birthTitle: "点样更精准",
-    birthBody:
-      "而家食签按日期、节气同场景生成。登录之后可以补全出生资料，按个人节奏对齐得更准；唔填都可以继续用。出生资料会加密保存。",
+    birthTitle: "农历生日",
+    birthBody: "农历生日系一切嘅起点。时辰可选。未登录都可以先喺本机揭开生命数字；登录之后会加密保存。",
     birthLoading: "读紧资料…",
     birthError: "出生资料暂时用唔到，请阵间再试。",
-    birthLoginHint: "保存出生资料要先登录。唔登录都可以抽签同打卡。",
+    birthLoginHint: "登录之后可以将农历生日加密保存到账号。",
     birthLogin: "去登录",
-    birthDateLabel: "出生日期",
+    birthLunarYear: "农历年",
+    birthLunarMonth: "农历月",
+    birthLunarDay: "农历日",
+    birthLunarLeap: "闰月",
     birthTimeLabel: "出生时间（可选）",
-    birthSave: "保存并用嚟出签",
-    birthSkip: "先唔填",
-    birthSaved: "已保存。下次抽签会按个人节奏对齐。",
+    birthSubmit: "揭开生命数字",
+    birthSaving: "揭紧…",
+    birthSave: "保存农历生日",
     birthReady: "已保存出生资料。可以改完再保存。",
-    birthSkipped: "已跳过。未填时仍用通用食签。",
     disclaimer: "只提供日常饮食灵感同情绪陪伴，唔构成医疗、诊断或营养处方建议。",
     checkinTitle: "今日打卡",
     checkinLead: "记低呢个时段食得点。未登录都可以打卡，快捷链接只预览，确认之后先写入。",
