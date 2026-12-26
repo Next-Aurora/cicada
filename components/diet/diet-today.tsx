@@ -7,6 +7,7 @@ import { DietCheckin } from "@/components/diet/diet-checkin"
 import { DietErase } from "@/components/diet/diet-erase"
 import { DietProfile } from "@/components/diet/diet-profile"
 import { DietReadingResult } from "@/components/diet/diet-reading-result"
+import { DietRevealCard } from "@/components/diet/diet-reveal"
 import { useI18n } from "@/components/locale-provider"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -20,9 +21,14 @@ const READING_STORE_KEY = "diet-today-reading"
 type ViewState =
   | { kind: "idle" }
   | { kind: "loading" }
+  | { kind: "revealing"; result: DietTodayReading }
   | { kind: "care"; message: string }
   | { kind: "error"; message: string }
   | { kind: "ready"; result: DietTodayReading }
+
+function prefersReducedMotion() {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
 
 function isTodayReading(value: unknown, date: string): value is DietTodayReading {
   if (!value || typeof value !== "object") return false
@@ -71,8 +77,25 @@ export function DietToday() {
     }
   }, [today.date])
 
+  useEffect(() => {
+    if (view.kind !== "revealing") return
+    if (prefersReducedMotion()) {
+      setView({ kind: "ready", result: view.result })
+      return
+    }
+    const timer = window.setTimeout(() => {
+      setView({ kind: "ready", result: view.result })
+    }, 1000)
+    return () => window.clearTimeout(timer)
+  }, [view])
+
+  function skipReveal() {
+    if (view.kind !== "revealing") return
+    setView({ kind: "ready", result: view.result })
+  }
+
   async function draw() {
-    setView((current) => (current.kind === "ready" ? current : { kind: "loading" }))
+    setView({ kind: "loading" })
     try {
       const response = await fetch("/api/diet/readings/today", {
         method: "POST",
@@ -101,8 +124,8 @@ export function DietToday() {
         variantId: payload.variantId,
         reading: payload.reading,
       }
-      setView({ kind: "ready", result })
       sessionStorage.setItem(READING_STORE_KEY, JSON.stringify(result))
+      setView(prefersReducedMotion() ? { kind: "ready", result } : { kind: "revealing", result })
     } catch {
       setView({ kind: "error", message: copy.error })
     }
@@ -123,9 +146,21 @@ export function DietToday() {
 
       {view.kind === "ready" ? (
         <DietReadingResult result={view.result} sceneLabel={sceneLabel[view.result.sceneTag]} copy={copy} />
+      ) : view.kind === "revealing" ? (
+        <DietRevealCard
+          result={view.result}
+          sceneLabel={sceneLabel[view.result.sceneTag]}
+          copy={copy}
+          onSkip={skipReveal}
+        />
       ) : (
         <section className="mt-8">
-          <Card className="bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1">
+          <Card
+            className={cn(
+              "bg-card ring-primary/20 relative overflow-hidden border-0 py-8 text-center shadow-md ring-1",
+              view.kind === "loading" && "animate-pulse"
+            )}
+          >
             <div aria-hidden className="from-primary absolute inset-x-0 top-0 h-1 bg-gradient-to-r to-sky-500" />
             <CardHeader className="items-center gap-3">
               <p className="text-muted-foreground text-xs tracking-wide">
@@ -167,8 +202,13 @@ export function DietToday() {
           />
         </label>
 
-        <Button type="button" className="h-11 w-full touch-manipulation rounded-full" onClick={() => void draw()}>
-          {view.kind === "loading" ? copy.drawing : copy.draw}
+        <Button
+          type="button"
+          className="h-11 w-full touch-manipulation rounded-full"
+          disabled={view.kind === "loading" || view.kind === "revealing"}
+          onClick={() => void draw()}
+        >
+          {view.kind === "loading" || view.kind === "revealing" ? copy.drawing : copy.draw}
         </Button>
       </section>
 

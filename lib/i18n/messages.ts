@@ -64,6 +64,7 @@ export type Messages = {
     notePlaceholder: string
     draw: string
     drawing: string
+    revealSkip: string
     careTitle: string
     careFallback: string
     error: string
@@ -374,6 +375,7 @@ const zh: Messages = {
     notePlaceholder: "例如：下午有点想喝甜的",
     draw: "揭开今日食签",
     drawing: "正在揭签…",
+    revealSkip: "点一下跳过",
     careTitle: "先照顾好自己",
     careFallback: "这段内容已经超出饮食签文的陪伴范围，请先联系身边可信的人或专业支持。",
     error: "暂时没抽出签，请稍后再试。",
@@ -676,6 +678,7 @@ const en: Messages = {
     notePlaceholder: "For example: I feel like something sweet this afternoon",
     draw: "Reveal today's card",
     drawing: "Revealing…",
+    revealSkip: "Tap to skip",
     careTitle: "Please take care of yourself first",
     careFallback: "This is beyond a meal card. Please reach out to someone you trust or professional support.",
     error: "The card could not be drawn. Please try again.",
@@ -987,6 +990,7 @@ const yue: Messages = {
     notePlaceholder: "例如：下昼有啲想饮甜嘅",
     draw: "揭开今日食签",
     drawing: "揭紧签…",
+    revealSkip: "撳一下跳過",
     careTitle: "先照顾好自己",
     careFallback: "呢段内容已经超出饮食签文嘅陪伴范围，请先联系身边可信嘅人或专业支持。",
     error: "暂时未抽出签，请阵间再试。",
